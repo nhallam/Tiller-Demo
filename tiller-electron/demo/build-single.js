@@ -60,8 +60,16 @@ const chunkScript =
 
 const launcher = `
 (function () {
+  // The artifact host wraps the page and can drop a top-level <style> tag,
+  // so the launcher styles are injected from JS instead.
+  var style = document.createElement("style");
+  style.textContent = ${"CSS_LITERAL"};
+  (document.head || document.documentElement).appendChild(style);
+
+  // Hash routing (#admin / #hud) — survives the artifact viewer's own query
+  // parameters. ?screen= still works for local use.
   var params = new URLSearchParams(location.search);
-  var screen = params.get("screen");
+  var screen = (location.hash || "").replace("#", "") || params.get("screen");
 
   function boot(name) {
     if (name === "hud") {
@@ -96,13 +104,26 @@ const launcher = `
     '<p class="tl-sub">Time tracking that puts focused, deliberate work first.<br>' +
     "Live demo of the original desktop app, running in your browser on sample data.</p>" +
     '<div class="tl-cards">' +
-    '<a class="tl-card" href="?screen=admin"><span class="tl-card-title">Reports</span>' +
+    '<a class="tl-card" id="tl-go-admin" href="#admin"><span class="tl-card-title">Reports</span>' +
     '<span class="tl-card-desc">Day / week / month timelines, billable totals and per-project breakdowns</span></a>' +
-    '<a class="tl-card" href="?screen=hud"><span class="tl-card-title">HUD</span>' +
+    '<a class="tl-card" id="tl-go-hud" href="#hud"><span class="tl-card-title">HUD</span>' +
     '<span class="tl-card-desc">The always-on-top timer switcher, with a live running timer</span></a>' +
     "</div>" +
     '<p class="tl-note">Data resets on reload &middot; nothing leaves this page</p>' +
     "</div></div>";
+
+  // Booting a screen needs a clean page, so navigate by reloading with the
+  // chosen hash rather than mutating the already-initialised DOM.
+  ["admin", "hud"].forEach(function (name) {
+    document.getElementById("tl-go-" + name).addEventListener("click", function (e) {
+      e.preventDefault();
+      location.hash = name;
+      location.reload();
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    location.reload();
+  });
 })();
 `;
 
@@ -128,15 +149,16 @@ const css = `
   .tl-note { color: #5c646d; font-size: 12px; margin-top: 32px; }
 `;
 
+const launcherWithCss = launcher.replace("CSS_LITERAL", asLiteral(css));
+
 const html = `<meta charset="utf-8">
 <title>Tiller</title>
-<style>${css}</style>
 <body>
 <script>${shim}</script>
 <script>${mock}</script>
 <script>${vendor}</script>
 <script>${chunkScript}</script>
-<script>${launcher}</script>
+<script>${launcherWithCss}</script>
 `;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
