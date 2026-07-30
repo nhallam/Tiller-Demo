@@ -1,0 +1,440 @@
+/*
+ * Browser shim for Tiller's electron-renderer webpack bundles.
+ *
+ * The 2019 dev build targets electron-renderer, so the bundles expect a
+ * CommonJS `require` that can load sibling chunks ("./4.js") and Node /
+ * Electron modules ("electron", "events", "fs", ...). This file defines
+ * window.require with just enough of each for the UI to boot in a plain
+ * browser. Load it BEFORE the entry bundle.
+ */
+(function () {
+  "use strict";
+
+  /* ------------------------- tiny EventEmitter ------------------------- */
+  function EventEmitter() {
+    this._events = {};
+  }
+  EventEmitter.prototype.on = function (ev, fn) {
+    (this._events[ev] = this._events[ev] || []).push(fn);
+    return this;
+  };
+  EventEmitter.prototype.addListener = EventEmitter.prototype.on;
+  EventEmitter.prototype.once = function (ev, fn) {
+    const self = this;
+    function wrap() {
+      self.removeListener(ev, wrap);
+      fn.apply(this, arguments);
+    }
+    wrap._orig = fn;
+    return this.on(ev, wrap);
+  };
+  EventEmitter.prototype.removeListener = function (ev, fn) {
+    const list = this._events[ev] || [];
+    this._events[ev] = list.filter(function (f) {
+      return f !== fn && f._orig !== fn;
+    });
+    return this;
+  };
+  EventEmitter.prototype.removeAllListeners = function (ev) {
+    if (ev) delete this._events[ev];
+    else this._events = {};
+    return this;
+  };
+  EventEmitter.prototype.emit = function (ev) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    (this._events[ev] || []).slice().forEach(function (fn) {
+      try {
+        fn.apply(null, args);
+      } catch (e) {
+        console.error("[shim] listener error on", ev, e);
+      }
+    });
+    return this;
+  };
+  EventEmitter.prototype.listenerCount = function (ev) {
+    return (this._events[ev] || []).length;
+  };
+
+  /* ----------------------------- ipcRenderer ---------------------------- */
+  // Renderer<->main IPC becomes a loopback: sends are logged, and a few
+  // channels get canned replies so services relying on them don't hang.
+  const ipcRenderer = new EventEmitter();
+  ipcRenderer.send = function (channel) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    console.log("[ipc→main]", channel, args);
+    const reply = window.__TILLER_IPC_REPLIES__ && window.__TILLER_IPC_REPLIES__[channel];
+    if (reply) {
+      setTimeout(function () {
+        reply(ipcRenderer, args);
+      }, 0);
+    }
+  };
+  ipcRenderer.sendSync = function (channel) {
+    console.log("[ipc→main sync]", channel);
+    return null;
+  };
+  ipcRenderer.invoke = function (channel) {
+    console.log("[ipc invoke]", channel);
+    return Promise.resolve(null);
+  };
+
+  /* ------------------------------- remote ------------------------------- */
+  const fakeWindow = {
+    setSize: function (w, h) {
+      console.log("[remote] setSize", w, h);
+    },
+    getSize: function () {
+      return [window.innerWidth, window.innerHeight];
+    },
+    setPosition: function () {},
+    getPosition: function () {
+      return [0, 0];
+    },
+    show: function () {},
+    hide: function () {},
+    focus: function () {},
+    blur: function () {},
+    close: function () {},
+    isVisible: function () {
+      return true;
+    },
+    isFocused: function () {
+      return true;
+    },
+    setAlwaysOnTop: function () {},
+    setIgnoreMouseEvents: function () {},
+    setResizable: function () {},
+    setMovable: function () {},
+    setOpacity: function () {},
+    openDevTools: function () {},
+    webContents: new EventEmitter(),
+    on: function () {},
+    once: function () {},
+    removeListener: function () {},
+  };
+  const remote = {
+    getCurrentWindow: function () {
+      return fakeWindow;
+    },
+    getCurrentWebContents: function () {
+      return fakeWindow.webContents;
+    },
+    app: {
+      getVersion: function () {
+        return "0.93.3";
+      },
+      getName: function () {
+        return "Tiller";
+      },
+      getPath: function () {
+        return "/tmp";
+      },
+      quit: function () {},
+    },
+    screen: {
+      getPrimaryDisplay: function () {
+        return {
+          workAreaSize: { width: window.screen.width, height: window.screen.height },
+          workArea: { x: 0, y: 0, width: window.screen.width, height: window.screen.height },
+        };
+      },
+      getCursorScreenPoint: function () {
+        return { x: 0, y: 0 };
+      },
+    },
+    shell: {
+      openExternal: function (url) {
+        window.open(url, "_blank");
+      },
+    },
+    process: { platform: "darwin" },
+    require: function (name) {
+      return requireShim(name);
+    },
+  };
+
+  const electron = {
+    ipcRenderer: ipcRenderer,
+    remote: remote,
+    shell: remote.shell,
+    clipboard: {
+      writeText: function (t) {
+        if (navigator.clipboard) navigator.clipboard.writeText(t);
+      },
+    },
+    webFrame: { setZoomFactor: function () {}, setVisualZoomLevelLimits: function () {} },
+  };
+  electron.default = electron;
+
+  /* --------------------------- node built-ins --------------------------- */
+  const pathShim = {
+    join: function () {
+      return Array.prototype.slice
+        .call(arguments)
+        .filter(Boolean)
+        .join("/")
+        .replace(/\/+/g, "/");
+    },
+    resolve: function () {
+      return pathShim.join.apply(null, arguments);
+    },
+    basename: function (p) {
+      return String(p).split("/").pop();
+    },
+    dirname: function (p) {
+      const parts = String(p).split("/");
+      parts.pop();
+      return parts.join("/") || "/";
+    },
+    extname: function (p) {
+      const m = /\.[^./]*$/.exec(String(p));
+      return m ? m[0] : "";
+    },
+    sep: "/",
+  };
+
+  const fsShim = {
+    existsSync: function () {
+      return false;
+    },
+    readFileSync: function () {
+      return "";
+    },
+    readFile: function (p, opts, cb) {
+      (cb || opts)(new Error("fs shim: no file " + p));
+    },
+    writeFile: function (p, data, opts, cb) {
+      (cb || opts)(null);
+    },
+    mkdirSync: function () {},
+    readdirSync: function () {
+      return [];
+    },
+  };
+
+  const osShim = {
+    platform: function () {
+      return "darwin";
+    },
+    release: function () {
+      return "24.0.0";
+    },
+    homedir: function () {
+      return "/Users/demo";
+    },
+    hostname: function () {
+      return "tiller-demo";
+    },
+    type: function () {
+      return "Darwin";
+    },
+    arch: function () {
+      return "x64";
+    },
+  };
+
+  /* --------------------- persisted key/value storage --------------------- */
+  // electron-json-storage + keytar both become localStorage.
+  const jsonStorage = {
+    get: function (key, cb) {
+      let v = {};
+      try {
+        v = JSON.parse(localStorage.getItem("tjs:" + key) || "{}");
+      } catch (e) {}
+      setTimeout(function () {
+        cb(null, v);
+      }, 0);
+    },
+    set: function (key, value, cb) {
+      localStorage.setItem("tjs:" + key, JSON.stringify(value));
+      if (cb)
+        setTimeout(function () {
+          cb(null);
+        }, 0);
+    },
+    has: function (key, cb) {
+      setTimeout(function () {
+        cb(null, localStorage.getItem("tjs:" + key) != null);
+      }, 0);
+    },
+    remove: function (key, cb) {
+      localStorage.removeItem("tjs:" + key);
+      if (cb)
+        setTimeout(function () {
+          cb(null);
+        }, 0);
+    },
+  };
+
+  const keytar = {
+    getPassword: function (service, account) {
+      return Promise.resolve(localStorage.getItem("keytar:" + service + ":" + account));
+    },
+    setPassword: function (service, account, pw) {
+      localStorage.setItem("keytar:" + service + ":" + account, pw);
+      return Promise.resolve();
+    },
+    deletePassword: function (service, account) {
+      localStorage.removeItem("keytar:" + service + ":" + account);
+      return Promise.resolve(true);
+    },
+  };
+
+  /* ------------------------------ registry ------------------------------ */
+  const registry = {
+    electron: electron,
+    events: (function () {
+      const m = { EventEmitter: EventEmitter };
+      m.default = m;
+      return m;
+    })(),
+    fs: fsShim,
+    path: pathShim,
+    os: osShim,
+    util: {
+      inherits: function (ctor, superCtor) {
+        ctor.prototype = Object.create(superCtor.prototype);
+        ctor.prototype.constructor = ctor;
+      },
+      format: function (f) {
+        return String(f);
+      },
+    },
+    url: {
+      parse: function (u) {
+        try {
+          const a = new URL(u, "http://x");
+          return { protocol: a.protocol, host: a.host, pathname: a.pathname, query: a.search };
+        } catch (e) {
+          return {};
+        }
+      },
+    },
+    crypto: {
+      randomBytes: function (n) {
+        const b = new Uint8Array(n);
+        (window.crypto || {}).getRandomValues && window.crypto.getRandomValues(b);
+        b.toString = function (enc) {
+          return Array.prototype.map
+            .call(b, function (x) {
+              return ("0" + x.toString(16)).slice(-2);
+            })
+            .join("");
+        };
+        return b;
+      },
+    },
+    "electron-json-storage": jsonStorage,
+    keytar: keytar,
+    "auto-launch": function AutoLaunch() {
+      this.isEnabled = function () {
+        return Promise.resolve(false);
+      };
+      this.enable = function () {
+        return Promise.resolve();
+      };
+      this.disable = function () {
+        return Promise.resolve();
+      };
+    },
+    "node-hid": {
+      devices: function () {
+        return [];
+      },
+      HID: function () {
+        throw new Error("no HID in browser demo");
+      },
+    },
+    forcefocus: {
+      focusWindow: function () {},
+    },
+    "electron-unhandled": function () {},
+    "electron-updater": {
+      autoUpdater: (function () {
+        const au = new EventEmitter();
+        au.checkForUpdates = function () {
+          return Promise.resolve(null);
+        };
+        au.quitAndInstall = function () {};
+        au.autoDownload = false;
+        return au;
+      })(),
+    },
+    "@sentry/electron": {
+      init: function () {},
+      captureException: function (e) {
+        console.error("[sentry]", e);
+      },
+      captureMessage: function (m) {
+        console.log("[sentry]", m);
+      },
+      withScope: function (fn) {
+        fn({ setExtra: function () {}, setTag: function () {} });
+      },
+    },
+  };
+
+  /* ------------------------------ chunks ------------------------------- */
+  const chunkCache = {};
+  function loadChunkSync(rel) {
+    if (chunkCache[rel]) return chunkCache[rel];
+    // Inlined page: chunks pre-registered on __TILLER_CHUNKS__ by the build.
+    const inline = window.__TILLER_CHUNKS__ && window.__TILLER_CHUNKS__[rel];
+    let source = inline;
+    if (source == null) {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", rel, false); // synchronous, matches require semantics
+      xhr.send(null);
+      if (xhr.status !== 200) throw new Error("chunk fetch failed: " + rel);
+      source = xhr.responseText;
+    }
+    const module = { exports: {} };
+    const fn = new Function("module", "exports", "require", source + "\n//# sourceURL=" + rel);
+    fn(module, module.exports, requireShim);
+    chunkCache[rel] = module.exports;
+    return module.exports;
+  }
+
+  const warned = {};
+  function requireShim(name) {
+    if (registry[name]) return registry[name];
+    if (/^\.\.?\//.test(name) || /\.js$/.test(name)) {
+      return loadChunkSync(name.replace(/^\.\//, ""));
+    }
+    if (!warned[name]) {
+      warned[name] = true;
+      console.warn("[shim] unknown module '" + name + "' — returning stub {}");
+    }
+    return {};
+  }
+
+  window.require = requireShim;
+  // Entry bundles are wrapped as plain scripts; give them a module scope.
+  window.module = { exports: {} };
+  window.exports = window.module.exports;
+  window.global = window;
+  window.process = window.process || {
+    platform: "darwin",
+    env: { NODE_ENV: "development" },
+    versions: { electron: "5.0.1", chrome: "73" },
+    nextTick: function (fn) {
+      setTimeout(fn, 0);
+    },
+    cwd: function () {
+      return "/";
+    },
+    on: function () {},
+  };
+  window.__dirname = "/";
+  window.__filename = "/index.js";
+  window.Buffer = window.Buffer || {
+    from: function (s) {
+      return s;
+    },
+    isBuffer: function () {
+      return false;
+    },
+  };
+
+  console.log("[shim] electron-renderer shim installed");
+})();
