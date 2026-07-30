@@ -1,0 +1,145 @@
+/*
+ * Build the single-file browser demo: dist/tiller-demo.html
+ *
+ * Inlines everything the app needs — the electron shim, the in-page mock
+ * GraphQL backend, the vendor bundle, the compiled 2019 entry bundles and
+ * their async chunks — into one HTML file with a small launcher.
+ *
+ *     NODE_PATH=vendor/node_modules node build-single.js
+ */
+const fs = require("fs");
+const path = require("path");
+const esbuild = require("esbuild");
+
+const DEMO = __dirname;
+const PUBLIC = path.join(DEMO, "..", "public");
+const OUT_DIR = path.join(DEMO, "dist");
+
+function read(p) {
+  return fs.readFileSync(p, "utf8");
+}
+
+function minify(source, label) {
+  try {
+    const r = esbuild.transformSync(source, { minify: true, target: "es2017" });
+    console.log(`${label}: ${(source.length / 1e6).toFixed(2)}MB -> ${(r.code.length / 1e6).toFixed(2)}MB`);
+    return r.code;
+  } catch (e) {
+    console.warn(`${label}: minify failed (${e.message ? e.message.split("\n")[0] : e}), using original`);
+    return source;
+  }
+}
+
+// Embed a JS source as a string literal, safe inside a <script> tag.
+function asLiteral(source) {
+  return JSON.stringify(source).replace(/</g, "\\u003c");
+}
+
+const shim = read(path.join(DEMO, "shim.js"));
+const mock = minify(read(path.join(DEMO, "mock-browser.js")), "mock");
+const vendor = minify(read(path.join(DEMO, "vendor.js")), "vendor");
+
+const chunkNames = fs
+  .readdirSync(PUBLIC)
+  .filter((f) => /^\d+\.js$/.test(f))
+  .sort((a, b) => parseInt(a) - parseInt(b));
+
+const registry = {};
+for (const name of chunkNames) {
+  registry[name] = minify(read(path.join(PUBLIC, name)), name);
+}
+registry["admin_entry.js"] = minify(read(path.join(PUBLIC, "admin_entry.js")), "admin_entry");
+registry["hud_entry.js"] = minify(read(path.join(PUBLIC, "hud_entry.js")), "hud_entry");
+
+const chunkScript =
+  "window.__TILLER_CHUNKS__ = {\n" +
+  Object.entries(registry)
+    .map(([k, v]) => `  ${JSON.stringify(k)}: ${asLiteral(v)}`)
+    .join(",\n") +
+  "\n};";
+
+const launcher = `
+(function () {
+  var params = new URLSearchParams(location.search);
+  var screen = params.get("screen");
+
+  function boot(name) {
+    if (name === "hud") {
+      document.body.className = "lr-c-hud__body";
+      var hud = document.createElement("div");
+      hud.id = "hud";
+      document.body.appendChild(hud);
+      window.require("./hud_entry.js");
+      // The HUD boots hidden and waits for the tray to summon it.
+      setTimeout(function () {
+        window.__TILLER_EMIT__("hud-did-show-from-tray", {}, "true");
+      }, 1200);
+    } else {
+      document.body.id = "admin-body";
+      var admin = document.createElement("div");
+      admin.id = "admin";
+      document.body.appendChild(admin);
+      window.require("./admin_entry.js");
+    }
+  }
+
+  if (screen === "hud" || screen === "admin") {
+    boot(screen);
+    return;
+  }
+
+  // Launcher chrome.
+  document.body.innerHTML =
+    '<div class="tl-launch">' +
+    '<div class="tl-card-wrap">' +
+    '<h1>Tiller</h1>' +
+    '<p class="tl-sub">Time tracking that puts focused, deliberate work first.<br>' +
+    "Live demo of the original desktop app, running in your browser on sample data.</p>" +
+    '<div class="tl-cards">' +
+    '<a class="tl-card" href="?screen=admin"><span class="tl-card-title">Reports</span>' +
+    '<span class="tl-card-desc">Day / week / month timelines, billable totals and per-project breakdowns</span></a>' +
+    '<a class="tl-card" href="?screen=hud"><span class="tl-card-title">HUD</span>' +
+    '<span class="tl-card-desc">The always-on-top timer switcher, with a live running timer</span></a>' +
+    "</div>" +
+    '<p class="tl-note">Data resets on reload &middot; nothing leaves this page</p>' +
+    "</div></div>";
+})();
+`;
+
+const css = `
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  .tl-launch {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #17191c; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    text-align: center;
+  }
+  .tl-launch h1 { font-size: 44px; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 12px; }
+  .tl-sub { color: #9aa1a9; font-size: 15px; line-height: 1.55; margin: 0 0 36px; }
+  .tl-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .tl-card {
+    display: block; width: 240px; padding: 22px 20px; border-radius: 10px;
+    background: #22262b; border: 1px solid #2f343a; text-decoration: none; color: inherit;
+    transition: transform 0.12s ease, border-color 0.12s ease; text-align: left;
+  }
+  .tl-card:hover { transform: translateY(-2px); border-color: #137cbd; }
+  .tl-card-title { display: block; font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .tl-card-desc { display: block; color: #9aa1a9; font-size: 13px; line-height: 1.5; }
+  .tl-note { color: #5c646d; font-size: 12px; margin-top: 32px; }
+`;
+
+const html = `<meta charset="utf-8">
+<title>Tiller</title>
+<style>${css}</style>
+<body>
+<script>${shim}</script>
+<script>${mock}</script>
+<script>${vendor}</script>
+<script>${chunkScript}</script>
+<script>${launcher}</script>
+`;
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const out = path.join(OUT_DIR, "tiller-demo.html");
+fs.writeFileSync(out, html);
+console.log(`\n${out}: ${(html.length / 1e6).toFixed(2)}MB`);

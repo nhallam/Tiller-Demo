@@ -69,9 +69,38 @@
       }, 0);
     }
   };
+  // A decodable, never-expiring fake JWT for the demo user (alg "none").
+  function b64url(obj) {
+    return btoa(JSON.stringify(obj)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  const FAKE_JWT =
+    b64url({ alg: "none", typ: "JWT" }) +
+    "." +
+    b64url({
+      sub: "auth0|demo-user",
+      email: "nick@gettiller.com",
+      name: "Nick",
+      nickname: "nick",
+      exp: 4102444800,
+      iat: Math.floor(Date.now() / 1000),
+      aud: "https://localhost:8080",
+    }) +
+    ".";
+
+  const SYNC_REPLIES = {
+    "get-stored-access-token": function () {
+      return { accessToken: FAKE_JWT };
+    },
+    "set-onboarding": function (args) {
+      return { ok: true, value: args[0] };
+    },
+  };
+
   ipcRenderer.sendSync = function (channel) {
+    const args = Array.prototype.slice.call(arguments, 1);
     console.log("[ipc→main sync]", channel);
-    return null;
+    const handler = SYNC_REPLIES[channel];
+    return handler ? handler(args) : null;
   };
   ipcRenderer.invoke = function (channel) {
     console.log("[ipc invoke]", channel);
@@ -372,6 +401,55 @@
         fn({ setExtra: function () {}, setTag: function () {} });
       },
     },
+    constants: {},
+    "fs-jetpack": {
+      cwd: function () {
+        return registry["fs-jetpack"];
+      },
+      read: function () {
+        return null;
+      },
+      write: function () {},
+      exists: function () {
+        return false;
+      },
+      path: function () {
+        return "/";
+      },
+    },
+    mixpanel: {
+      init: function () {
+        return {
+          track: function () {},
+          identify: function () {},
+          people: { set: function () {} },
+          register: function () {},
+        };
+      },
+    },
+    "relay-devtools": {
+      installRelayDevTools: function () {},
+    },
+    "request-promise": (function () {
+      function rp(opts) {
+        const url = typeof opts === "string" ? opts : opts.uri || opts.url;
+        return fetch(url, {
+          method: (opts && opts.method) || "GET",
+          headers: (opts && opts.headers) || {},
+          body: opts && opts.body ? JSON.stringify(opts.body) : undefined,
+        }).then(function (r) {
+          return opts && opts.json ? r.json() : r.text();
+        });
+      }
+      rp.get = function (u) {
+        return rp(u);
+      };
+      rp.post = function (o) {
+        o.method = "POST";
+        return rp(o);
+      };
+      return rp;
+    })(),
   };
 
   /* ------------------------------ chunks ------------------------------- */
@@ -397,6 +475,8 @@
 
   const warned = {};
   function requireShim(name) {
+    const vend = window.__VENDOR_MODULES__ || {};
+    if (Object.prototype.hasOwnProperty.call(vend, name)) return vend[name];
     if (registry[name]) return registry[name];
     if (/^\.\.?\//.test(name) || /\.js$/.test(name)) {
       return loadChunkSync(name.replace(/^\.\//, ""));
@@ -435,6 +515,27 @@
       return false;
     },
   };
+
+  // First-run state for the demo: onboarding done, demo account signed in.
+  const prefix = "com.gettiller.electron.development";
+  if (!localStorage.getItem("tjs:" + prefix + ".onboarding")) {
+    localStorage.setItem("tjs:" + prefix + ".onboarding", JSON.stringify({ onboarding: false }));
+    localStorage.setItem("tjs:" + prefix + ".email", JSON.stringify({ email: "nick@gettiller.com" }));
+  }
+
+  // Expose for the harness/console: fake a message from the main process.
+  window.__TILLER_EMIT__ = function () {
+    ipcRenderer.emit.apply(ipcRenderer, arguments);
+  };
+
+  // The HUD boots hidden and waits for the tray to summon it — do that here.
+  window.addEventListener("load", function () {
+    if (document.getElementById("hud")) {
+      setTimeout(function () {
+        ipcRenderer.emit("hud-did-show-from-tray", {}, "true");
+      }, 1200);
+    }
+  });
 
   console.log("[shim] electron-renderer shim installed");
 })();

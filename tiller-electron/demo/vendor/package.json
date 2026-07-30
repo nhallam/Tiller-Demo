@@ -1,0 +1,38 @@
+{
+  "name": "tiller-demo-vendor",
+  "private": true,
+  "description": "Runtime dependencies for running the 2019 electron-renderer bundles in a browser. Versions pinned to the original app's package.json.",
+  "dependencies": {
+    "@blueprintjs/core": "2.2.1",
+    "@blueprintjs/select": "2.0.1",
+    "farce": "0.2.7",
+    "found": "0.3.20",
+    "found-relay": "0.4.0-alpha.3",
+    "graphql": "^14.1.1",
+    "konva": "3.2.4",
+    "lodash": "4.17.5",
+    "moment": "2.22.1",
+    "moment-duration-format": "2.2.2",
+    "moment-range": "3.1.1",
+    "mouse-wheel": "1.2.0",
+    "prop-types": "15.7.1",
+    "react": "16.8.1",
+    "react-addons-css-transition-group": "15.6.2",
+    "react-dates": "19.0.3",
+    "react-dom": "16.8.1",
+    "react-infinite-calendar": "2.3.1",
+    "react-konva": "16.8.6",
+    "react-loadable": "5.5.0",
+    "react-moment-proptypes": "1.5.0",
+    "react-relay": "2.0.0",
+    "react-rnd": "9.1.2",
+    "react-sortable-tree": "2.6.2",
+    "react-sortable-tree-theme-file-explorer": "2.0.0",
+    "react-switch": "2.3.0",
+    "react-textarea-autosize": "7.1.0",
+    "relay-runtime": "2.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}
