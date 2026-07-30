@@ -1,0 +1,13 @@
+{
+  "parentId": "1AJPTy6zzS7WB5kV_nQOMumBcfvi-f61y",
+  "children": [
+    {"title": "settings", "id": "1qZ8yWgJv1_3z2TzvsVSuh2N8cYck3ZO3", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "auth", "id": "1eHPMXOE3cw2la7mgR9BcMPPs2lMKRrm0", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "native", "id": "1FanrYxSCuhUsQSFJf-Af-gxH8yW1lADI", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "web", "id": "1_fQPHQmELaBsIJz4N_797sjTEAkJ2nmq", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "analytics", "id": "1X8um2k5HokKbKSuX5EMKSw9LQW3V8kCn", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "store", "id": "12xi9L-wAnj4yn7r6MzhXvpYo5xvdRh-v", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "config", "id": "1QBUQmSr_8RhJuEl4tKVqyDt4TxaqDn2A", "mimeType": "application/vnd.google-apps.folder", "size": null},
+    {"title": "integry", "id": "1s0fir2CHBGiVwPHrioPN6ZsOBdZdGdA8", "mimeType": "application/vnd.google-apps.folder", "size": null}
+  ]
+}
