@@ -1,0 +1,34 @@
+{
+  "name": "development",
+  "serverUrl": "http://localhost:8080/graphql",
+  "serverUrlDev": "http://172.17.10.56:8080/graphql",
+  "serverHealthCheck": "http://localhost:8080/",
+  "serverHealthPollInterval": 30000,
+  "serverRequestTimeout": 30000,
+  "sentryDsn": "https://99c707767874496fb87c54b690d4aa24@sentry.io/1237130",
+  "mixpanelToken": "247c1f65a23e62183b4f1a5100c9e578",
+  "gaTrackingCode": "UA-101176866-3",
+  "disableSentryLogging": true,
+  "openDevTools": false,
+  "openRelayDevTools": false,
+  "showTestOverlay": false,
+  "logSensitive": false,
+  "autoUpdateInterval": 60000,
+  "errorStatusLingerInterval": 5000,
+  "authStorage": {
+    "accountName": "Tiller development",
+    "accessTokenKey": "com.gettiller.electron.development.access-token",
+    "accessTokenExpiryKey": "com.gettiller.electron.development.access-token-expiry",
+    "refreshTokenKey": "com.gettiller.electron.development.refresh-token"
+  },
+  "auth0": {
+    "audience": "https://localhost:8080",
+    "clientId": "V0ZqUCv1AnzemIyx0QJa4PMHfjb6t9bq",
+    "authorizeEndpoint": "https://tiller-dev.au.auth0.com/authorize",
+    "redirectUri": "https://tiller-dev.au.auth0.com/mobile",
+    "tokenEndpoint": "https://tiller-dev.au.auth0.com/oauth/token",
+    "revokeEndpoint": "https://tiller-dev.au.auth0.com/oauth/revoke",
+    "userInfoEndpoint": "https://tiller-dev.au.auth0.com/userinfo",
+    "scope": "offline_access%20openid%20email%20profile"
+  }
+}

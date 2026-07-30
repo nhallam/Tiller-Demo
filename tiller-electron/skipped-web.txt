@@ -1,0 +1,6 @@
+# Skipped files (not downloaded): path, size in bytes, reason
+src/web/mp4/Tap-New.mp4	9540131	mp4 extension, >2MB
+src/web/mp4/DoubleTap-New.mp4	9685728	mp4 extension, >2MB
+src/web/mp4/EditTimers-New.mp4	7742382	mp4 extension, >2MB
+src/web/mp4/Turn-New.mp4	10265186	mp4 extension, >2MB
+src/web/mp4/Hold-New.mp4	7241141	mp4 extension, >2MB

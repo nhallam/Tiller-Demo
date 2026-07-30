@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node build/watch.js --env=development)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(NODE_OPTIONS=--openssl-legacy-provider node build/watch.js --env=development)",
+      "Bash(pkill -f \"electron .\")",
+      "Bash(pkill -f \"watch.js\")",
+      "Bash(pkill -f \"Electron\")",
+      "Bash(pkill -f \"electron\")",
+      "Bash(echo \"Started PID: $!\")"
+    ]
+  }
+}

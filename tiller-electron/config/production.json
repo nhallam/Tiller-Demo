@@ -1,0 +1,33 @@
+{
+  "name": "production",
+  "serverUrl": "https://api.gettiller.com/graphql",
+  "serverHealthCheck": "https://api.gettiller.com/",
+  "serverHealthPollInterval": 30000,
+  "serverRequestTimeout": 30000,
+  "sentryDsn": "https://99c707767874496fb87c54b690d4aa24@sentry.io/1237130",
+  "mixpanelToken": "df172099ab3dc697c52ec7a3bf4860a8",
+  "gaTrackingCode": "UA-101176866-3",
+  "disableSentryLogging": false,
+  "openDevTools": false,
+  "openRelayDevTools": false,
+  "showTestOverlay": false,
+  "logSensitive": false,
+  "autoUpdateInterval": 60000,
+  "errorStatusLingerInterval": 5000,
+  "authStorage": {
+    "accountName": "Tiller",
+    "accessTokenKey": "com.gettiller.electron.access-token",
+    "accessTokenExpiryKey": "com.gettiller.electron.access-token-expiry",
+    "refreshTokenKey": "com.gettiller.electron.refresh-token"
+  },
+  "auth0": {
+    "audience": "https://api.gettiller.com/",
+    "clientId": "bU5LI6NprOVtRMXCqVE5zDVaCb5uu94j",
+    "authorizeEndpoint": "https://login.gettiller.com/authorize",
+    "redirectUri": "https://login.gettiller.com/mobile",
+    "tokenEndpoint": "https://login.gettiller.com/oauth/token",
+    "revokeEndpoint": "https://login.gettiller.com/oauth/revoke",
+    "userInfoEndpoint": "https://login.gettiller.com/userinfo",
+    "scope": "offline_access%20openid%20email%20profile"
+  }
+}
