@@ -62,6 +62,23 @@
   ipcRenderer.send = function (channel) {
     const args = Array.prototype.slice.call(arguments, 1);
     console.log("[ipc→main]", channel, args);
+
+    // In Electron, main relays this to the HUD window. Here the HUD is a
+    // separate page load: persist the request and switch to the HUD screen.
+    if (channel === "replay-onboarding") {
+      localStorage.setItem("tiller-demo:replay-onboarding", "1");
+      setTimeout(function () {
+        if (document.getElementById("admin")) {
+          if (location.hash) {
+            location.hash = "hud";
+            location.reload();
+          } else {
+            location.href = "hud.html";
+          }
+        }
+      }, 50);
+    }
+
     const reply = window.__TILLER_IPC_REPLIES__ && window.__TILLER_IPC_REPLIES__[channel];
     if (reply) {
       setTimeout(function () {
@@ -366,12 +383,39 @@
         return Promise.resolve();
       };
     },
+    // A phantom Tiller puck, always attached: lets onboarding's "checking
+    // for connection" step succeed. It never emits input (gestures come
+    // from the keyboard device instead) and swallows LED writes.
     "node-hid": {
       devices: function () {
-        return [];
+        return [
+          {
+            vendorId: 5840,
+            productId: 3552,
+            product: "Tiller-T1.01",
+            manufacturer: "Tiller",
+            path: "demo-tiller-device",
+            release: 257,
+            interface: 0,
+          },
+        ];
       },
       HID: function () {
-        throw new Error("no HID in browser demo");
+        return {
+          on: function () {},
+          read: function () {},
+          readSync: function () {
+            return [];
+          },
+          write: function () {
+            return 0;
+          },
+          pause: function () {},
+          resume: function () {},
+          close: function () {},
+          removeAllListeners: function () {},
+          setNonBlocking: function () {},
+        };
       },
     },
     forcefocus: {
@@ -516,6 +560,13 @@
     },
   };
 
+  // The router persists its last route (e.g. the admin's /settings) across
+  // page loads; another screen booting with a foreign route renders
+  // "Not found". Each demo boot starts fresh at "/".
+  try {
+    sessionStorage.removeItem("@@farce/state");
+  } catch (e) {}
+
   // First-run state for the demo: onboarding done, demo account signed in.
   const prefix = "com.gettiller.electron.development";
   if (!localStorage.getItem("tjs:" + prefix + ".onboarding")) {
@@ -523,17 +574,59 @@
     localStorage.setItem("tjs:" + prefix + ".email", JSON.stringify({ email: "nick@gettiller.com" }));
   }
 
+  // Rewrite media that ships inside the page (window.__TILLER_ASSETS__,
+  // basename -> data URI) — the app references it by relative URL, which has
+  // nowhere to resolve to in the single-file build.
+  function rewriteAssetSrc(el) {
+    const assets = window.__TILLER_ASSETS__;
+    if (!assets || !el.getAttribute) return;
+    const src = el.getAttribute("src");
+    if (!src || src.indexOf("data:") === 0) return;
+    const base = src.split("/").pop().split("?")[0];
+    if (assets[base]) el.setAttribute("src", assets[base]);
+  }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      if (m.type === "attributes") rewriteAssetSrc(m.target);
+      (m.addedNodes || []).forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        rewriteAssetSrc(n);
+        if (n.querySelectorAll) n.querySelectorAll("img,source,video").forEach(rewriteAssetSrc);
+      });
+    });
+  }).observe(document.documentElement, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["src"],
+  });
+
   // Expose for the harness/console: fake a message from the main process.
   window.__TILLER_EMIT__ = function () {
     ipcRenderer.emit.apply(ipcRenderer, arguments);
   };
 
   // The HUD boots hidden and waits for the tray to summon it — do that here.
+  // If settings requested an onboarding replay, restart the walkthrough too.
   window.addEventListener("load", function () {
     if (document.getElementById("hud")) {
+      const replay = localStorage.getItem("tiller-demo:replay-onboarding") === "1";
+      if (replay) localStorage.removeItem("tiller-demo:replay-onboarding");
       setTimeout(function () {
         ipcRenderer.emit("hud-did-show-from-tray", {}, "true");
       }, 1200);
+      if (replay) {
+        setTimeout(function () {
+          ipcRenderer.emit("replay-onboarding-redraw", {}, "true");
+        }, 1700);
+      }
+      // Electron's main process re-broadcasts the device's connected state
+      // every 2s; onboarding's "checking for connection" step waits for it.
+      setTimeout(function () {
+        setInterval(function () {
+          ipcRenderer.emit("CONNECT", {}, "");
+        }, 2000);
+      }, 1500);
     }
   });
 

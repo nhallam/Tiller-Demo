@@ -36,6 +36,7 @@ function asLiteral(source) {
 }
 
 const shim = read(path.join(DEMO, "shim.js"));
+const assets = fs.existsSync(path.join(DEMO, "assets.js")) ? read(path.join(DEMO, "assets.js")) : "";
 const mock = minify(read(path.join(DEMO, "mock-browser.js")), "mock");
 const vendor = minify(read(path.join(DEMO, "vendor.js")), "vendor");
 
@@ -154,6 +155,7 @@ const launcherWithCss = launcher.replace("CSS_LITERAL", asLiteral(css));
 const html = `<meta charset="utf-8">
 <title>Tiller</title>
 <body>
+<script>${assets}</script>
 <script>${shim}</script>
 <script>${mock}</script>
 <script>${vendor}</script>
