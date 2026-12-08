@@ -37,6 +37,7 @@ function asLiteral(source) {
 
 const shim = read(path.join(DEMO, "shim.js"));
 const reportsExtras = read(path.join(DEMO, "reports-extras.js"));
+const hudExtras = read(path.join(DEMO, "hud-extras.js"));
 const assets = fs.existsSync(path.join(DEMO, "assets.js")) ? read(path.join(DEMO, "assets.js")) : "";
 const mock = minify(read(path.join(DEMO, "mock-browser.js")), "mock");
 const vendor = minify(read(path.join(DEMO, "vendor.js")), "vendor");
@@ -51,7 +52,12 @@ for (const name of chunkNames) {
   registry[name] = minify(read(path.join(PUBLIC, name)), name);
 }
 registry["admin_entry.js"] = minify(read(path.join(PUBLIC, "admin_entry.js")), "admin_entry");
-registry["hud_entry.js"] = minify(read(path.join(PUBLIC, "hud_entry.js")), "hud_entry");
+// On release the list settles on the nearest row. The original took 320ms;
+// hud-extras.js already holds the list close to a row, so it can be quicker.
+const HUD_SETTLE = { from: "total:320", to: "total:150" };
+const hudEntry = read(path.join(PUBLIC, "hud_entry.js"));
+if (hudEntry.split(HUD_SETTLE.from).length !== 2) throw new Error("hud_entry.js: expected one settle duration to shorten");
+registry["hud_entry.js"] = minify(hudEntry.replace(HUD_SETTLE.from, HUD_SETTLE.to), "hud_entry");
 
 const chunkScript =
   "window.__TILLER_CHUNKS__ = {\n" +
@@ -155,6 +161,7 @@ const html = `<meta charset="utf-8">
 <script>${assets}</script>
 <script>${shim}</script>
 <script>${reportsExtras}</script>
+<script>${hudExtras}</script>
 <script>${mock}</script>
 <script>${vendor}</script>
 <script>${chunkScript}</script>

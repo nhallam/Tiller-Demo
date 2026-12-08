@@ -34,6 +34,10 @@ app.setPath("userData", app.getPath("userData") + " Demo");
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
+// The HUD clicks softly as the puck turns past each timer. Turning the puck
+// is not a "user gesture" to Chromium, so sound has to be allowed without one.
+app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
+
 const backend = createBackend(fs.readFileSync(path.join(__dirname, "assets", "schema.graphql"), "utf8"));
 
 let adminWindow = null;
@@ -475,6 +479,7 @@ ipcMain.handle("tiller:graphql", async (event, query, variables) => {
     const after = runningTimeslotId();
     if (after && after !== before) {
       log("hud: timer started (" + before + " -> " + after + "), hiding shortly");
+      hudWindow.webContents.executeJavaScript("window.__tillerHudChime && window.__tillerHudChime()").catch(() => {});
       hideHudAfterStart();
     }
   }

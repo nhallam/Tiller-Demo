@@ -144,12 +144,25 @@ const SAVE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tiller-e2e-"));
     await wait(700);
     await inMain(() => global.__fakeTiller.turn(30));
     await wait(900);
+    // The demo's HUD: no filter bar, a click as the selection changed, and
+    // the list settled exactly on a row.
+    const hudLook = await hud.evaluate(() => ({
+      nav: getComputedStyle(document.querySelector(".lr-c-hud__nav")).display,
+      radius: getComputedStyle(document.querySelector(".lr-c-hud")).borderRadius,
+      clicks: window.__tillerHudClicks,
+      list: document.querySelector(".lr-c-hud__backgroundtimers__list").style.transform,
+    }));
+    assert.strictEqual(hudLook.nav, "none", "the HUD's filter bar is hidden");
+    assert.strictEqual(hudLook.radius, "10px", "the HUD has rounded corners");
+    assert.ok(hudLook.clicks >= 1, "turning past a timer clicks");
+    assert.strictEqual(hudLook.list, "translateY(-100px)", "the list settled on the next timer");
     await inMain(() => global.__fakeTiller.tap());
     const started = await until("tap starts another timer", async () => {
       const r = await runningIds();
       return r.length === 1 && r[0] !== "Acme Corp — Website Redesign" ? r : null;
     }, 8000);
     await shot(hud, "3-hud-after-turn-and-tap");
+    assert.ok((await hud.evaluate(() => window.__tillerHudChimes)) >= 1, "starting a timer chimes");
 
     // --- Starting a timer dismisses the HUD after a moment
     await until("HUD hidden after a timer starts", () => inMain(() => !global.__tillerTest.getWindows().hudWindow.isVisible()), 4000);

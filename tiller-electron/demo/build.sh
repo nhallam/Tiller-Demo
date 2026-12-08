@@ -4,6 +4,7 @@
 #   vendor.js          the npm packages the 2019 bundles require() at runtime
 #   mock-browser.js    the in-page GraphQL transport + sample-data backend
 #   reports-extras.js  additions to the Reports screen (pie view, working-hours day)
+#   hud-extras.js      changes to the HUD (glass selection, detents, click)
 #   dist/tiller-demo.html, ../app/renderer/tiller.html   the single-file page
 #
 #     ./build.sh
