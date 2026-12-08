@@ -104,6 +104,9 @@ async function until(what, fn, timeout) {
     }, 8000);
     await shot(hud, "3-hud-after-turn-and-tap");
 
+    // --- Starting a timer dismisses the HUD after a moment
+    await until("HUD hidden after a timer starts", () => inMain(() => !global.__tillerTest.getWindows().hudWindow.isVisible()), 4000);
+
     // --- Both windows read the same data
     const adminSees = await admin.evaluate(async () => {
       const r = await fetch("http://localhost:8080/graphql", {

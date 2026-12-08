@@ -183,6 +183,9 @@ function wireDevice() {
       touchDiagnostics();
     }
 
+    // Reaching for the puck again keeps the HUD up.
+    if (name === "TOUCH" || name === "CLOCKWISE" || name === "ANTICLOCKWISE") cancelHideAfterStart();
+
     // As the original: a touch summons the HUD, a (re)connect restores the LED.
     if (name === "TOUCH") showHud("tiller");
     else if (name === "CONNECT") timerStatus.apply();
@@ -287,9 +290,16 @@ function createHudWindow() {
   });
 }
 
+// A dismissal in progress: the HUD has been told it is going and is hidden
+// when this fires. Summoning it in the meantime calls the dismissal off.
+let blurTimer = null;
+
 function showHud(source, force) {
   if (!hudWindow) createHudWindow();
-  if (!force && !onboarding && hudWindow.isVisible() && hudWindow.isFocused()) return;
+  const wasLeaving = blurTimer !== null;
+  clearTimeout(blurTimer);
+  blurTimer = null;
+  if (!force && !onboarding && !wasLeaving && hudWindow.isVisible() && hudWindow.isFocused()) return;
 
   if (!hudWindow.isVisible()) hudSummonedFromOutside = BrowserWindow.getFocusedWindow() === null;
 
@@ -309,7 +319,9 @@ function showHud(source, force) {
 function blurHud() {
   if (!hudWindow) return;
   sendToHud("hud-will-blur", "");
-  setTimeout(() => {
+  clearTimeout(blurTimer);
+  blurTimer = setTimeout(() => {
+    blurTimer = null;
     if (!hudWindow || hudWindow.isDestroyed()) return;
     hudWindow.setAlwaysOnTop(false);
     if (onboarding) {
@@ -429,7 +441,45 @@ ipcMain.on("tiller:from-renderer", (event, channel, args) => {
   if (handler) handler.apply(null, args);
 });
 
-ipcMain.handle("tiller:graphql", (event, query, variables) => backend.execute(query, variables));
+// The HUD has done its job once a timer is started from it, so it steps aside
+// after a moment. A start shows up here as a new open timeslot.
+const HIDE_HUD_AFTER_START_MS = 500;
+let hideAfterStartTimer = null;
+
+function runningTimeslotId() {
+  for (const timer of backend.store.timers) {
+    const open = timer.timeslots.find((slot) => !slot.end);
+    if (open) return open.id;
+  }
+  return null;
+}
+
+function cancelHideAfterStart() {
+  clearTimeout(hideAfterStartTimer);
+  hideAfterStartTimer = null;
+}
+
+function hideHudAfterStart() {
+  cancelHideAfterStart();
+  hideAfterStartTimer = setTimeout(() => {
+    hideAfterStartTimer = null;
+    if (hudWindow && hudWindow.isVisible() && !onboarding) blurHud();
+  }, HIDE_HUD_AFTER_START_MS);
+}
+
+ipcMain.handle("tiller:graphql", async (event, query, variables) => {
+  const fromHud = hudWindow && !hudWindow.isDestroyed() && event.sender === hudWindow.webContents;
+  const before = fromHud ? runningTimeslotId() : null;
+  const result = await backend.execute(query, variables);
+  if (fromHud && !onboarding) {
+    const after = runningTimeslotId();
+    if (after && after !== before) {
+      log("hud: timer started (" + before + " -> " + after + "), hiding shortly");
+      hideHudAfterStart();
+    }
+  }
+  return result;
+});
 
 ipcMain.on("tiller:set-ignore-mouse-events", (event, ignore, options) => {
   const win = BrowserWindow.fromWebContents(event.sender);
