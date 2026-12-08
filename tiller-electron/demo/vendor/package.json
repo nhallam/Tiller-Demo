@@ -30,6 +30,7 @@
     "react-sortable-tree-theme-file-explorer": "2.0.0",
     "react-switch": "2.3.0",
     "react-textarea-autosize": "7.1.0",
+    "react-transition-group": "2.9.0",
     "relay-runtime": "2.0.0"
   },
   "devDependencies": {

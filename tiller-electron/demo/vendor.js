@@ -22238,350 +22238,6 @@
     }
   });
 
-  // node_modules/chain-function/index.js
-  var require_chain_function = __commonJS({
-    "node_modules/chain-function/index.js"(exports, module) {
-      module.exports = function chain() {
-        var len = arguments.length;
-        var args = [];
-        for (var i = 0; i < len; i++)
-          args[i] = arguments[i];
-        args = args.filter(function(fn) {
-          return fn != null;
-        });
-        if (args.length === 0) return void 0;
-        if (args.length === 1) return args[0];
-        return args.reduce(function(current, next) {
-          return function chainedFunction() {
-            current.apply(this, arguments);
-            next.apply(this, arguments);
-          };
-        });
-      };
-    }
-  });
-
-  // node_modules/warning/browser.js
-  var require_browser = __commonJS({
-    "node_modules/warning/browser.js"(exports, module) {
-      "use strict";
-      var warning = function() {
-      };
-      if (true) {
-        warning = function(condition, format, args) {
-          var len = arguments.length;
-          args = new Array(len > 2 ? len - 2 : 0);
-          for (var key = 2; key < len; key++) {
-            args[key - 2] = arguments[key];
-          }
-          if (format === void 0) {
-            throw new Error(
-              "`warning(condition, format, ...args)` requires a warning message argument"
-            );
-          }
-          if (format.length < 10 || /^[s\W]*$/.test(format)) {
-            throw new Error(
-              "The warning format should be able to uniquely identify this warning. Please, use a more descriptive format than: " + format
-            );
-          }
-          if (!condition) {
-            var argIndex = 0;
-            var message = "Warning: " + format.replace(/%s/g, function() {
-              return args[argIndex++];
-            });
-            if (typeof console !== "undefined") {
-              console.error(message);
-            }
-            try {
-              throw new Error(message);
-            } catch (x) {
-            }
-          }
-        };
-      }
-      module.exports = warning;
-    }
-  });
-
-  // node_modules/react-transition-group/utils/ChildMapping.js
-  var require_ChildMapping = __commonJS({
-    "node_modules/react-transition-group/utils/ChildMapping.js"(exports) {
-      "use strict";
-      exports.__esModule = true;
-      exports.getChildMapping = getChildMapping;
-      exports.mergeChildMappings = mergeChildMappings;
-      var _react = require_react();
-      function getChildMapping(children) {
-        if (!children) {
-          return children;
-        }
-        var result = {};
-        _react.Children.map(children, function(child) {
-          return child;
-        }).forEach(function(child) {
-          result[child.key] = child;
-        });
-        return result;
-      }
-      function mergeChildMappings(prev, next) {
-        prev = prev || {};
-        next = next || {};
-        function getValueForKey(key) {
-          if (next.hasOwnProperty(key)) {
-            return next[key];
-          }
-          return prev[key];
-        }
-        var nextKeysPending = {};
-        var pendingKeys = [];
-        for (var prevKey in prev) {
-          if (next.hasOwnProperty(prevKey)) {
-            if (pendingKeys.length) {
-              nextKeysPending[prevKey] = pendingKeys;
-              pendingKeys = [];
-            }
-          } else {
-            pendingKeys.push(prevKey);
-          }
-        }
-        var i = void 0;
-        var childMapping = {};
-        for (var nextKey in next) {
-          if (nextKeysPending.hasOwnProperty(nextKey)) {
-            for (i = 0; i < nextKeysPending[nextKey].length; i++) {
-              var pendingNextKey = nextKeysPending[nextKey][i];
-              childMapping[nextKeysPending[nextKey][i]] = getValueForKey(pendingNextKey);
-            }
-          }
-          childMapping[nextKey] = getValueForKey(nextKey);
-        }
-        for (i = 0; i < pendingKeys.length; i++) {
-          childMapping[pendingKeys[i]] = getValueForKey(pendingKeys[i]);
-        }
-        return childMapping;
-      }
-    }
-  });
-
-  // node_modules/react-transition-group/TransitionGroup.js
-  var require_TransitionGroup = __commonJS({
-    "node_modules/react-transition-group/TransitionGroup.js"(exports, module) {
-      "use strict";
-      exports.__esModule = true;
-      var _extends = Object.assign || function(target) {
-        for (var i = 1; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (Object.prototype.hasOwnProperty.call(source, key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      };
-      var _chainFunction = require_chain_function();
-      var _chainFunction2 = _interopRequireDefault(_chainFunction);
-      var _react = require_react();
-      var _react2 = _interopRequireDefault(_react);
-      var _propTypes = require_prop_types();
-      var _propTypes2 = _interopRequireDefault(_propTypes);
-      var _warning = require_browser();
-      var _warning2 = _interopRequireDefault(_warning);
-      var _ChildMapping = require_ChildMapping();
-      function _interopRequireDefault(obj) {
-        return obj && obj.__esModule ? obj : { default: obj };
-      }
-      function _classCallCheck(instance, Constructor) {
-        if (!(instance instanceof Constructor)) {
-          throw new TypeError("Cannot call a class as a function");
-        }
-      }
-      function _possibleConstructorReturn(self2, call) {
-        if (!self2) {
-          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-        }
-        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
-      }
-      function _inherits(subClass, superClass) {
-        if (typeof superClass !== "function" && superClass !== null) {
-          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
-        }
-        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
-        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
-      }
-      var propTypes = {
-        component: _propTypes2.default.any,
-        childFactory: _propTypes2.default.func,
-        children: _propTypes2.default.node
-      };
-      var defaultProps = {
-        component: "span",
-        childFactory: function childFactory(child) {
-          return child;
-        }
-      };
-      var TransitionGroup = function(_React$Component) {
-        _inherits(TransitionGroup2, _React$Component);
-        function TransitionGroup2(props, context) {
-          _classCallCheck(this, TransitionGroup2);
-          var _this = _possibleConstructorReturn(this, _React$Component.call(this, props, context));
-          _this.performAppear = function(key, component) {
-            _this.currentlyTransitioningKeys[key] = true;
-            if (component.componentWillAppear) {
-              component.componentWillAppear(_this._handleDoneAppearing.bind(_this, key, component));
-            } else {
-              _this._handleDoneAppearing(key, component);
-            }
-          };
-          _this._handleDoneAppearing = function(key, component) {
-            if (component.componentDidAppear) {
-              component.componentDidAppear();
-            }
-            delete _this.currentlyTransitioningKeys[key];
-            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
-            if (!currentChildMapping || !currentChildMapping.hasOwnProperty(key)) {
-              _this.performLeave(key, component);
-            }
-          };
-          _this.performEnter = function(key, component) {
-            _this.currentlyTransitioningKeys[key] = true;
-            if (component.componentWillEnter) {
-              component.componentWillEnter(_this._handleDoneEntering.bind(_this, key, component));
-            } else {
-              _this._handleDoneEntering(key, component);
-            }
-          };
-          _this._handleDoneEntering = function(key, component) {
-            if (component.componentDidEnter) {
-              component.componentDidEnter();
-            }
-            delete _this.currentlyTransitioningKeys[key];
-            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
-            if (!currentChildMapping || !currentChildMapping.hasOwnProperty(key)) {
-              _this.performLeave(key, component);
-            }
-          };
-          _this.performLeave = function(key, component) {
-            _this.currentlyTransitioningKeys[key] = true;
-            if (component.componentWillLeave) {
-              component.componentWillLeave(_this._handleDoneLeaving.bind(_this, key, component));
-            } else {
-              _this._handleDoneLeaving(key, component);
-            }
-          };
-          _this._handleDoneLeaving = function(key, component) {
-            if (component.componentDidLeave) {
-              component.componentDidLeave();
-            }
-            delete _this.currentlyTransitioningKeys[key];
-            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
-            if (currentChildMapping && currentChildMapping.hasOwnProperty(key)) {
-              _this.keysToEnter.push(key);
-            } else {
-              _this.setState(function(state) {
-                var newChildren = _extends({}, state.children);
-                delete newChildren[key];
-                return { children: newChildren };
-              });
-            }
-          };
-          _this.childRefs = /* @__PURE__ */ Object.create(null);
-          _this.state = {
-            children: (0, _ChildMapping.getChildMapping)(props.children)
-          };
-          return _this;
-        }
-        TransitionGroup2.prototype.componentWillMount = function componentWillMount() {
-          this.currentlyTransitioningKeys = {};
-          this.keysToEnter = [];
-          this.keysToLeave = [];
-        };
-        TransitionGroup2.prototype.componentDidMount = function componentDidMount() {
-          var initialChildMapping = this.state.children;
-          for (var key in initialChildMapping) {
-            if (initialChildMapping[key]) {
-              this.performAppear(key, this.childRefs[key]);
-            }
-          }
-        };
-        TransitionGroup2.prototype.componentWillReceiveProps = function componentWillReceiveProps(nextProps) {
-          var nextChildMapping = (0, _ChildMapping.getChildMapping)(nextProps.children);
-          var prevChildMapping = this.state.children;
-          this.setState({
-            children: (0, _ChildMapping.mergeChildMappings)(prevChildMapping, nextChildMapping)
-          });
-          for (var key in nextChildMapping) {
-            var hasPrev = prevChildMapping && prevChildMapping.hasOwnProperty(key);
-            if (nextChildMapping[key] && !hasPrev && !this.currentlyTransitioningKeys[key]) {
-              this.keysToEnter.push(key);
-            }
-          }
-          for (var _key in prevChildMapping) {
-            var hasNext = nextChildMapping && nextChildMapping.hasOwnProperty(_key);
-            if (prevChildMapping[_key] && !hasNext && !this.currentlyTransitioningKeys[_key]) {
-              this.keysToLeave.push(_key);
-            }
-          }
-        };
-        TransitionGroup2.prototype.componentDidUpdate = function componentDidUpdate() {
-          var _this2 = this;
-          var keysToEnter = this.keysToEnter;
-          this.keysToEnter = [];
-          keysToEnter.forEach(function(key) {
-            return _this2.performEnter(key, _this2.childRefs[key]);
-          });
-          var keysToLeave = this.keysToLeave;
-          this.keysToLeave = [];
-          keysToLeave.forEach(function(key) {
-            return _this2.performLeave(key, _this2.childRefs[key]);
-          });
-        };
-        TransitionGroup2.prototype.render = function render() {
-          var _this3 = this;
-          var childrenToRender = [];
-          var _loop = function _loop2(key2) {
-            var child = _this3.state.children[key2];
-            if (child) {
-              var isCallbackRef = typeof child.ref !== "string";
-              var factoryChild = _this3.props.childFactory(child);
-              var ref = function ref2(r) {
-                _this3.childRefs[key2] = r;
-              };
-              true ? (0, _warning2.default)(isCallbackRef, "string refs are not supported on children of TransitionGroup and will be ignored. Please use a callback ref instead: https://facebook.github.io/react/docs/refs-and-the-dom.html#the-ref-callback-attribute") : void 0;
-              if (factoryChild === child && isCallbackRef) {
-                ref = (0, _chainFunction2.default)(child.ref, ref);
-              }
-              childrenToRender.push(_react2.default.cloneElement(factoryChild, {
-                key: key2,
-                ref
-              }));
-            }
-          };
-          for (var key in this.state.children) {
-            _loop(key);
-          }
-          var props = _extends({}, this.props);
-          delete props.transitionLeave;
-          delete props.transitionName;
-          delete props.transitionAppear;
-          delete props.transitionEnter;
-          delete props.childFactory;
-          delete props.transitionLeaveTimeout;
-          delete props.transitionEnterTimeout;
-          delete props.transitionAppearTimeout;
-          delete props.component;
-          return _react2.default.createElement(this.props.component, props, childrenToRender);
-        };
-        return TransitionGroup2;
-      }(_react2.default.Component);
-      TransitionGroup.displayName = "TransitionGroup";
-      TransitionGroup.propTypes = true ? propTypes : {};
-      TransitionGroup.defaultProps = defaultProps;
-      exports.default = TransitionGroup;
-      module.exports = exports["default"];
-    }
-  });
-
   // node_modules/@babel/runtime/helpers/interopRequireDefault.js
   var require_interopRequireDefault = __commonJS({
     "node_modules/@babel/runtime/helpers/interopRequireDefault.js"(exports, module) {
@@ -22640,155 +22296,96 @@
     }
   });
 
-  // node_modules/dom-helpers/util/inDOM.js
-  var require_inDOM = __commonJS({
-    "node_modules/dom-helpers/util/inDOM.js"(exports, module) {
+  // node_modules/react-lifecycles-compat/react-lifecycles-compat.cjs.js
+  var require_react_lifecycles_compat_cjs = __commonJS({
+    "node_modules/react-lifecycles-compat/react-lifecycles-compat.cjs.js"(exports) {
       "use strict";
-      exports.__esModule = true;
-      exports.default = void 0;
-      var _default = !!(typeof window !== "undefined" && window.document && window.document.createElement);
-      exports.default = _default;
-      module.exports = exports["default"];
-    }
-  });
-
-  // node_modules/dom-helpers/util/requestAnimationFrame.js
-  var require_requestAnimationFrame = __commonJS({
-    "node_modules/dom-helpers/util/requestAnimationFrame.js"(exports, module) {
-      "use strict";
-      var _interopRequireDefault = require_interopRequireDefault();
-      exports.__esModule = true;
-      exports.default = void 0;
-      var _inDOM = _interopRequireDefault(require_inDOM());
-      var vendors = ["", "webkit", "moz", "o", "ms"];
-      var cancel = "clearTimeout";
-      var raf = fallback;
-      var compatRaf;
-      var getKey = function getKey2(vendor, k) {
-        return vendor + (!vendor ? k : k[0].toUpperCase() + k.substr(1)) + "AnimationFrame";
-      };
-      if (_inDOM.default) {
-        vendors.some(function(vendor) {
-          var rafKey = getKey(vendor, "request");
-          if (rafKey in window) {
-            cancel = getKey(vendor, "cancel");
-            return raf = function raf2(cb) {
-              return window[rafKey](cb);
-            };
-          }
-        });
-      }
-      var prev = (/* @__PURE__ */ new Date()).getTime();
-      function fallback(fn) {
-        var curr = (/* @__PURE__ */ new Date()).getTime(), ms = Math.max(0, 16 - (curr - prev)), req = setTimeout(fn, ms);
-        prev = curr;
-        return req;
-      }
-      compatRaf = function compatRaf2(cb) {
-        return raf(cb);
-      };
-      compatRaf.cancel = function(id) {
-        window[cancel] && typeof window[cancel] === "function" && window[cancel](id);
-      };
-      var _default = compatRaf;
-      exports.default = _default;
-      module.exports = exports["default"];
-    }
-  });
-
-  // node_modules/dom-helpers/transition/properties.js
-  var require_properties = __commonJS({
-    "node_modules/dom-helpers/transition/properties.js"(exports) {
-      "use strict";
-      var _interopRequireDefault = require_interopRequireDefault();
-      exports.__esModule = true;
-      exports.default = exports.animationEnd = exports.animationDelay = exports.animationTiming = exports.animationDuration = exports.animationName = exports.transitionEnd = exports.transitionDuration = exports.transitionDelay = exports.transitionTiming = exports.transitionProperty = exports.transform = void 0;
-      var _inDOM = _interopRequireDefault(require_inDOM());
-      var transform = "transform";
-      exports.transform = transform;
-      var prefix;
-      var transitionEnd;
-      var animationEnd;
-      exports.animationEnd = animationEnd;
-      exports.transitionEnd = transitionEnd;
-      var transitionProperty;
-      var transitionDuration;
-      var transitionTiming;
-      var transitionDelay;
-      exports.transitionDelay = transitionDelay;
-      exports.transitionTiming = transitionTiming;
-      exports.transitionDuration = transitionDuration;
-      exports.transitionProperty = transitionProperty;
-      var animationName;
-      var animationDuration;
-      var animationTiming;
-      var animationDelay;
-      exports.animationDelay = animationDelay;
-      exports.animationTiming = animationTiming;
-      exports.animationDuration = animationDuration;
-      exports.animationName = animationName;
-      if (_inDOM.default) {
-        _getTransitionPropert = getTransitionProperties();
-        prefix = _getTransitionPropert.prefix;
-        exports.transitionEnd = transitionEnd = _getTransitionPropert.transitionEnd;
-        exports.animationEnd = animationEnd = _getTransitionPropert.animationEnd;
-        exports.transform = transform = prefix + "-" + transform;
-        exports.transitionProperty = transitionProperty = prefix + "-transition-property";
-        exports.transitionDuration = transitionDuration = prefix + "-transition-duration";
-        exports.transitionDelay = transitionDelay = prefix + "-transition-delay";
-        exports.transitionTiming = transitionTiming = prefix + "-transition-timing-function";
-        exports.animationName = animationName = prefix + "-animation-name";
-        exports.animationDuration = animationDuration = prefix + "-animation-duration";
-        exports.animationTiming = animationTiming = prefix + "-animation-delay";
-        exports.animationDelay = animationDelay = prefix + "-animation-timing-function";
-      }
-      var _getTransitionPropert;
-      var _default = {
-        transform,
-        end: transitionEnd,
-        property: transitionProperty,
-        timing: transitionTiming,
-        delay: transitionDelay,
-        duration: transitionDuration
-      };
-      exports.default = _default;
-      function getTransitionProperties() {
-        var style = document.createElement("div").style;
-        var vendorMap = {
-          O: function O(e) {
-            return "o" + e.toLowerCase();
-          },
-          Moz: function Moz(e) {
-            return e.toLowerCase();
-          },
-          Webkit: function Webkit(e) {
-            return "webkit" + e;
-          },
-          ms: function ms(e) {
-            return "MS" + e;
-          }
-        };
-        var vendors = Object.keys(vendorMap);
-        var transitionEnd2, animationEnd2;
-        var prefix2 = "";
-        for (var i = 0; i < vendors.length; i++) {
-          var vendor = vendors[i];
-          if (vendor + "TransitionProperty" in style) {
-            prefix2 = "-" + vendor.toLowerCase();
-            transitionEnd2 = vendorMap[vendor]("TransitionEnd");
-            animationEnd2 = vendorMap[vendor]("AnimationEnd");
-            break;
-          }
+      Object.defineProperty(exports, "__esModule", { value: true });
+      function componentWillMount() {
+        var state = this.constructor.getDerivedStateFromProps(this.props, this.state);
+        if (state !== null && state !== void 0) {
+          this.setState(state);
         }
-        if (!transitionEnd2 && "transitionProperty" in style) transitionEnd2 = "transitionend";
-        if (!animationEnd2 && "animationName" in style) animationEnd2 = "animationend";
-        style = null;
-        return {
-          animationEnd: animationEnd2,
-          transitionEnd: transitionEnd2,
-          prefix: prefix2
-        };
       }
+      function componentWillReceiveProps(nextProps) {
+        function updater(prevState) {
+          var state = this.constructor.getDerivedStateFromProps(nextProps, prevState);
+          return state !== null && state !== void 0 ? state : null;
+        }
+        this.setState(updater.bind(this));
+      }
+      function componentWillUpdate(nextProps, nextState) {
+        try {
+          var prevProps = this.props;
+          var prevState = this.state;
+          this.props = nextProps;
+          this.state = nextState;
+          this.__reactInternalSnapshotFlag = true;
+          this.__reactInternalSnapshot = this.getSnapshotBeforeUpdate(
+            prevProps,
+            prevState
+          );
+        } finally {
+          this.props = prevProps;
+          this.state = prevState;
+        }
+      }
+      componentWillMount.__suppressDeprecationWarning = true;
+      componentWillReceiveProps.__suppressDeprecationWarning = true;
+      componentWillUpdate.__suppressDeprecationWarning = true;
+      function polyfill(Component) {
+        var prototype = Component.prototype;
+        if (!prototype || !prototype.isReactComponent) {
+          throw new Error("Can only polyfill class components");
+        }
+        if (typeof Component.getDerivedStateFromProps !== "function" && typeof prototype.getSnapshotBeforeUpdate !== "function") {
+          return Component;
+        }
+        var foundWillMountName = null;
+        var foundWillReceivePropsName = null;
+        var foundWillUpdateName = null;
+        if (typeof prototype.componentWillMount === "function") {
+          foundWillMountName = "componentWillMount";
+        } else if (typeof prototype.UNSAFE_componentWillMount === "function") {
+          foundWillMountName = "UNSAFE_componentWillMount";
+        }
+        if (typeof prototype.componentWillReceiveProps === "function") {
+          foundWillReceivePropsName = "componentWillReceiveProps";
+        } else if (typeof prototype.UNSAFE_componentWillReceiveProps === "function") {
+          foundWillReceivePropsName = "UNSAFE_componentWillReceiveProps";
+        }
+        if (typeof prototype.componentWillUpdate === "function") {
+          foundWillUpdateName = "componentWillUpdate";
+        } else if (typeof prototype.UNSAFE_componentWillUpdate === "function") {
+          foundWillUpdateName = "UNSAFE_componentWillUpdate";
+        }
+        if (foundWillMountName !== null || foundWillReceivePropsName !== null || foundWillUpdateName !== null) {
+          var componentName = Component.displayName || Component.name;
+          var newApiName = typeof Component.getDerivedStateFromProps === "function" ? "getDerivedStateFromProps()" : "getSnapshotBeforeUpdate()";
+          throw Error(
+            "Unsafe legacy lifecycles will not be called for components using new component APIs.\n\n" + componentName + " uses " + newApiName + " but also contains the following legacy lifecycles:" + (foundWillMountName !== null ? "\n  " + foundWillMountName : "") + (foundWillReceivePropsName !== null ? "\n  " + foundWillReceivePropsName : "") + (foundWillUpdateName !== null ? "\n  " + foundWillUpdateName : "") + "\n\nThe above lifecycles should be removed. Learn more about this warning here:\nhttps://fb.me/react-async-component-lifecycle-hooks"
+          );
+        }
+        if (typeof Component.getDerivedStateFromProps === "function") {
+          prototype.componentWillMount = componentWillMount;
+          prototype.componentWillReceiveProps = componentWillReceiveProps;
+        }
+        if (typeof prototype.getSnapshotBeforeUpdate === "function") {
+          if (typeof prototype.componentDidUpdate !== "function") {
+            throw new Error(
+              "Cannot polyfill getSnapshotBeforeUpdate() for components that do not define componentDidUpdate() on the prototype"
+            );
+          }
+          prototype.componentWillUpdate = componentWillUpdate;
+          var componentDidUpdate = prototype.componentDidUpdate;
+          prototype.componentDidUpdate = function componentDidUpdatePolyfill(prevProps, prevState, maybeSnapshot) {
+            var snapshot = this.__reactInternalSnapshotFlag ? this.__reactInternalSnapshot : maybeSnapshot;
+            componentDidUpdate.call(this, prevProps, prevState, snapshot);
+          };
+        }
+        return Component;
+      }
+      exports.polyfill = polyfill;
     }
   });
 
@@ -22797,333 +22394,1182 @@
     "node_modules/react-transition-group/utils/PropTypes.js"(exports) {
       "use strict";
       exports.__esModule = true;
-      exports.nameShape = void 0;
-      exports.transitionTimeout = transitionTimeout;
-      var _react = require_react();
-      var _react2 = _interopRequireDefault(_react);
-      var _propTypes = require_prop_types();
-      var _propTypes2 = _interopRequireDefault(_propTypes);
+      exports.classNamesShape = exports.timeoutsShape = void 0;
+      var _propTypes = _interopRequireDefault(require_prop_types());
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function transitionTimeout(transitionType) {
-        var timeoutPropName = "transition" + transitionType + "Timeout";
-        var enabledPropName = "transition" + transitionType;
-        return function(props) {
-          if (props[enabledPropName]) {
-            if (props[timeoutPropName] == null) {
-              return new Error(timeoutPropName + " wasn't supplied to CSSTransitionGroup: this can cause unreliable animations and won't be supported in a future version of React. See https://fb.me/react-animation-transition-group-timeout for more information.");
-            } else if (typeof props[timeoutPropName] !== "number") {
-              return new Error(timeoutPropName + " must be a number (in milliseconds)");
-            }
-          }
-          return null;
-        };
-      }
-      var nameShape = exports.nameShape = _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.shape({
-        enter: _propTypes2.default.string,
-        leave: _propTypes2.default.string,
-        active: _propTypes2.default.string
-      }), _propTypes2.default.shape({
-        enter: _propTypes2.default.string,
-        enterActive: _propTypes2.default.string,
-        leave: _propTypes2.default.string,
-        leaveActive: _propTypes2.default.string,
-        appear: _propTypes2.default.string,
-        appearActive: _propTypes2.default.string
-      })]);
+      var timeoutsShape = true ? _propTypes.default.oneOfType([_propTypes.default.number, _propTypes.default.shape({
+        enter: _propTypes.default.number,
+        exit: _propTypes.default.number,
+        appear: _propTypes.default.number
+      }).isRequired]) : null;
+      exports.timeoutsShape = timeoutsShape;
+      var classNamesShape = true ? _propTypes.default.oneOfType([_propTypes.default.string, _propTypes.default.shape({
+        enter: _propTypes.default.string,
+        exit: _propTypes.default.string,
+        active: _propTypes.default.string
+      }), _propTypes.default.shape({
+        enter: _propTypes.default.string,
+        enterDone: _propTypes.default.string,
+        enterActive: _propTypes.default.string,
+        exit: _propTypes.default.string,
+        exitDone: _propTypes.default.string,
+        exitActive: _propTypes.default.string
+      })]) : null;
+      exports.classNamesShape = classNamesShape;
     }
   });
 
-  // node_modules/react-transition-group/CSSTransitionGroupChild.js
-  var require_CSSTransitionGroupChild = __commonJS({
-    "node_modules/react-transition-group/CSSTransitionGroupChild.js"(exports, module) {
+  // node_modules/react-transition-group/Transition.js
+  var require_Transition = __commonJS({
+    "node_modules/react-transition-group/Transition.js"(exports) {
       "use strict";
       exports.__esModule = true;
-      var _extends = Object.assign || function(target) {
-        for (var i = 1; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (Object.prototype.hasOwnProperty.call(source, key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      };
-      var _addClass = require_addClass();
-      var _addClass2 = _interopRequireDefault(_addClass);
-      var _removeClass = require_removeClass();
-      var _removeClass2 = _interopRequireDefault(_removeClass);
-      var _requestAnimationFrame = require_requestAnimationFrame();
-      var _requestAnimationFrame2 = _interopRequireDefault(_requestAnimationFrame);
-      var _properties = require_properties();
-      var _react = require_react();
-      var _react2 = _interopRequireDefault(_react);
-      var _propTypes = require_prop_types();
-      var _propTypes2 = _interopRequireDefault(_propTypes);
-      var _reactDom = require_react_dom();
+      exports.default = exports.EXITING = exports.ENTERED = exports.ENTERING = exports.EXITED = exports.UNMOUNTED = void 0;
+      var PropTypes = _interopRequireWildcard(require_prop_types());
+      var _react = _interopRequireDefault(require_react());
+      var _reactDom = _interopRequireDefault(require_react_dom());
+      var _reactLifecyclesCompat = require_react_lifecycles_compat_cjs();
       var _PropTypes = require_PropTypes();
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function _classCallCheck(instance, Constructor) {
-        if (!(instance instanceof Constructor)) {
-          throw new TypeError("Cannot call a class as a function");
-        }
-      }
-      function _possibleConstructorReturn(self2, call) {
-        if (!self2) {
-          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-        }
-        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
-      }
-      function _inherits(subClass, superClass) {
-        if (typeof superClass !== "function" && superClass !== null) {
-          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
-        }
-        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
-        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
-      }
-      var events = [];
-      if (_properties.transitionEnd) events.push(_properties.transitionEnd);
-      if (_properties.animationEnd) events.push(_properties.animationEnd);
-      function addEndListener(node, listener) {
-        if (events.length) {
-          events.forEach(function(e) {
-            return node.addEventListener(e, listener, false);
-          });
+      function _interopRequireWildcard(obj) {
+        if (obj && obj.__esModule) {
+          return obj;
         } else {
-          setTimeout(listener, 0);
+          var newObj = {};
+          if (obj != null) {
+            for (var key in obj) {
+              if (Object.prototype.hasOwnProperty.call(obj, key)) {
+                var desc = Object.defineProperty && Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : {};
+                if (desc.get || desc.set) {
+                  Object.defineProperty(newObj, key, desc);
+                } else {
+                  newObj[key] = obj[key];
+                }
+              }
+            }
+          }
+          newObj.default = obj;
+          return newObj;
         }
-        return function() {
-          if (!events.length) return;
-          events.forEach(function(e) {
-            return node.removeEventListener(e, listener, false);
-          });
-        };
       }
-      var propTypes = {
-        children: _propTypes2.default.node,
-        name: _PropTypes.nameShape.isRequired,
-        // Once we require timeouts to be specified, we can remove the
-        // boolean flags (appear etc.) and just accept a number
-        // or a bool for the timeout flags (appearTimeout etc.)
-        appear: _propTypes2.default.bool,
-        enter: _propTypes2.default.bool,
-        leave: _propTypes2.default.bool,
-        appearTimeout: _propTypes2.default.number,
-        enterTimeout: _propTypes2.default.number,
-        leaveTimeout: _propTypes2.default.number
-      };
-      var CSSTransitionGroupChild = function(_React$Component) {
-        _inherits(CSSTransitionGroupChild2, _React$Component);
-        function CSSTransitionGroupChild2() {
-          var _temp, _this, _ret;
-          _classCallCheck(this, CSSTransitionGroupChild2);
-          for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
-            args[_key] = arguments[_key];
-          }
-          return _ret = (_temp = (_this = _possibleConstructorReturn(this, _React$Component.call.apply(_React$Component, [this].concat(args))), _this), _this.componentWillAppear = function(done) {
-            if (_this.props.appear) {
-              _this.transition("appear", done, _this.props.appearTimeout);
-            } else {
-              done();
-            }
-          }, _this.componentWillEnter = function(done) {
-            if (_this.props.enter) {
-              _this.transition("enter", done, _this.props.enterTimeout);
-            } else {
-              done();
-            }
-          }, _this.componentWillLeave = function(done) {
-            if (_this.props.leave) {
-              _this.transition("leave", done, _this.props.leaveTimeout);
-            } else {
-              done();
-            }
-          }, _temp), _possibleConstructorReturn(_this, _ret);
+      function _objectWithoutPropertiesLoose(source, excluded) {
+        if (source == null) return {};
+        var target = {};
+        var sourceKeys = Object.keys(source);
+        var key, i;
+        for (i = 0; i < sourceKeys.length; i++) {
+          key = sourceKeys[i];
+          if (excluded.indexOf(key) >= 0) continue;
+          target[key] = source[key];
         }
-        CSSTransitionGroupChild2.prototype.componentWillMount = function componentWillMount() {
-          this.classNameAndNodeQueue = [];
-          this.transitionTimeouts = [];
-        };
-        CSSTransitionGroupChild2.prototype.componentWillUnmount = function componentWillUnmount() {
-          this.unmounted = true;
-          if (this.timeout) {
-            clearTimeout(this.timeout);
-          }
-          this.transitionTimeouts.forEach(function(timeout) {
-            clearTimeout(timeout);
-          });
-          this.classNameAndNodeQueue.length = 0;
-        };
-        CSSTransitionGroupChild2.prototype.transition = function transition(animationType, finishCallback, timeout) {
-          var node = (0, _reactDom.findDOMNode)(this);
-          if (!node) {
-            if (finishCallback) {
-              finishCallback();
+        return target;
+      }
+      function _inheritsLoose(subClass, superClass) {
+        subClass.prototype = Object.create(superClass.prototype);
+        subClass.prototype.constructor = subClass;
+        subClass.__proto__ = superClass;
+      }
+      var UNMOUNTED = "unmounted";
+      exports.UNMOUNTED = UNMOUNTED;
+      var EXITED = "exited";
+      exports.EXITED = EXITED;
+      var ENTERING = "entering";
+      exports.ENTERING = ENTERING;
+      var ENTERED = "entered";
+      exports.ENTERED = ENTERED;
+      var EXITING = "exiting";
+      exports.EXITING = EXITING;
+      var Transition = /* @__PURE__ */ function(_React$Component) {
+        _inheritsLoose(Transition2, _React$Component);
+        function Transition2(props, context) {
+          var _this;
+          _this = _React$Component.call(this, props, context) || this;
+          var parentGroup = context.transitionGroup;
+          var appear = parentGroup && !parentGroup.isMounting ? props.enter : props.appear;
+          var initialStatus;
+          _this.appearStatus = null;
+          if (props.in) {
+            if (appear) {
+              initialStatus = EXITED;
+              _this.appearStatus = ENTERING;
+            } else {
+              initialStatus = ENTERED;
             }
+          } else {
+            if (props.unmountOnExit || props.mountOnEnter) {
+              initialStatus = UNMOUNTED;
+            } else {
+              initialStatus = EXITED;
+            }
+          }
+          _this.state = {
+            status: initialStatus
+          };
+          _this.nextCallback = null;
+          return _this;
+        }
+        var _proto = Transition2.prototype;
+        _proto.getChildContext = function getChildContext() {
+          return {
+            transitionGroup: null
+            // allows for nested Transitions
+          };
+        };
+        Transition2.getDerivedStateFromProps = function getDerivedStateFromProps(_ref, prevState) {
+          var nextIn = _ref.in;
+          if (nextIn && prevState.status === UNMOUNTED) {
+            return {
+              status: EXITED
+            };
+          }
+          return null;
+        };
+        _proto.componentDidMount = function componentDidMount() {
+          this.updateStatus(true, this.appearStatus);
+        };
+        _proto.componentDidUpdate = function componentDidUpdate(prevProps) {
+          var nextStatus = null;
+          if (prevProps !== this.props) {
+            var status = this.state.status;
+            if (this.props.in) {
+              if (status !== ENTERING && status !== ENTERED) {
+                nextStatus = ENTERING;
+              }
+            } else {
+              if (status === ENTERING || status === ENTERED) {
+                nextStatus = EXITING;
+              }
+            }
+          }
+          this.updateStatus(false, nextStatus);
+        };
+        _proto.componentWillUnmount = function componentWillUnmount() {
+          this.cancelNextCallback();
+        };
+        _proto.getTimeouts = function getTimeouts() {
+          var timeout = this.props.timeout;
+          var exit, enter, appear;
+          exit = enter = appear = timeout;
+          if (timeout != null && typeof timeout !== "number") {
+            exit = timeout.exit;
+            enter = timeout.enter;
+            appear = timeout.appear !== void 0 ? timeout.appear : enter;
+          }
+          return {
+            exit,
+            enter,
+            appear
+          };
+        };
+        _proto.updateStatus = function updateStatus(mounting, nextStatus) {
+          if (mounting === void 0) {
+            mounting = false;
+          }
+          if (nextStatus !== null) {
+            this.cancelNextCallback();
+            var node = _reactDom.default.findDOMNode(this);
+            if (nextStatus === ENTERING) {
+              this.performEnter(node, mounting);
+            } else {
+              this.performExit(node);
+            }
+          } else if (this.props.unmountOnExit && this.state.status === EXITED) {
+            this.setState({
+              status: UNMOUNTED
+            });
+          }
+        };
+        _proto.performEnter = function performEnter(node, mounting) {
+          var _this2 = this;
+          var enter = this.props.enter;
+          var appearing = this.context.transitionGroup ? this.context.transitionGroup.isMounting : mounting;
+          var timeouts = this.getTimeouts();
+          var enterTimeout = appearing ? timeouts.appear : timeouts.enter;
+          if (!mounting && !enter) {
+            this.safeSetState({
+              status: ENTERED
+            }, function() {
+              _this2.props.onEntered(node);
+            });
             return;
           }
-          var className = this.props.name[animationType] || this.props.name + "-" + animationType;
-          var activeClassName = this.props.name[animationType + "Active"] || className + "-active";
-          var timer = null;
-          var removeListeners = void 0;
-          (0, _addClass2.default)(node, className);
-          this.queueClassAndNode(activeClassName, node);
-          var finish = function finish2(e) {
-            if (e && e.target !== node) {
-              return;
-            }
-            clearTimeout(timer);
-            if (removeListeners) removeListeners();
-            (0, _removeClass2.default)(node, className);
-            (0, _removeClass2.default)(node, activeClassName);
-            if (removeListeners) removeListeners();
-            if (finishCallback) {
-              finishCallback();
+          this.props.onEnter(node, appearing);
+          this.safeSetState({
+            status: ENTERING
+          }, function() {
+            _this2.props.onEntering(node, appearing);
+            _this2.onTransitionEnd(node, enterTimeout, function() {
+              _this2.safeSetState({
+                status: ENTERED
+              }, function() {
+                _this2.props.onEntered(node, appearing);
+              });
+            });
+          });
+        };
+        _proto.performExit = function performExit(node) {
+          var _this3 = this;
+          var exit = this.props.exit;
+          var timeouts = this.getTimeouts();
+          if (!exit) {
+            this.safeSetState({
+              status: EXITED
+            }, function() {
+              _this3.props.onExited(node);
+            });
+            return;
+          }
+          this.props.onExit(node);
+          this.safeSetState({
+            status: EXITING
+          }, function() {
+            _this3.props.onExiting(node);
+            _this3.onTransitionEnd(node, timeouts.exit, function() {
+              _this3.safeSetState({
+                status: EXITED
+              }, function() {
+                _this3.props.onExited(node);
+              });
+            });
+          });
+        };
+        _proto.cancelNextCallback = function cancelNextCallback() {
+          if (this.nextCallback !== null) {
+            this.nextCallback.cancel();
+            this.nextCallback = null;
+          }
+        };
+        _proto.safeSetState = function safeSetState(nextState, callback) {
+          callback = this.setNextCallback(callback);
+          this.setState(nextState, callback);
+        };
+        _proto.setNextCallback = function setNextCallback(callback) {
+          var _this4 = this;
+          var active = true;
+          this.nextCallback = function(event) {
+            if (active) {
+              active = false;
+              _this4.nextCallback = null;
+              callback(event);
             }
           };
-          if (timeout) {
-            timer = setTimeout(finish, timeout);
-            this.transitionTimeouts.push(timer);
-          } else if (_properties.transitionEnd) {
-            removeListeners = addEndListener(node, finish);
+          this.nextCallback.cancel = function() {
+            active = false;
+          };
+          return this.nextCallback;
+        };
+        _proto.onTransitionEnd = function onTransitionEnd(node, timeout, handler) {
+          this.setNextCallback(handler);
+          var doesNotHaveTimeoutOrListener = timeout == null && !this.props.addEndListener;
+          if (!node || doesNotHaveTimeoutOrListener) {
+            setTimeout(this.nextCallback, 0);
+            return;
+          }
+          if (this.props.addEndListener) {
+            this.props.addEndListener(node, this.nextCallback);
+          }
+          if (timeout != null) {
+            setTimeout(this.nextCallback, timeout);
           }
         };
-        CSSTransitionGroupChild2.prototype.queueClassAndNode = function queueClassAndNode(className, node) {
-          var _this2 = this;
-          this.classNameAndNodeQueue.push({
-            className,
-            node
-          });
-          if (!this.rafHandle) {
-            this.rafHandle = (0, _requestAnimationFrame2.default)(function() {
-              return _this2.flushClassNameAndNodeQueue();
-            });
+        _proto.render = function render() {
+          var status = this.state.status;
+          if (status === UNMOUNTED) {
+            return null;
+          }
+          var _this$props = this.props, children = _this$props.children, childProps = _objectWithoutPropertiesLoose(_this$props, ["children"]);
+          delete childProps.in;
+          delete childProps.mountOnEnter;
+          delete childProps.unmountOnExit;
+          delete childProps.appear;
+          delete childProps.enter;
+          delete childProps.exit;
+          delete childProps.timeout;
+          delete childProps.addEndListener;
+          delete childProps.onEnter;
+          delete childProps.onEntering;
+          delete childProps.onEntered;
+          delete childProps.onExit;
+          delete childProps.onExiting;
+          delete childProps.onExited;
+          if (typeof children === "function") {
+            return children(status, childProps);
+          }
+          var child = _react.default.Children.only(children);
+          return _react.default.cloneElement(child, childProps);
+        };
+        return Transition2;
+      }(_react.default.Component);
+      Transition.contextTypes = {
+        transitionGroup: PropTypes.object
+      };
+      Transition.childContextTypes = {
+        transitionGroup: function transitionGroup() {
+        }
+      };
+      Transition.propTypes = true ? {
+        /**
+         * A `function` child can be used instead of a React element. This function is
+         * called with the current transition status (`'entering'`, `'entered'`,
+         * `'exiting'`, `'exited'`, `'unmounted'`), which can be used to apply context
+         * specific props to a component.
+         *
+         * ```jsx
+         * <Transition in={this.state.in} timeout={150}>
+         *   {state => (
+         *     <MyComponent className={`fade fade-${state}`} />
+         *   )}
+         * </Transition>
+         * ```
+         */
+        children: PropTypes.oneOfType([PropTypes.func.isRequired, PropTypes.element.isRequired]).isRequired,
+        /**
+         * Show the component; triggers the enter or exit states
+         */
+        in: PropTypes.bool,
+        /**
+         * By default the child component is mounted immediately along with
+         * the parent `Transition` component. If you want to "lazy mount" the component on the
+         * first `in={true}` you can set `mountOnEnter`. After the first enter transition the component will stay
+         * mounted, even on "exited", unless you also specify `unmountOnExit`.
+         */
+        mountOnEnter: PropTypes.bool,
+        /**
+         * By default the child component stays mounted after it reaches the `'exited'` state.
+         * Set `unmountOnExit` if you'd prefer to unmount the component after it finishes exiting.
+         */
+        unmountOnExit: PropTypes.bool,
+        /**
+         * Normally a component is not transitioned if it is shown when the `<Transition>` component mounts.
+         * If you want to transition on the first mount set `appear` to `true`, and the
+         * component will transition in as soon as the `<Transition>` mounts.
+         *
+         * > Note: there are no specific "appear" states. `appear` only adds an additional `enter` transition.
+         */
+        appear: PropTypes.bool,
+        /**
+         * Enable or disable enter transitions.
+         */
+        enter: PropTypes.bool,
+        /**
+         * Enable or disable exit transitions.
+         */
+        exit: PropTypes.bool,
+        /**
+         * The duration of the transition, in milliseconds.
+         * Required unless `addEndListener` is provided.
+         *
+         * You may specify a single timeout for all transitions:
+         *
+         * ```jsx
+         * timeout={500}
+         * ```
+         *
+         * or individually:
+         *
+         * ```jsx
+         * timeout={{
+         *  appear: 500,
+         *  enter: 300,
+         *  exit: 500,
+         * }}
+         * ```
+         *
+         * - `appear` defaults to the value of `enter`
+         * - `enter` defaults to `0`
+         * - `exit` defaults to `0`
+         *
+         * @type {number | { enter?: number, exit?: number, appear?: number }}
+         */
+        timeout: function timeout(props) {
+          var pt = _PropTypes.timeoutsShape;
+          if (!props.addEndListener) pt = pt.isRequired;
+          for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+            args[_key - 1] = arguments[_key];
+          }
+          return pt.apply(void 0, [props].concat(args));
+        },
+        /**
+         * Add a custom transition end trigger. Called with the transitioning
+         * DOM node and a `done` callback. Allows for more fine grained transition end
+         * logic. **Note:** Timeouts are still used as a fallback if provided.
+         *
+         * ```jsx
+         * addEndListener={(node, done) => {
+         *   // use the css transitionend event to mark the finish of a transition
+         *   node.addEventListener('transitionend', done, false);
+         * }}
+         * ```
+         */
+        addEndListener: PropTypes.func,
+        /**
+         * Callback fired before the "entering" status is applied. An extra parameter
+         * `isAppearing` is supplied to indicate if the enter stage is occurring on the initial mount
+         *
+         * @type Function(node: HtmlElement, isAppearing: bool) -> void
+         */
+        onEnter: PropTypes.func,
+        /**
+         * Callback fired after the "entering" status is applied. An extra parameter
+         * `isAppearing` is supplied to indicate if the enter stage is occurring on the initial mount
+         *
+         * @type Function(node: HtmlElement, isAppearing: bool)
+         */
+        onEntering: PropTypes.func,
+        /**
+         * Callback fired after the "entered" status is applied. An extra parameter
+         * `isAppearing` is supplied to indicate if the enter stage is occurring on the initial mount
+         *
+         * @type Function(node: HtmlElement, isAppearing: bool) -> void
+         */
+        onEntered: PropTypes.func,
+        /**
+         * Callback fired before the "exiting" status is applied.
+         *
+         * @type Function(node: HtmlElement) -> void
+         */
+        onExit: PropTypes.func,
+        /**
+         * Callback fired after the "exiting" status is applied.
+         *
+         * @type Function(node: HtmlElement) -> void
+         */
+        onExiting: PropTypes.func,
+        /**
+         * Callback fired after the "exited" status is applied.
+         *
+         * @type Function(node: HtmlElement) -> void
+         */
+        onExited: PropTypes.func
+        // Name the function so it is clearer in the documentation
+      } : {};
+      function noop() {
+      }
+      Transition.defaultProps = {
+        in: false,
+        mountOnEnter: false,
+        unmountOnExit: false,
+        appear: false,
+        enter: true,
+        exit: true,
+        onEnter: noop,
+        onEntering: noop,
+        onEntered: noop,
+        onExit: noop,
+        onExiting: noop,
+        onExited: noop
+      };
+      Transition.UNMOUNTED = 0;
+      Transition.EXITED = 1;
+      Transition.ENTERING = 2;
+      Transition.ENTERED = 3;
+      Transition.EXITING = 4;
+      var _default = (0, _reactLifecyclesCompat.polyfill)(Transition);
+      exports.default = _default;
+    }
+  });
+
+  // node_modules/react-transition-group/CSSTransition.js
+  var require_CSSTransition = __commonJS({
+    "node_modules/react-transition-group/CSSTransition.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      exports.default = void 0;
+      var PropTypes = _interopRequireWildcard(require_prop_types());
+      var _addClass = _interopRequireDefault(require_addClass());
+      var _removeClass = _interopRequireDefault(require_removeClass());
+      var _react = _interopRequireDefault(require_react());
+      var _Transition = _interopRequireDefault(require_Transition());
+      var _PropTypes = require_PropTypes();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _interopRequireWildcard(obj) {
+        if (obj && obj.__esModule) {
+          return obj;
+        } else {
+          var newObj = {};
+          if (obj != null) {
+            for (var key in obj) {
+              if (Object.prototype.hasOwnProperty.call(obj, key)) {
+                var desc = Object.defineProperty && Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : {};
+                if (desc.get || desc.set) {
+                  Object.defineProperty(newObj, key, desc);
+                } else {
+                  newObj[key] = obj[key];
+                }
+              }
+            }
+          }
+          newObj.default = obj;
+          return newObj;
+        }
+      }
+      function _extends() {
+        _extends = Object.assign || function(target) {
+          for (var i = 1; i < arguments.length; i++) {
+            var source = arguments[i];
+            for (var key in source) {
+              if (Object.prototype.hasOwnProperty.call(source, key)) {
+                target[key] = source[key];
+              }
+            }
+          }
+          return target;
+        };
+        return _extends.apply(this, arguments);
+      }
+      function _inheritsLoose(subClass, superClass) {
+        subClass.prototype = Object.create(superClass.prototype);
+        subClass.prototype.constructor = subClass;
+        subClass.__proto__ = superClass;
+      }
+      var addClass = function addClass2(node, classes) {
+        return node && classes && classes.split(" ").forEach(function(c) {
+          return (0, _addClass.default)(node, c);
+        });
+      };
+      var removeClass = function removeClass2(node, classes) {
+        return node && classes && classes.split(" ").forEach(function(c) {
+          return (0, _removeClass.default)(node, c);
+        });
+      };
+      var CSSTransition = /* @__PURE__ */ function(_React$Component) {
+        _inheritsLoose(CSSTransition2, _React$Component);
+        function CSSTransition2() {
+          var _this;
+          for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+            args[_key] = arguments[_key];
+          }
+          _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
+          _this.onEnter = function(node, appearing) {
+            var _this$getClassNames = _this.getClassNames(appearing ? "appear" : "enter"), className = _this$getClassNames.className;
+            _this.removeClasses(node, "exit");
+            addClass(node, className);
+            if (_this.props.onEnter) {
+              _this.props.onEnter(node, appearing);
+            }
+          };
+          _this.onEntering = function(node, appearing) {
+            var _this$getClassNames2 = _this.getClassNames(appearing ? "appear" : "enter"), activeClassName = _this$getClassNames2.activeClassName;
+            _this.reflowAndAddClass(node, activeClassName);
+            if (_this.props.onEntering) {
+              _this.props.onEntering(node, appearing);
+            }
+          };
+          _this.onEntered = function(node, appearing) {
+            var appearClassName = _this.getClassNames("appear").doneClassName;
+            var enterClassName = _this.getClassNames("enter").doneClassName;
+            var doneClassName = appearing ? appearClassName + " " + enterClassName : enterClassName;
+            _this.removeClasses(node, appearing ? "appear" : "enter");
+            addClass(node, doneClassName);
+            if (_this.props.onEntered) {
+              _this.props.onEntered(node, appearing);
+            }
+          };
+          _this.onExit = function(node) {
+            var _this$getClassNames3 = _this.getClassNames("exit"), className = _this$getClassNames3.className;
+            _this.removeClasses(node, "appear");
+            _this.removeClasses(node, "enter");
+            addClass(node, className);
+            if (_this.props.onExit) {
+              _this.props.onExit(node);
+            }
+          };
+          _this.onExiting = function(node) {
+            var _this$getClassNames4 = _this.getClassNames("exit"), activeClassName = _this$getClassNames4.activeClassName;
+            _this.reflowAndAddClass(node, activeClassName);
+            if (_this.props.onExiting) {
+              _this.props.onExiting(node);
+            }
+          };
+          _this.onExited = function(node) {
+            var _this$getClassNames5 = _this.getClassNames("exit"), doneClassName = _this$getClassNames5.doneClassName;
+            _this.removeClasses(node, "exit");
+            addClass(node, doneClassName);
+            if (_this.props.onExited) {
+              _this.props.onExited(node);
+            }
+          };
+          _this.getClassNames = function(type) {
+            var classNames = _this.props.classNames;
+            var isStringClassNames = typeof classNames === "string";
+            var prefix = isStringClassNames && classNames ? classNames + "-" : "";
+            var className = isStringClassNames ? prefix + type : classNames[type];
+            var activeClassName = isStringClassNames ? className + "-active" : classNames[type + "Active"];
+            var doneClassName = isStringClassNames ? className + "-done" : classNames[type + "Done"];
+            return {
+              className,
+              activeClassName,
+              doneClassName
+            };
+          };
+          return _this;
+        }
+        var _proto = CSSTransition2.prototype;
+        _proto.removeClasses = function removeClasses(node, type) {
+          var _this$getClassNames6 = this.getClassNames(type), className = _this$getClassNames6.className, activeClassName = _this$getClassNames6.activeClassName, doneClassName = _this$getClassNames6.doneClassName;
+          className && removeClass(node, className);
+          activeClassName && removeClass(node, activeClassName);
+          doneClassName && removeClass(node, doneClassName);
+        };
+        _proto.reflowAndAddClass = function reflowAndAddClass(node, className) {
+          if (className) {
+            node && node.scrollTop;
+            addClass(node, className);
           }
         };
-        CSSTransitionGroupChild2.prototype.flushClassNameAndNodeQueue = function flushClassNameAndNodeQueue() {
-          if (!this.unmounted) {
-            this.classNameAndNodeQueue.forEach(function(obj) {
-              obj.node.scrollTop;
-              (0, _addClass2.default)(obj.node, obj.className);
-            });
-          }
-          this.classNameAndNodeQueue.length = 0;
-          this.rafHandle = null;
-        };
-        CSSTransitionGroupChild2.prototype.render = function render() {
+        _proto.render = function render() {
           var props = _extends({}, this.props);
-          delete props.name;
-          delete props.appear;
-          delete props.enter;
-          delete props.leave;
-          delete props.appearTimeout;
-          delete props.enterTimeout;
-          delete props.leaveTimeout;
-          delete props.children;
-          return _react2.default.cloneElement(_react2.default.Children.only(this.props.children), props);
+          delete props.classNames;
+          return _react.default.createElement(_Transition.default, _extends({}, props, {
+            onEnter: this.onEnter,
+            onEntered: this.onEntered,
+            onEntering: this.onEntering,
+            onExit: this.onExit,
+            onExiting: this.onExiting,
+            onExited: this.onExited
+          }));
         };
-        return CSSTransitionGroupChild2;
-      }(_react2.default.Component);
-      CSSTransitionGroupChild.displayName = "CSSTransitionGroupChild";
-      CSSTransitionGroupChild.propTypes = true ? propTypes : {};
-      exports.default = CSSTransitionGroupChild;
+        return CSSTransition2;
+      }(_react.default.Component);
+      CSSTransition.defaultProps = {
+        classNames: ""
+      };
+      CSSTransition.propTypes = true ? _extends({}, _Transition.default.propTypes, {
+        /**
+         * The animation classNames applied to the component as it enters, exits or
+         * has finished the transition. A single name can be provided and it will be
+         * suffixed for each stage: e.g.
+         *
+         * `classNames="fade"` applies `fade-enter`, `fade-enter-active`,
+         * `fade-enter-done`, `fade-exit`, `fade-exit-active`, `fade-exit-done`,
+         * `fade-appear`, `fade-appear-active`, and `fade-appear-done`.
+         *
+         * **Note**: `fade-appear-done` and `fade-enter-done` will _both_ be applied.
+         * This allows you to define different behavior for when appearing is done and
+         * when regular entering is done, using selectors like
+         * `.fade-enter-done:not(.fade-appear-done)`. For example, you could apply an
+         * epic entrance animation when element first appears in the DOM using
+         * [Animate.css](https://daneden.github.io/animate.css/). Otherwise you can
+         * simply use `fade-enter-done` for defining both cases.
+         *
+         * Each individual classNames can also be specified independently like:
+         *
+         * ```js
+         * classNames={{
+         *  appear: 'my-appear',
+         *  appearActive: 'my-active-appear',
+         *  appearDone: 'my-done-appear',
+         *  enter: 'my-enter',
+         *  enterActive: 'my-active-enter',
+         *  enterDone: 'my-done-enter',
+         *  exit: 'my-exit',
+         *  exitActive: 'my-active-exit',
+         *  exitDone: 'my-done-exit',
+         * }}
+         * ```
+         *
+         * If you want to set these classes using CSS Modules:
+         *
+         * ```js
+         * import styles from './styles.css';
+         * ```
+         *
+         * you might want to use camelCase in your CSS file, that way could simply
+         * spread them instead of listing them one by one:
+         *
+         * ```js
+         * classNames={{ ...styles }}
+         * ```
+         *
+         * @type {string | {
+         *  appear?: string,
+         *  appearActive?: string,
+         *  appearDone?: string,
+         *  enter?: string,
+         *  enterActive?: string,
+         *  enterDone?: string,
+         *  exit?: string,
+         *  exitActive?: string,
+         *  exitDone?: string,
+         * }}
+         */
+        classNames: _PropTypes.classNamesShape,
+        /**
+         * A `<Transition>` callback fired immediately after the 'enter' or 'appear' class is
+         * applied.
+         *
+         * @type Function(node: HtmlElement, isAppearing: bool)
+         */
+        onEnter: PropTypes.func,
+        /**
+         * A `<Transition>` callback fired immediately after the 'enter-active' or
+         * 'appear-active' class is applied.
+         *
+         * @type Function(node: HtmlElement, isAppearing: bool)
+         */
+        onEntering: PropTypes.func,
+        /**
+         * A `<Transition>` callback fired immediately after the 'enter' or
+         * 'appear' classes are **removed** and the `done` class is added to the DOM node.
+         *
+         * @type Function(node: HtmlElement, isAppearing: bool)
+         */
+        onEntered: PropTypes.func,
+        /**
+         * A `<Transition>` callback fired immediately after the 'exit' class is
+         * applied.
+         *
+         * @type Function(node: HtmlElement)
+         */
+        onExit: PropTypes.func,
+        /**
+         * A `<Transition>` callback fired immediately after the 'exit-active' is applied.
+         *
+         * @type Function(node: HtmlElement)
+         */
+        onExiting: PropTypes.func,
+        /**
+         * A `<Transition>` callback fired immediately after the 'exit' classes
+         * are **removed** and the `exit-done` class is added to the DOM node.
+         *
+         * @type Function(node: HtmlElement)
+         */
+        onExited: PropTypes.func
+      }) : {};
+      var _default = CSSTransition;
+      exports.default = _default;
       module.exports = exports["default"];
     }
   });
 
-  // node_modules/react-transition-group/CSSTransitionGroup.js
-  var require_CSSTransitionGroup = __commonJS({
-    "node_modules/react-transition-group/CSSTransitionGroup.js"(exports, module) {
+  // node_modules/react-transition-group/utils/ChildMapping.js
+  var require_ChildMapping = __commonJS({
+    "node_modules/react-transition-group/utils/ChildMapping.js"(exports) {
       "use strict";
       exports.__esModule = true;
-      var _extends = Object.assign || function(target) {
-        for (var i = 1; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (Object.prototype.hasOwnProperty.call(source, key)) {
-              target[key] = source[key];
+      exports.getChildMapping = getChildMapping;
+      exports.mergeChildMappings = mergeChildMappings;
+      exports.getInitialChildMapping = getInitialChildMapping;
+      exports.getNextChildMapping = getNextChildMapping;
+      var _react = require_react();
+      function getChildMapping(children, mapFn) {
+        var mapper = function mapper2(child) {
+          return mapFn && (0, _react.isValidElement)(child) ? mapFn(child) : child;
+        };
+        var result = /* @__PURE__ */ Object.create(null);
+        if (children) _react.Children.map(children, function(c) {
+          return c;
+        }).forEach(function(child) {
+          result[child.key] = mapper(child);
+        });
+        return result;
+      }
+      function mergeChildMappings(prev, next) {
+        prev = prev || {};
+        next = next || {};
+        function getValueForKey(key) {
+          return key in next ? next[key] : prev[key];
+        }
+        var nextKeysPending = /* @__PURE__ */ Object.create(null);
+        var pendingKeys = [];
+        for (var prevKey in prev) {
+          if (prevKey in next) {
+            if (pendingKeys.length) {
+              nextKeysPending[prevKey] = pendingKeys;
+              pendingKeys = [];
             }
+          } else {
+            pendingKeys.push(prevKey);
           }
         }
-        return target;
-      };
-      var _react = require_react();
-      var _react2 = _interopRequireDefault(_react);
-      var _propTypes = require_prop_types();
-      var _propTypes2 = _interopRequireDefault(_propTypes);
-      var _TransitionGroup = require_TransitionGroup();
-      var _TransitionGroup2 = _interopRequireDefault(_TransitionGroup);
-      var _CSSTransitionGroupChild = require_CSSTransitionGroupChild();
-      var _CSSTransitionGroupChild2 = _interopRequireDefault(_CSSTransitionGroupChild);
-      var _PropTypes = require_PropTypes();
+        var i;
+        var childMapping = {};
+        for (var nextKey in next) {
+          if (nextKeysPending[nextKey]) {
+            for (i = 0; i < nextKeysPending[nextKey].length; i++) {
+              var pendingNextKey = nextKeysPending[nextKey][i];
+              childMapping[nextKeysPending[nextKey][i]] = getValueForKey(pendingNextKey);
+            }
+          }
+          childMapping[nextKey] = getValueForKey(nextKey);
+        }
+        for (i = 0; i < pendingKeys.length; i++) {
+          childMapping[pendingKeys[i]] = getValueForKey(pendingKeys[i]);
+        }
+        return childMapping;
+      }
+      function getProp(child, prop, props) {
+        return props[prop] != null ? props[prop] : child.props[prop];
+      }
+      function getInitialChildMapping(props, onExited) {
+        return getChildMapping(props.children, function(child) {
+          return (0, _react.cloneElement)(child, {
+            onExited: onExited.bind(null, child),
+            in: true,
+            appear: getProp(child, "appear", props),
+            enter: getProp(child, "enter", props),
+            exit: getProp(child, "exit", props)
+          });
+        });
+      }
+      function getNextChildMapping(nextProps, prevChildMapping, onExited) {
+        var nextChildMapping = getChildMapping(nextProps.children);
+        var children = mergeChildMappings(prevChildMapping, nextChildMapping);
+        Object.keys(children).forEach(function(key) {
+          var child = children[key];
+          if (!(0, _react.isValidElement)(child)) return;
+          var hasPrev = key in prevChildMapping;
+          var hasNext = key in nextChildMapping;
+          var prevChild = prevChildMapping[key];
+          var isLeaving = (0, _react.isValidElement)(prevChild) && !prevChild.props.in;
+          if (hasNext && (!hasPrev || isLeaving)) {
+            children[key] = (0, _react.cloneElement)(child, {
+              onExited: onExited.bind(null, child),
+              in: true,
+              exit: getProp(child, "exit", nextProps),
+              enter: getProp(child, "enter", nextProps)
+            });
+          } else if (!hasNext && hasPrev && !isLeaving) {
+            children[key] = (0, _react.cloneElement)(child, {
+              in: false
+            });
+          } else if (hasNext && hasPrev && (0, _react.isValidElement)(prevChild)) {
+            children[key] = (0, _react.cloneElement)(child, {
+              onExited: onExited.bind(null, child),
+              in: prevChild.props.in,
+              exit: getProp(child, "exit", nextProps),
+              enter: getProp(child, "enter", nextProps)
+            });
+          }
+        });
+        return children;
+      }
+    }
+  });
+
+  // node_modules/react-transition-group/TransitionGroup.js
+  var require_TransitionGroup = __commonJS({
+    "node_modules/react-transition-group/TransitionGroup.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      exports.default = void 0;
+      var _propTypes = _interopRequireDefault(require_prop_types());
+      var _react = _interopRequireDefault(require_react());
+      var _reactLifecyclesCompat = require_react_lifecycles_compat_cjs();
+      var _ChildMapping = require_ChildMapping();
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function _classCallCheck(instance, Constructor) {
-        if (!(instance instanceof Constructor)) {
-          throw new TypeError("Cannot call a class as a function");
+      function _objectWithoutPropertiesLoose(source, excluded) {
+        if (source == null) return {};
+        var target = {};
+        var sourceKeys = Object.keys(source);
+        var key, i;
+        for (i = 0; i < sourceKeys.length; i++) {
+          key = sourceKeys[i];
+          if (excluded.indexOf(key) >= 0) continue;
+          target[key] = source[key];
         }
+        return target;
       }
-      function _possibleConstructorReturn(self2, call) {
-        if (!self2) {
+      function _extends() {
+        _extends = Object.assign || function(target) {
+          for (var i = 1; i < arguments.length; i++) {
+            var source = arguments[i];
+            for (var key in source) {
+              if (Object.prototype.hasOwnProperty.call(source, key)) {
+                target[key] = source[key];
+              }
+            }
+          }
+          return target;
+        };
+        return _extends.apply(this, arguments);
+      }
+      function _inheritsLoose(subClass, superClass) {
+        subClass.prototype = Object.create(superClass.prototype);
+        subClass.prototype.constructor = subClass;
+        subClass.__proto__ = superClass;
+      }
+      function _assertThisInitialized(self2) {
+        if (self2 === void 0) {
           throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
         }
-        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+        return self2;
       }
-      function _inherits(subClass, superClass) {
-        if (typeof superClass !== "function" && superClass !== null) {
-          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
-        }
-        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
-        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
-      }
-      var propTypes = {
-        transitionName: _PropTypes.nameShape.isRequired,
-        transitionAppear: _propTypes2.default.bool,
-        transitionEnter: _propTypes2.default.bool,
-        transitionLeave: _propTypes2.default.bool,
-        transitionAppearTimeout: (0, _PropTypes.transitionTimeout)("Appear"),
-        transitionEnterTimeout: (0, _PropTypes.transitionTimeout)("Enter"),
-        transitionLeaveTimeout: (0, _PropTypes.transitionTimeout)("Leave")
+      var values = Object.values || function(obj) {
+        return Object.keys(obj).map(function(k) {
+          return obj[k];
+        });
       };
       var defaultProps = {
-        transitionAppear: false,
-        transitionEnter: true,
-        transitionLeave: true
-      };
-      var CSSTransitionGroup = function(_React$Component) {
-        _inherits(CSSTransitionGroup2, _React$Component);
-        function CSSTransitionGroup2() {
-          var _temp, _this, _ret;
-          _classCallCheck(this, CSSTransitionGroup2);
-          for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
-            args[_key] = arguments[_key];
-          }
-          return _ret = (_temp = (_this = _possibleConstructorReturn(this, _React$Component.call.apply(_React$Component, [this].concat(args))), _this), _this._wrapChild = function(child) {
-            return _react2.default.createElement(_CSSTransitionGroupChild2.default, {
-              name: _this.props.transitionName,
-              appear: _this.props.transitionAppear,
-              enter: _this.props.transitionEnter,
-              leave: _this.props.transitionLeave,
-              appearTimeout: _this.props.transitionAppearTimeout,
-              enterTimeout: _this.props.transitionEnterTimeout,
-              leaveTimeout: _this.props.transitionLeaveTimeout
-            }, child);
-          }, _temp), _possibleConstructorReturn(_this, _ret);
+        component: "div",
+        childFactory: function childFactory(child) {
+          return child;
         }
-        CSSTransitionGroup2.prototype.render = function render() {
-          return _react2.default.createElement(_TransitionGroup2.default, _extends({}, this.props, { childFactory: this._wrapChild }));
+        /**
+         * The `<TransitionGroup>` component manages a set of transition components
+         * (`<Transition>` and `<CSSTransition>`) in a list. Like with the transition
+         * components, `<TransitionGroup>` is a state machine for managing the mounting
+         * and unmounting of components over time.
+         *
+         * Consider the example below. As items are removed or added to the TodoList the
+         * `in` prop is toggled automatically by the `<TransitionGroup>`.
+         *
+         * Note that `<TransitionGroup>`  does not define any animation behavior!
+         * Exactly _how_ a list item animates is up to the individual transition
+         * component. This means you can mix and match animations across different list
+         * items.
+         */
+      };
+      var TransitionGroup = /* @__PURE__ */ function(_React$Component) {
+        _inheritsLoose(TransitionGroup2, _React$Component);
+        function TransitionGroup2(props, context) {
+          var _this;
+          _this = _React$Component.call(this, props, context) || this;
+          var handleExited = _this.handleExited.bind(_assertThisInitialized(_assertThisInitialized(_this)));
+          _this.state = {
+            handleExited,
+            firstRender: true
+          };
+          return _this;
+        }
+        var _proto = TransitionGroup2.prototype;
+        _proto.getChildContext = function getChildContext() {
+          return {
+            transitionGroup: {
+              isMounting: !this.appeared
+            }
+          };
         };
-        return CSSTransitionGroup2;
-      }(_react2.default.Component);
-      CSSTransitionGroup.displayName = "CSSTransitionGroup";
-      CSSTransitionGroup.propTypes = true ? propTypes : {};
-      CSSTransitionGroup.defaultProps = defaultProps;
-      exports.default = CSSTransitionGroup;
+        _proto.componentDidMount = function componentDidMount() {
+          this.appeared = true;
+          this.mounted = true;
+        };
+        _proto.componentWillUnmount = function componentWillUnmount() {
+          this.mounted = false;
+        };
+        TransitionGroup2.getDerivedStateFromProps = function getDerivedStateFromProps(nextProps, _ref) {
+          var prevChildMapping = _ref.children, handleExited = _ref.handleExited, firstRender = _ref.firstRender;
+          return {
+            children: firstRender ? (0, _ChildMapping.getInitialChildMapping)(nextProps, handleExited) : (0, _ChildMapping.getNextChildMapping)(nextProps, prevChildMapping, handleExited),
+            firstRender: false
+          };
+        };
+        _proto.handleExited = function handleExited(child, node) {
+          var currentChildMapping = (0, _ChildMapping.getChildMapping)(this.props.children);
+          if (child.key in currentChildMapping) return;
+          if (child.props.onExited) {
+            child.props.onExited(node);
+          }
+          if (this.mounted) {
+            this.setState(function(state) {
+              var children = _extends({}, state.children);
+              delete children[child.key];
+              return {
+                children
+              };
+            });
+          }
+        };
+        _proto.render = function render() {
+          var _this$props = this.props, Component = _this$props.component, childFactory = _this$props.childFactory, props = _objectWithoutPropertiesLoose(_this$props, ["component", "childFactory"]);
+          var children = values(this.state.children).map(childFactory);
+          delete props.appear;
+          delete props.enter;
+          delete props.exit;
+          if (Component === null) {
+            return children;
+          }
+          return _react.default.createElement(Component, props, children);
+        };
+        return TransitionGroup2;
+      }(_react.default.Component);
+      TransitionGroup.childContextTypes = {
+        transitionGroup: _propTypes.default.object.isRequired
+      };
+      TransitionGroup.propTypes = true ? {
+        /**
+         * `<TransitionGroup>` renders a `<div>` by default. You can change this
+         * behavior by providing a `component` prop.
+         * If you use React v16+ and would like to avoid a wrapping `<div>` element
+         * you can pass in `component={null}`. This is useful if the wrapping div
+         * borks your css styles.
+         */
+        component: _propTypes.default.any,
+        /**
+         * A set of `<Transition>` components, that are toggled `in` and out as they
+         * leave. the `<TransitionGroup>` will inject specific transition props, so
+         * remember to spread them through if you are wrapping the `<Transition>` as
+         * with our `<Fade>` example.
+         *
+         * While this component is meant for multiple `Transition` or `CSSTransition`
+         * children, sometimes you may want to have a single transition child with
+         * content that you want to be transitioned out and in when you change it
+         * (e.g. routes, images etc.) In that case you can change the `key` prop of
+         * the transition child as you change its content, this will cause
+         * `TransitionGroup` to transition the child out and back in.
+         */
+        children: _propTypes.default.node,
+        /**
+         * A convenience prop that enables or disables appear animations
+         * for all children. Note that specifying this will override any defaults set
+         * on individual children Transitions.
+         */
+        appear: _propTypes.default.bool,
+        /**
+         * A convenience prop that enables or disables enter animations
+         * for all children. Note that specifying this will override any defaults set
+         * on individual children Transitions.
+         */
+        enter: _propTypes.default.bool,
+        /**
+         * A convenience prop that enables or disables exit animations
+         * for all children. Note that specifying this will override any defaults set
+         * on individual children Transitions.
+         */
+        exit: _propTypes.default.bool,
+        /**
+         * You may need to apply reactive updates to a child as it is exiting.
+         * This is generally done by using `cloneElement` however in the case of an exiting
+         * child the element has already been removed and not accessible to the consumer.
+         *
+         * If you do need to update a child as it leaves you can provide a `childFactory`
+         * to wrap every child, even the ones that are leaving.
+         *
+         * @type Function(child: ReactElement) -> ReactElement
+         */
+        childFactory: _propTypes.default.func
+      } : {};
+      TransitionGroup.defaultProps = defaultProps;
+      var _default = (0, _reactLifecyclesCompat.polyfill)(TransitionGroup);
+      exports.default = _default;
+      module.exports = exports["default"];
+    }
+  });
+
+  // node_modules/react-transition-group/ReplaceTransition.js
+  var require_ReplaceTransition = __commonJS({
+    "node_modules/react-transition-group/ReplaceTransition.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      exports.default = void 0;
+      var _propTypes = _interopRequireDefault(require_prop_types());
+      var _react = _interopRequireDefault(require_react());
+      var _reactDom = require_react_dom();
+      var _TransitionGroup = _interopRequireDefault(require_TransitionGroup());
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _objectWithoutPropertiesLoose(source, excluded) {
+        if (source == null) return {};
+        var target = {};
+        var sourceKeys = Object.keys(source);
+        var key, i;
+        for (i = 0; i < sourceKeys.length; i++) {
+          key = sourceKeys[i];
+          if (excluded.indexOf(key) >= 0) continue;
+          target[key] = source[key];
+        }
+        return target;
+      }
+      function _inheritsLoose(subClass, superClass) {
+        subClass.prototype = Object.create(superClass.prototype);
+        subClass.prototype.constructor = subClass;
+        subClass.__proto__ = superClass;
+      }
+      var ReplaceTransition = /* @__PURE__ */ function(_React$Component) {
+        _inheritsLoose(ReplaceTransition2, _React$Component);
+        function ReplaceTransition2() {
+          var _this;
+          for (var _len = arguments.length, _args = new Array(_len), _key = 0; _key < _len; _key++) {
+            _args[_key] = arguments[_key];
+          }
+          _this = _React$Component.call.apply(_React$Component, [this].concat(_args)) || this;
+          _this.handleEnter = function() {
+            for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+              args[_key2] = arguments[_key2];
+            }
+            return _this.handleLifecycle("onEnter", 0, args);
+          };
+          _this.handleEntering = function() {
+            for (var _len3 = arguments.length, args = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++) {
+              args[_key3] = arguments[_key3];
+            }
+            return _this.handleLifecycle("onEntering", 0, args);
+          };
+          _this.handleEntered = function() {
+            for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
+              args[_key4] = arguments[_key4];
+            }
+            return _this.handleLifecycle("onEntered", 0, args);
+          };
+          _this.handleExit = function() {
+            for (var _len5 = arguments.length, args = new Array(_len5), _key5 = 0; _key5 < _len5; _key5++) {
+              args[_key5] = arguments[_key5];
+            }
+            return _this.handleLifecycle("onExit", 1, args);
+          };
+          _this.handleExiting = function() {
+            for (var _len6 = arguments.length, args = new Array(_len6), _key6 = 0; _key6 < _len6; _key6++) {
+              args[_key6] = arguments[_key6];
+            }
+            return _this.handleLifecycle("onExiting", 1, args);
+          };
+          _this.handleExited = function() {
+            for (var _len7 = arguments.length, args = new Array(_len7), _key7 = 0; _key7 < _len7; _key7++) {
+              args[_key7] = arguments[_key7];
+            }
+            return _this.handleLifecycle("onExited", 1, args);
+          };
+          return _this;
+        }
+        var _proto = ReplaceTransition2.prototype;
+        _proto.handleLifecycle = function handleLifecycle(handler, idx, originalArgs) {
+          var _child$props;
+          var children = this.props.children;
+          var child = _react.default.Children.toArray(children)[idx];
+          if (child.props[handler]) (_child$props = child.props)[handler].apply(_child$props, originalArgs);
+          if (this.props[handler]) this.props[handler]((0, _reactDom.findDOMNode)(this));
+        };
+        _proto.render = function render() {
+          var _this$props = this.props, children = _this$props.children, inProp = _this$props.in, props = _objectWithoutPropertiesLoose(_this$props, ["children", "in"]);
+          var _React$Children$toArr = _react.default.Children.toArray(children), first = _React$Children$toArr[0], second = _React$Children$toArr[1];
+          delete props.onEnter;
+          delete props.onEntering;
+          delete props.onEntered;
+          delete props.onExit;
+          delete props.onExiting;
+          delete props.onExited;
+          return _react.default.createElement(_TransitionGroup.default, props, inProp ? _react.default.cloneElement(first, {
+            key: "first",
+            onEnter: this.handleEnter,
+            onEntering: this.handleEntering,
+            onEntered: this.handleEntered
+          }) : _react.default.cloneElement(second, {
+            key: "second",
+            onEnter: this.handleExit,
+            onEntering: this.handleExiting,
+            onEntered: this.handleExited
+          }));
+        };
+        return ReplaceTransition2;
+      }(_react.default.Component);
+      ReplaceTransition.propTypes = true ? {
+        in: _propTypes.default.bool.isRequired,
+        children: function children(props, propName) {
+          if (_react.default.Children.count(props[propName]) !== 2) return new Error('"' + propName + '" must be exactly two transition components.');
+          return null;
+        }
+      } : {};
+      var _default = ReplaceTransition;
+      exports.default = _default;
       module.exports = exports["default"];
     }
   });
@@ -23132,16 +23578,18 @@
   var require_react_transition_group = __commonJS({
     "node_modules/react-transition-group/index.js"(exports, module) {
       "use strict";
-      var _CSSTransitionGroup = require_CSSTransitionGroup();
-      var _CSSTransitionGroup2 = _interopRequireDefault(_CSSTransitionGroup);
-      var _TransitionGroup = require_TransitionGroup();
-      var _TransitionGroup2 = _interopRequireDefault(_TransitionGroup);
+      var _CSSTransition = _interopRequireDefault(require_CSSTransition());
+      var _ReplaceTransition = _interopRequireDefault(require_ReplaceTransition());
+      var _TransitionGroup = _interopRequireDefault(require_TransitionGroup());
+      var _Transition = _interopRequireDefault(require_Transition());
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
       module.exports = {
-        TransitionGroup: _TransitionGroup2.default,
-        CSSTransitionGroup: _CSSTransitionGroup2.default
+        Transition: _Transition.default,
+        TransitionGroup: _TransitionGroup.default,
+        ReplaceTransition: _ReplaceTransition.default,
+        CSSTransition: _CSSTransition.default
       };
     }
   });
@@ -26912,7 +27360,7 @@
   });
 
   // node_modules/@blueprintjs/core/lib/cjs/compatibility/browser.js
-  var require_browser2 = __commonJS({
+  var require_browser = __commonJS({
     "node_modules/@blueprintjs/core/lib/cjs/compatibility/browser.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
@@ -26942,7 +27390,7 @@
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
       var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
-      tslib_1.__exportStar(require_browser2(), exports);
+      tslib_1.__exportStar(require_browser(), exports);
     }
   });
 
@@ -33469,7 +33917,7 @@
   });
 
   // node_modules/@blueprintjs/select/node_modules/@blueprintjs/core/lib/cjs/compatibility/browser.js
-  var require_browser3 = __commonJS({
+  var require_browser2 = __commonJS({
     "node_modules/@blueprintjs/select/node_modules/@blueprintjs/core/lib/cjs/compatibility/browser.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
@@ -33499,7 +33947,7 @@
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
       var tslib_1 = (init_tslib_es6(), __toCommonJS(tslib_es6_exports));
-      tslib_1.__exportStar(require_browser3(), exports);
+      tslib_1.__exportStar(require_browser2(), exports);
     }
   });
 
@@ -37912,6 +38360,18 @@
     }
   });
 
+  // node_modules/dom-helpers/util/inDOM.js
+  var require_inDOM = __commonJS({
+    "node_modules/dom-helpers/util/inDOM.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      exports.default = void 0;
+      var _default = !!(typeof window !== "undefined" && window.document && window.document.createElement);
+      exports.default = _default;
+      module.exports = exports["default"];
+    }
+  });
+
   // node_modules/dom-helpers/events/off.js
   var require_off = __commonJS({
     "node_modules/dom-helpers/events/off.js"(exports, module) {
@@ -37970,7 +38430,7 @@
   });
 
   // node_modules/invariant/browser.js
-  var require_browser4 = __commonJS({
+  var require_browser3 = __commonJS({
     "node_modules/invariant/browser.js"(exports, module) {
       "use strict";
       var invariant = function(condition, format, a, b, c, d, e, f) {
@@ -38037,7 +38497,7 @@
       var _off2 = _interopRequireDefault(_off);
       var _on = require_on();
       var _on2 = _interopRequireDefault(_on);
-      var _invariant = require_browser4();
+      var _invariant = require_browser3();
       var _invariant2 = _interopRequireDefault(_invariant);
       var _createPath = require_createPath();
       var _createPath2 = _interopRequireDefault(_createPath);
@@ -38740,6 +39200,48 @@
     }
   });
 
+  // node_modules/warning/browser.js
+  var require_browser4 = __commonJS({
+    "node_modules/warning/browser.js"(exports, module) {
+      "use strict";
+      var warning = function() {
+      };
+      if (true) {
+        warning = function(condition, format, args) {
+          var len = arguments.length;
+          args = new Array(len > 2 ? len - 2 : 0);
+          for (var key = 2; key < len; key++) {
+            args[key - 2] = arguments[key];
+          }
+          if (format === void 0) {
+            throw new Error(
+              "`warning(condition, format, ...args)` requires a warning message argument"
+            );
+          }
+          if (format.length < 10 || /^[s\W]*$/.test(format)) {
+            throw new Error(
+              "The warning format should be able to uniquely identify this warning. Please, use a more descriptive format than: " + format
+            );
+          }
+          if (!condition) {
+            var argIndex = 0;
+            var message = "Warning: " + format.replace(/%s/g, function() {
+              return args[argIndex++];
+            });
+            if (typeof console !== "undefined") {
+              console.error(message);
+            }
+            try {
+              throw new Error(message);
+            } catch (x) {
+            }
+          }
+        };
+      }
+      module.exports = warning;
+    }
+  });
+
   // node_modules/farce/lib/createTransitionHookMiddleware.js
   var require_createTransitionHookMiddleware = __commonJS({
     "node_modules/farce/lib/createTransitionHookMiddleware.js"(exports, module) {
@@ -38752,7 +39254,7 @@
       var _on2 = _interopRequireDefault(_on);
       var _isPromise = require_is_promise();
       var _isPromise2 = _interopRequireDefault(_isPromise);
-      var _warning = require_browser();
+      var _warning = require_browser4();
       var _warning2 = _interopRequireDefault(_warning);
       var _Actions = require_Actions();
       var _Actions2 = _interopRequireDefault(_Actions);
@@ -39378,7 +39880,7 @@
       var _off2 = _interopRequireDefault(_off);
       var _on = require_on();
       var _on2 = _interopRequireDefault(_on);
-      var _invariant = require_browser4();
+      var _invariant = require_browser3();
       var _invariant2 = _interopRequireDefault(_invariant);
       var _StateStorage = require_StateStorage();
       var _StateStorage2 = _interopRequireDefault(_StateStorage);
@@ -39473,7 +39975,7 @@
         }
         return target;
       };
-      var _invariant = require_browser4();
+      var _invariant = require_browser3();
       var _invariant2 = _interopRequireDefault(_invariant);
       var _createPath = require_createPath();
       var _createPath2 = _interopRequireDefault(_createPath);
@@ -45826,7 +46328,7 @@
       var _extends2 = _interopRequireDefault(require_extends2());
       var _objectWithoutPropertiesLoose2 = _interopRequireDefault(require_objectWithoutPropertiesLoose());
       var _hoistNonReactStatics = _interopRequireDefault(require_hoist_non_react_statics_cjs());
-      var _invariant = _interopRequireDefault(require_browser4());
+      var _invariant = _interopRequireDefault(require_browser3());
       var _react = _interopRequireWildcard(require_react());
       var _reactIs = require_react_is();
       var _Subscription = _interopRequireDefault(require_Subscription());
@@ -79437,6 +79939,784 @@
     }
   });
 
+  // node_modules/chain-function/index.js
+  var require_chain_function = __commonJS({
+    "node_modules/chain-function/index.js"(exports, module) {
+      module.exports = function chain() {
+        var len = arguments.length;
+        var args = [];
+        for (var i = 0; i < len; i++)
+          args[i] = arguments[i];
+        args = args.filter(function(fn) {
+          return fn != null;
+        });
+        if (args.length === 0) return void 0;
+        if (args.length === 1) return args[0];
+        return args.reduce(function(current, next) {
+          return function chainedFunction() {
+            current.apply(this, arguments);
+            next.apply(this, arguments);
+          };
+        });
+      };
+    }
+  });
+
+  // node_modules/react-addons-css-transition-group/node_modules/react-transition-group/utils/ChildMapping.js
+  var require_ChildMapping2 = __commonJS({
+    "node_modules/react-addons-css-transition-group/node_modules/react-transition-group/utils/ChildMapping.js"(exports) {
+      "use strict";
+      exports.__esModule = true;
+      exports.getChildMapping = getChildMapping;
+      exports.mergeChildMappings = mergeChildMappings;
+      var _react = require_react();
+      function getChildMapping(children) {
+        if (!children) {
+          return children;
+        }
+        var result = {};
+        _react.Children.map(children, function(child) {
+          return child;
+        }).forEach(function(child) {
+          result[child.key] = child;
+        });
+        return result;
+      }
+      function mergeChildMappings(prev, next) {
+        prev = prev || {};
+        next = next || {};
+        function getValueForKey(key) {
+          if (next.hasOwnProperty(key)) {
+            return next[key];
+          }
+          return prev[key];
+        }
+        var nextKeysPending = {};
+        var pendingKeys = [];
+        for (var prevKey in prev) {
+          if (next.hasOwnProperty(prevKey)) {
+            if (pendingKeys.length) {
+              nextKeysPending[prevKey] = pendingKeys;
+              pendingKeys = [];
+            }
+          } else {
+            pendingKeys.push(prevKey);
+          }
+        }
+        var i = void 0;
+        var childMapping = {};
+        for (var nextKey in next) {
+          if (nextKeysPending.hasOwnProperty(nextKey)) {
+            for (i = 0; i < nextKeysPending[nextKey].length; i++) {
+              var pendingNextKey = nextKeysPending[nextKey][i];
+              childMapping[nextKeysPending[nextKey][i]] = getValueForKey(pendingNextKey);
+            }
+          }
+          childMapping[nextKey] = getValueForKey(nextKey);
+        }
+        for (i = 0; i < pendingKeys.length; i++) {
+          childMapping[pendingKeys[i]] = getValueForKey(pendingKeys[i]);
+        }
+        return childMapping;
+      }
+    }
+  });
+
+  // node_modules/react-addons-css-transition-group/node_modules/react-transition-group/TransitionGroup.js
+  var require_TransitionGroup2 = __commonJS({
+    "node_modules/react-addons-css-transition-group/node_modules/react-transition-group/TransitionGroup.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      var _extends = Object.assign || function(target) {
+        for (var i = 1; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      };
+      var _chainFunction = require_chain_function();
+      var _chainFunction2 = _interopRequireDefault(_chainFunction);
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      var _warning = require_browser4();
+      var _warning2 = _interopRequireDefault(_warning);
+      var _ChildMapping = require_ChildMapping2();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _classCallCheck(instance, Constructor) {
+        if (!(instance instanceof Constructor)) {
+          throw new TypeError("Cannot call a class as a function");
+        }
+      }
+      function _possibleConstructorReturn(self2, call) {
+        if (!self2) {
+          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+        }
+        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+      }
+      function _inherits(subClass, superClass) {
+        if (typeof superClass !== "function" && superClass !== null) {
+          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+        }
+        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
+        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+      }
+      var propTypes = {
+        component: _propTypes2.default.any,
+        childFactory: _propTypes2.default.func,
+        children: _propTypes2.default.node
+      };
+      var defaultProps = {
+        component: "span",
+        childFactory: function childFactory(child) {
+          return child;
+        }
+      };
+      var TransitionGroup = function(_React$Component) {
+        _inherits(TransitionGroup2, _React$Component);
+        function TransitionGroup2(props, context) {
+          _classCallCheck(this, TransitionGroup2);
+          var _this = _possibleConstructorReturn(this, _React$Component.call(this, props, context));
+          _this.performAppear = function(key, component) {
+            _this.currentlyTransitioningKeys[key] = true;
+            if (component.componentWillAppear) {
+              component.componentWillAppear(_this._handleDoneAppearing.bind(_this, key, component));
+            } else {
+              _this._handleDoneAppearing(key, component);
+            }
+          };
+          _this._handleDoneAppearing = function(key, component) {
+            if (component.componentDidAppear) {
+              component.componentDidAppear();
+            }
+            delete _this.currentlyTransitioningKeys[key];
+            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
+            if (!currentChildMapping || !currentChildMapping.hasOwnProperty(key)) {
+              _this.performLeave(key, component);
+            }
+          };
+          _this.performEnter = function(key, component) {
+            _this.currentlyTransitioningKeys[key] = true;
+            if (component.componentWillEnter) {
+              component.componentWillEnter(_this._handleDoneEntering.bind(_this, key, component));
+            } else {
+              _this._handleDoneEntering(key, component);
+            }
+          };
+          _this._handleDoneEntering = function(key, component) {
+            if (component.componentDidEnter) {
+              component.componentDidEnter();
+            }
+            delete _this.currentlyTransitioningKeys[key];
+            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
+            if (!currentChildMapping || !currentChildMapping.hasOwnProperty(key)) {
+              _this.performLeave(key, component);
+            }
+          };
+          _this.performLeave = function(key, component) {
+            _this.currentlyTransitioningKeys[key] = true;
+            if (component.componentWillLeave) {
+              component.componentWillLeave(_this._handleDoneLeaving.bind(_this, key, component));
+            } else {
+              _this._handleDoneLeaving(key, component);
+            }
+          };
+          _this._handleDoneLeaving = function(key, component) {
+            if (component.componentDidLeave) {
+              component.componentDidLeave();
+            }
+            delete _this.currentlyTransitioningKeys[key];
+            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
+            if (currentChildMapping && currentChildMapping.hasOwnProperty(key)) {
+              _this.keysToEnter.push(key);
+            } else {
+              _this.setState(function(state) {
+                var newChildren = _extends({}, state.children);
+                delete newChildren[key];
+                return { children: newChildren };
+              });
+            }
+          };
+          _this.childRefs = /* @__PURE__ */ Object.create(null);
+          _this.state = {
+            children: (0, _ChildMapping.getChildMapping)(props.children)
+          };
+          return _this;
+        }
+        TransitionGroup2.prototype.componentWillMount = function componentWillMount() {
+          this.currentlyTransitioningKeys = {};
+          this.keysToEnter = [];
+          this.keysToLeave = [];
+        };
+        TransitionGroup2.prototype.componentDidMount = function componentDidMount() {
+          var initialChildMapping = this.state.children;
+          for (var key in initialChildMapping) {
+            if (initialChildMapping[key]) {
+              this.performAppear(key, this.childRefs[key]);
+            }
+          }
+        };
+        TransitionGroup2.prototype.componentWillReceiveProps = function componentWillReceiveProps(nextProps) {
+          var nextChildMapping = (0, _ChildMapping.getChildMapping)(nextProps.children);
+          var prevChildMapping = this.state.children;
+          this.setState({
+            children: (0, _ChildMapping.mergeChildMappings)(prevChildMapping, nextChildMapping)
+          });
+          for (var key in nextChildMapping) {
+            var hasPrev = prevChildMapping && prevChildMapping.hasOwnProperty(key);
+            if (nextChildMapping[key] && !hasPrev && !this.currentlyTransitioningKeys[key]) {
+              this.keysToEnter.push(key);
+            }
+          }
+          for (var _key in prevChildMapping) {
+            var hasNext = nextChildMapping && nextChildMapping.hasOwnProperty(_key);
+            if (prevChildMapping[_key] && !hasNext && !this.currentlyTransitioningKeys[_key]) {
+              this.keysToLeave.push(_key);
+            }
+          }
+        };
+        TransitionGroup2.prototype.componentDidUpdate = function componentDidUpdate() {
+          var _this2 = this;
+          var keysToEnter = this.keysToEnter;
+          this.keysToEnter = [];
+          keysToEnter.forEach(function(key) {
+            return _this2.performEnter(key, _this2.childRefs[key]);
+          });
+          var keysToLeave = this.keysToLeave;
+          this.keysToLeave = [];
+          keysToLeave.forEach(function(key) {
+            return _this2.performLeave(key, _this2.childRefs[key]);
+          });
+        };
+        TransitionGroup2.prototype.render = function render() {
+          var _this3 = this;
+          var childrenToRender = [];
+          var _loop = function _loop2(key2) {
+            var child = _this3.state.children[key2];
+            if (child) {
+              var isCallbackRef = typeof child.ref !== "string";
+              var factoryChild = _this3.props.childFactory(child);
+              var ref = function ref2(r) {
+                _this3.childRefs[key2] = r;
+              };
+              true ? (0, _warning2.default)(isCallbackRef, "string refs are not supported on children of TransitionGroup and will be ignored. Please use a callback ref instead: https://facebook.github.io/react/docs/refs-and-the-dom.html#the-ref-callback-attribute") : void 0;
+              if (factoryChild === child && isCallbackRef) {
+                ref = (0, _chainFunction2.default)(child.ref, ref);
+              }
+              childrenToRender.push(_react2.default.cloneElement(factoryChild, {
+                key: key2,
+                ref
+              }));
+            }
+          };
+          for (var key in this.state.children) {
+            _loop(key);
+          }
+          var props = _extends({}, this.props);
+          delete props.transitionLeave;
+          delete props.transitionName;
+          delete props.transitionAppear;
+          delete props.transitionEnter;
+          delete props.childFactory;
+          delete props.transitionLeaveTimeout;
+          delete props.transitionEnterTimeout;
+          delete props.transitionAppearTimeout;
+          delete props.component;
+          return _react2.default.createElement(this.props.component, props, childrenToRender);
+        };
+        return TransitionGroup2;
+      }(_react2.default.Component);
+      TransitionGroup.displayName = "TransitionGroup";
+      TransitionGroup.propTypes = true ? propTypes : {};
+      TransitionGroup.defaultProps = defaultProps;
+      exports.default = TransitionGroup;
+      module.exports = exports["default"];
+    }
+  });
+
+  // node_modules/dom-helpers/util/requestAnimationFrame.js
+  var require_requestAnimationFrame = __commonJS({
+    "node_modules/dom-helpers/util/requestAnimationFrame.js"(exports, module) {
+      "use strict";
+      var _interopRequireDefault = require_interopRequireDefault();
+      exports.__esModule = true;
+      exports.default = void 0;
+      var _inDOM = _interopRequireDefault(require_inDOM());
+      var vendors = ["", "webkit", "moz", "o", "ms"];
+      var cancel = "clearTimeout";
+      var raf = fallback;
+      var compatRaf;
+      var getKey = function getKey2(vendor, k) {
+        return vendor + (!vendor ? k : k[0].toUpperCase() + k.substr(1)) + "AnimationFrame";
+      };
+      if (_inDOM.default) {
+        vendors.some(function(vendor) {
+          var rafKey = getKey(vendor, "request");
+          if (rafKey in window) {
+            cancel = getKey(vendor, "cancel");
+            return raf = function raf2(cb) {
+              return window[rafKey](cb);
+            };
+          }
+        });
+      }
+      var prev = (/* @__PURE__ */ new Date()).getTime();
+      function fallback(fn) {
+        var curr = (/* @__PURE__ */ new Date()).getTime(), ms = Math.max(0, 16 - (curr - prev)), req = setTimeout(fn, ms);
+        prev = curr;
+        return req;
+      }
+      compatRaf = function compatRaf2(cb) {
+        return raf(cb);
+      };
+      compatRaf.cancel = function(id) {
+        window[cancel] && typeof window[cancel] === "function" && window[cancel](id);
+      };
+      var _default = compatRaf;
+      exports.default = _default;
+      module.exports = exports["default"];
+    }
+  });
+
+  // node_modules/dom-helpers/transition/properties.js
+  var require_properties = __commonJS({
+    "node_modules/dom-helpers/transition/properties.js"(exports) {
+      "use strict";
+      var _interopRequireDefault = require_interopRequireDefault();
+      exports.__esModule = true;
+      exports.default = exports.animationEnd = exports.animationDelay = exports.animationTiming = exports.animationDuration = exports.animationName = exports.transitionEnd = exports.transitionDuration = exports.transitionDelay = exports.transitionTiming = exports.transitionProperty = exports.transform = void 0;
+      var _inDOM = _interopRequireDefault(require_inDOM());
+      var transform = "transform";
+      exports.transform = transform;
+      var prefix;
+      var transitionEnd;
+      var animationEnd;
+      exports.animationEnd = animationEnd;
+      exports.transitionEnd = transitionEnd;
+      var transitionProperty;
+      var transitionDuration;
+      var transitionTiming;
+      var transitionDelay;
+      exports.transitionDelay = transitionDelay;
+      exports.transitionTiming = transitionTiming;
+      exports.transitionDuration = transitionDuration;
+      exports.transitionProperty = transitionProperty;
+      var animationName;
+      var animationDuration;
+      var animationTiming;
+      var animationDelay;
+      exports.animationDelay = animationDelay;
+      exports.animationTiming = animationTiming;
+      exports.animationDuration = animationDuration;
+      exports.animationName = animationName;
+      if (_inDOM.default) {
+        _getTransitionPropert = getTransitionProperties();
+        prefix = _getTransitionPropert.prefix;
+        exports.transitionEnd = transitionEnd = _getTransitionPropert.transitionEnd;
+        exports.animationEnd = animationEnd = _getTransitionPropert.animationEnd;
+        exports.transform = transform = prefix + "-" + transform;
+        exports.transitionProperty = transitionProperty = prefix + "-transition-property";
+        exports.transitionDuration = transitionDuration = prefix + "-transition-duration";
+        exports.transitionDelay = transitionDelay = prefix + "-transition-delay";
+        exports.transitionTiming = transitionTiming = prefix + "-transition-timing-function";
+        exports.animationName = animationName = prefix + "-animation-name";
+        exports.animationDuration = animationDuration = prefix + "-animation-duration";
+        exports.animationTiming = animationTiming = prefix + "-animation-delay";
+        exports.animationDelay = animationDelay = prefix + "-animation-timing-function";
+      }
+      var _getTransitionPropert;
+      var _default = {
+        transform,
+        end: transitionEnd,
+        property: transitionProperty,
+        timing: transitionTiming,
+        delay: transitionDelay,
+        duration: transitionDuration
+      };
+      exports.default = _default;
+      function getTransitionProperties() {
+        var style = document.createElement("div").style;
+        var vendorMap = {
+          O: function O(e) {
+            return "o" + e.toLowerCase();
+          },
+          Moz: function Moz(e) {
+            return e.toLowerCase();
+          },
+          Webkit: function Webkit(e) {
+            return "webkit" + e;
+          },
+          ms: function ms(e) {
+            return "MS" + e;
+          }
+        };
+        var vendors = Object.keys(vendorMap);
+        var transitionEnd2, animationEnd2;
+        var prefix2 = "";
+        for (var i = 0; i < vendors.length; i++) {
+          var vendor = vendors[i];
+          if (vendor + "TransitionProperty" in style) {
+            prefix2 = "-" + vendor.toLowerCase();
+            transitionEnd2 = vendorMap[vendor]("TransitionEnd");
+            animationEnd2 = vendorMap[vendor]("AnimationEnd");
+            break;
+          }
+        }
+        if (!transitionEnd2 && "transitionProperty" in style) transitionEnd2 = "transitionend";
+        if (!animationEnd2 && "animationName" in style) animationEnd2 = "animationend";
+        style = null;
+        return {
+          animationEnd: animationEnd2,
+          transitionEnd: transitionEnd2,
+          prefix: prefix2
+        };
+      }
+    }
+  });
+
+  // node_modules/react-addons-css-transition-group/node_modules/react-transition-group/utils/PropTypes.js
+  var require_PropTypes4 = __commonJS({
+    "node_modules/react-addons-css-transition-group/node_modules/react-transition-group/utils/PropTypes.js"(exports) {
+      "use strict";
+      exports.__esModule = true;
+      exports.nameShape = void 0;
+      exports.transitionTimeout = transitionTimeout;
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function transitionTimeout(transitionType) {
+        var timeoutPropName = "transition" + transitionType + "Timeout";
+        var enabledPropName = "transition" + transitionType;
+        return function(props) {
+          if (props[enabledPropName]) {
+            if (props[timeoutPropName] == null) {
+              return new Error(timeoutPropName + " wasn't supplied to CSSTransitionGroup: this can cause unreliable animations and won't be supported in a future version of React. See https://fb.me/react-animation-transition-group-timeout for more information.");
+            } else if (typeof props[timeoutPropName] !== "number") {
+              return new Error(timeoutPropName + " must be a number (in milliseconds)");
+            }
+          }
+          return null;
+        };
+      }
+      var nameShape = exports.nameShape = _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.shape({
+        enter: _propTypes2.default.string,
+        leave: _propTypes2.default.string,
+        active: _propTypes2.default.string
+      }), _propTypes2.default.shape({
+        enter: _propTypes2.default.string,
+        enterActive: _propTypes2.default.string,
+        leave: _propTypes2.default.string,
+        leaveActive: _propTypes2.default.string,
+        appear: _propTypes2.default.string,
+        appearActive: _propTypes2.default.string
+      })]);
+    }
+  });
+
+  // node_modules/react-addons-css-transition-group/node_modules/react-transition-group/CSSTransitionGroupChild.js
+  var require_CSSTransitionGroupChild = __commonJS({
+    "node_modules/react-addons-css-transition-group/node_modules/react-transition-group/CSSTransitionGroupChild.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      var _extends = Object.assign || function(target) {
+        for (var i = 1; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      };
+      var _addClass = require_addClass();
+      var _addClass2 = _interopRequireDefault(_addClass);
+      var _removeClass = require_removeClass();
+      var _removeClass2 = _interopRequireDefault(_removeClass);
+      var _requestAnimationFrame = require_requestAnimationFrame();
+      var _requestAnimationFrame2 = _interopRequireDefault(_requestAnimationFrame);
+      var _properties = require_properties();
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      var _reactDom = require_react_dom();
+      var _PropTypes = require_PropTypes4();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _classCallCheck(instance, Constructor) {
+        if (!(instance instanceof Constructor)) {
+          throw new TypeError("Cannot call a class as a function");
+        }
+      }
+      function _possibleConstructorReturn(self2, call) {
+        if (!self2) {
+          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+        }
+        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+      }
+      function _inherits(subClass, superClass) {
+        if (typeof superClass !== "function" && superClass !== null) {
+          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+        }
+        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
+        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+      }
+      var events = [];
+      if (_properties.transitionEnd) events.push(_properties.transitionEnd);
+      if (_properties.animationEnd) events.push(_properties.animationEnd);
+      function addEndListener(node, listener) {
+        if (events.length) {
+          events.forEach(function(e) {
+            return node.addEventListener(e, listener, false);
+          });
+        } else {
+          setTimeout(listener, 0);
+        }
+        return function() {
+          if (!events.length) return;
+          events.forEach(function(e) {
+            return node.removeEventListener(e, listener, false);
+          });
+        };
+      }
+      var propTypes = {
+        children: _propTypes2.default.node,
+        name: _PropTypes.nameShape.isRequired,
+        // Once we require timeouts to be specified, we can remove the
+        // boolean flags (appear etc.) and just accept a number
+        // or a bool for the timeout flags (appearTimeout etc.)
+        appear: _propTypes2.default.bool,
+        enter: _propTypes2.default.bool,
+        leave: _propTypes2.default.bool,
+        appearTimeout: _propTypes2.default.number,
+        enterTimeout: _propTypes2.default.number,
+        leaveTimeout: _propTypes2.default.number
+      };
+      var CSSTransitionGroupChild = function(_React$Component) {
+        _inherits(CSSTransitionGroupChild2, _React$Component);
+        function CSSTransitionGroupChild2() {
+          var _temp, _this, _ret;
+          _classCallCheck(this, CSSTransitionGroupChild2);
+          for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
+            args[_key] = arguments[_key];
+          }
+          return _ret = (_temp = (_this = _possibleConstructorReturn(this, _React$Component.call.apply(_React$Component, [this].concat(args))), _this), _this.componentWillAppear = function(done) {
+            if (_this.props.appear) {
+              _this.transition("appear", done, _this.props.appearTimeout);
+            } else {
+              done();
+            }
+          }, _this.componentWillEnter = function(done) {
+            if (_this.props.enter) {
+              _this.transition("enter", done, _this.props.enterTimeout);
+            } else {
+              done();
+            }
+          }, _this.componentWillLeave = function(done) {
+            if (_this.props.leave) {
+              _this.transition("leave", done, _this.props.leaveTimeout);
+            } else {
+              done();
+            }
+          }, _temp), _possibleConstructorReturn(_this, _ret);
+        }
+        CSSTransitionGroupChild2.prototype.componentWillMount = function componentWillMount() {
+          this.classNameAndNodeQueue = [];
+          this.transitionTimeouts = [];
+        };
+        CSSTransitionGroupChild2.prototype.componentWillUnmount = function componentWillUnmount() {
+          this.unmounted = true;
+          if (this.timeout) {
+            clearTimeout(this.timeout);
+          }
+          this.transitionTimeouts.forEach(function(timeout) {
+            clearTimeout(timeout);
+          });
+          this.classNameAndNodeQueue.length = 0;
+        };
+        CSSTransitionGroupChild2.prototype.transition = function transition(animationType, finishCallback, timeout) {
+          var node = (0, _reactDom.findDOMNode)(this);
+          if (!node) {
+            if (finishCallback) {
+              finishCallback();
+            }
+            return;
+          }
+          var className = this.props.name[animationType] || this.props.name + "-" + animationType;
+          var activeClassName = this.props.name[animationType + "Active"] || className + "-active";
+          var timer = null;
+          var removeListeners = void 0;
+          (0, _addClass2.default)(node, className);
+          this.queueClassAndNode(activeClassName, node);
+          var finish = function finish2(e) {
+            if (e && e.target !== node) {
+              return;
+            }
+            clearTimeout(timer);
+            if (removeListeners) removeListeners();
+            (0, _removeClass2.default)(node, className);
+            (0, _removeClass2.default)(node, activeClassName);
+            if (removeListeners) removeListeners();
+            if (finishCallback) {
+              finishCallback();
+            }
+          };
+          if (timeout) {
+            timer = setTimeout(finish, timeout);
+            this.transitionTimeouts.push(timer);
+          } else if (_properties.transitionEnd) {
+            removeListeners = addEndListener(node, finish);
+          }
+        };
+        CSSTransitionGroupChild2.prototype.queueClassAndNode = function queueClassAndNode(className, node) {
+          var _this2 = this;
+          this.classNameAndNodeQueue.push({
+            className,
+            node
+          });
+          if (!this.rafHandle) {
+            this.rafHandle = (0, _requestAnimationFrame2.default)(function() {
+              return _this2.flushClassNameAndNodeQueue();
+            });
+          }
+        };
+        CSSTransitionGroupChild2.prototype.flushClassNameAndNodeQueue = function flushClassNameAndNodeQueue() {
+          if (!this.unmounted) {
+            this.classNameAndNodeQueue.forEach(function(obj) {
+              obj.node.scrollTop;
+              (0, _addClass2.default)(obj.node, obj.className);
+            });
+          }
+          this.classNameAndNodeQueue.length = 0;
+          this.rafHandle = null;
+        };
+        CSSTransitionGroupChild2.prototype.render = function render() {
+          var props = _extends({}, this.props);
+          delete props.name;
+          delete props.appear;
+          delete props.enter;
+          delete props.leave;
+          delete props.appearTimeout;
+          delete props.enterTimeout;
+          delete props.leaveTimeout;
+          delete props.children;
+          return _react2.default.cloneElement(_react2.default.Children.only(this.props.children), props);
+        };
+        return CSSTransitionGroupChild2;
+      }(_react2.default.Component);
+      CSSTransitionGroupChild.displayName = "CSSTransitionGroupChild";
+      CSSTransitionGroupChild.propTypes = true ? propTypes : {};
+      exports.default = CSSTransitionGroupChild;
+      module.exports = exports["default"];
+    }
+  });
+
+  // node_modules/react-addons-css-transition-group/node_modules/react-transition-group/CSSTransitionGroup.js
+  var require_CSSTransitionGroup = __commonJS({
+    "node_modules/react-addons-css-transition-group/node_modules/react-transition-group/CSSTransitionGroup.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      var _extends = Object.assign || function(target) {
+        for (var i = 1; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      };
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      var _TransitionGroup = require_TransitionGroup2();
+      var _TransitionGroup2 = _interopRequireDefault(_TransitionGroup);
+      var _CSSTransitionGroupChild = require_CSSTransitionGroupChild();
+      var _CSSTransitionGroupChild2 = _interopRequireDefault(_CSSTransitionGroupChild);
+      var _PropTypes = require_PropTypes4();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _classCallCheck(instance, Constructor) {
+        if (!(instance instanceof Constructor)) {
+          throw new TypeError("Cannot call a class as a function");
+        }
+      }
+      function _possibleConstructorReturn(self2, call) {
+        if (!self2) {
+          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+        }
+        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+      }
+      function _inherits(subClass, superClass) {
+        if (typeof superClass !== "function" && superClass !== null) {
+          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+        }
+        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
+        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+      }
+      var propTypes = {
+        transitionName: _PropTypes.nameShape.isRequired,
+        transitionAppear: _propTypes2.default.bool,
+        transitionEnter: _propTypes2.default.bool,
+        transitionLeave: _propTypes2.default.bool,
+        transitionAppearTimeout: (0, _PropTypes.transitionTimeout)("Appear"),
+        transitionEnterTimeout: (0, _PropTypes.transitionTimeout)("Enter"),
+        transitionLeaveTimeout: (0, _PropTypes.transitionTimeout)("Leave")
+      };
+      var defaultProps = {
+        transitionAppear: false,
+        transitionEnter: true,
+        transitionLeave: true
+      };
+      var CSSTransitionGroup = function(_React$Component) {
+        _inherits(CSSTransitionGroup2, _React$Component);
+        function CSSTransitionGroup2() {
+          var _temp, _this, _ret;
+          _classCallCheck(this, CSSTransitionGroup2);
+          for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
+            args[_key] = arguments[_key];
+          }
+          return _ret = (_temp = (_this = _possibleConstructorReturn(this, _React$Component.call.apply(_React$Component, [this].concat(args))), _this), _this._wrapChild = function(child) {
+            return _react2.default.createElement(_CSSTransitionGroupChild2.default, {
+              name: _this.props.transitionName,
+              appear: _this.props.transitionAppear,
+              enter: _this.props.transitionEnter,
+              leave: _this.props.transitionLeave,
+              appearTimeout: _this.props.transitionAppearTimeout,
+              enterTimeout: _this.props.transitionEnterTimeout,
+              leaveTimeout: _this.props.transitionLeaveTimeout
+            }, child);
+          }, _temp), _possibleConstructorReturn(_this, _ret);
+        }
+        CSSTransitionGroup2.prototype.render = function render() {
+          return _react2.default.createElement(_TransitionGroup2.default, _extends({}, this.props, { childFactory: this._wrapChild }));
+        };
+        return CSSTransitionGroup2;
+      }(_react2.default.Component);
+      CSSTransitionGroup.displayName = "CSSTransitionGroup";
+      CSSTransitionGroup.propTypes = true ? propTypes : {};
+      CSSTransitionGroup.defaultProps = defaultProps;
+      exports.default = CSSTransitionGroup;
+      module.exports = exports["default"];
+    }
+  });
+
   // node_modules/react-addons-css-transition-group/index.js
   var require_react_addons_css_transition_group = __commonJS({
     "node_modules/react-addons-css-transition-group/index.js"(exports, module) {
@@ -84622,6 +85902,621 @@
     }
   });
 
+  // node_modules/react-infinite-calendar/node_modules/react-transition-group/utils/ChildMapping.js
+  var require_ChildMapping3 = __commonJS({
+    "node_modules/react-infinite-calendar/node_modules/react-transition-group/utils/ChildMapping.js"(exports) {
+      "use strict";
+      exports.__esModule = true;
+      exports.getChildMapping = getChildMapping;
+      exports.mergeChildMappings = mergeChildMappings;
+      var _react = require_react();
+      function getChildMapping(children) {
+        if (!children) {
+          return children;
+        }
+        var result = {};
+        _react.Children.map(children, function(child) {
+          return child;
+        }).forEach(function(child) {
+          result[child.key] = child;
+        });
+        return result;
+      }
+      function mergeChildMappings(prev, next) {
+        prev = prev || {};
+        next = next || {};
+        function getValueForKey(key) {
+          if (next.hasOwnProperty(key)) {
+            return next[key];
+          }
+          return prev[key];
+        }
+        var nextKeysPending = {};
+        var pendingKeys = [];
+        for (var prevKey in prev) {
+          if (next.hasOwnProperty(prevKey)) {
+            if (pendingKeys.length) {
+              nextKeysPending[prevKey] = pendingKeys;
+              pendingKeys = [];
+            }
+          } else {
+            pendingKeys.push(prevKey);
+          }
+        }
+        var i = void 0;
+        var childMapping = {};
+        for (var nextKey in next) {
+          if (nextKeysPending.hasOwnProperty(nextKey)) {
+            for (i = 0; i < nextKeysPending[nextKey].length; i++) {
+              var pendingNextKey = nextKeysPending[nextKey][i];
+              childMapping[nextKeysPending[nextKey][i]] = getValueForKey(pendingNextKey);
+            }
+          }
+          childMapping[nextKey] = getValueForKey(nextKey);
+        }
+        for (i = 0; i < pendingKeys.length; i++) {
+          childMapping[pendingKeys[i]] = getValueForKey(pendingKeys[i]);
+        }
+        return childMapping;
+      }
+    }
+  });
+
+  // node_modules/react-infinite-calendar/node_modules/react-transition-group/TransitionGroup.js
+  var require_TransitionGroup3 = __commonJS({
+    "node_modules/react-infinite-calendar/node_modules/react-transition-group/TransitionGroup.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      var _extends = Object.assign || function(target) {
+        for (var i = 1; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      };
+      var _chainFunction = require_chain_function();
+      var _chainFunction2 = _interopRequireDefault(_chainFunction);
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      var _warning = require_browser4();
+      var _warning2 = _interopRequireDefault(_warning);
+      var _ChildMapping = require_ChildMapping3();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _classCallCheck(instance, Constructor) {
+        if (!(instance instanceof Constructor)) {
+          throw new TypeError("Cannot call a class as a function");
+        }
+      }
+      function _possibleConstructorReturn(self2, call) {
+        if (!self2) {
+          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+        }
+        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+      }
+      function _inherits(subClass, superClass) {
+        if (typeof superClass !== "function" && superClass !== null) {
+          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+        }
+        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
+        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+      }
+      var propTypes = {
+        component: _propTypes2.default.any,
+        childFactory: _propTypes2.default.func,
+        children: _propTypes2.default.node
+      };
+      var defaultProps = {
+        component: "span",
+        childFactory: function childFactory(child) {
+          return child;
+        }
+      };
+      var TransitionGroup = function(_React$Component) {
+        _inherits(TransitionGroup2, _React$Component);
+        function TransitionGroup2(props, context) {
+          _classCallCheck(this, TransitionGroup2);
+          var _this = _possibleConstructorReturn(this, _React$Component.call(this, props, context));
+          _this.performAppear = function(key, component) {
+            _this.currentlyTransitioningKeys[key] = true;
+            if (component.componentWillAppear) {
+              component.componentWillAppear(_this._handleDoneAppearing.bind(_this, key, component));
+            } else {
+              _this._handleDoneAppearing(key, component);
+            }
+          };
+          _this._handleDoneAppearing = function(key, component) {
+            if (component.componentDidAppear) {
+              component.componentDidAppear();
+            }
+            delete _this.currentlyTransitioningKeys[key];
+            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
+            if (!currentChildMapping || !currentChildMapping.hasOwnProperty(key)) {
+              _this.performLeave(key, component);
+            }
+          };
+          _this.performEnter = function(key, component) {
+            _this.currentlyTransitioningKeys[key] = true;
+            if (component.componentWillEnter) {
+              component.componentWillEnter(_this._handleDoneEntering.bind(_this, key, component));
+            } else {
+              _this._handleDoneEntering(key, component);
+            }
+          };
+          _this._handleDoneEntering = function(key, component) {
+            if (component.componentDidEnter) {
+              component.componentDidEnter();
+            }
+            delete _this.currentlyTransitioningKeys[key];
+            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
+            if (!currentChildMapping || !currentChildMapping.hasOwnProperty(key)) {
+              _this.performLeave(key, component);
+            }
+          };
+          _this.performLeave = function(key, component) {
+            _this.currentlyTransitioningKeys[key] = true;
+            if (component.componentWillLeave) {
+              component.componentWillLeave(_this._handleDoneLeaving.bind(_this, key, component));
+            } else {
+              _this._handleDoneLeaving(key, component);
+            }
+          };
+          _this._handleDoneLeaving = function(key, component) {
+            if (component.componentDidLeave) {
+              component.componentDidLeave();
+            }
+            delete _this.currentlyTransitioningKeys[key];
+            var currentChildMapping = (0, _ChildMapping.getChildMapping)(_this.props.children);
+            if (currentChildMapping && currentChildMapping.hasOwnProperty(key)) {
+              _this.keysToEnter.push(key);
+            } else {
+              _this.setState(function(state) {
+                var newChildren = _extends({}, state.children);
+                delete newChildren[key];
+                return { children: newChildren };
+              });
+            }
+          };
+          _this.childRefs = /* @__PURE__ */ Object.create(null);
+          _this.state = {
+            children: (0, _ChildMapping.getChildMapping)(props.children)
+          };
+          return _this;
+        }
+        TransitionGroup2.prototype.componentWillMount = function componentWillMount() {
+          this.currentlyTransitioningKeys = {};
+          this.keysToEnter = [];
+          this.keysToLeave = [];
+        };
+        TransitionGroup2.prototype.componentDidMount = function componentDidMount() {
+          var initialChildMapping = this.state.children;
+          for (var key in initialChildMapping) {
+            if (initialChildMapping[key]) {
+              this.performAppear(key, this.childRefs[key]);
+            }
+          }
+        };
+        TransitionGroup2.prototype.componentWillReceiveProps = function componentWillReceiveProps(nextProps) {
+          var nextChildMapping = (0, _ChildMapping.getChildMapping)(nextProps.children);
+          var prevChildMapping = this.state.children;
+          this.setState({
+            children: (0, _ChildMapping.mergeChildMappings)(prevChildMapping, nextChildMapping)
+          });
+          for (var key in nextChildMapping) {
+            var hasPrev = prevChildMapping && prevChildMapping.hasOwnProperty(key);
+            if (nextChildMapping[key] && !hasPrev && !this.currentlyTransitioningKeys[key]) {
+              this.keysToEnter.push(key);
+            }
+          }
+          for (var _key in prevChildMapping) {
+            var hasNext = nextChildMapping && nextChildMapping.hasOwnProperty(_key);
+            if (prevChildMapping[_key] && !hasNext && !this.currentlyTransitioningKeys[_key]) {
+              this.keysToLeave.push(_key);
+            }
+          }
+        };
+        TransitionGroup2.prototype.componentDidUpdate = function componentDidUpdate() {
+          var _this2 = this;
+          var keysToEnter = this.keysToEnter;
+          this.keysToEnter = [];
+          keysToEnter.forEach(function(key) {
+            return _this2.performEnter(key, _this2.childRefs[key]);
+          });
+          var keysToLeave = this.keysToLeave;
+          this.keysToLeave = [];
+          keysToLeave.forEach(function(key) {
+            return _this2.performLeave(key, _this2.childRefs[key]);
+          });
+        };
+        TransitionGroup2.prototype.render = function render() {
+          var _this3 = this;
+          var childrenToRender = [];
+          var _loop = function _loop2(key2) {
+            var child = _this3.state.children[key2];
+            if (child) {
+              var isCallbackRef = typeof child.ref !== "string";
+              var factoryChild = _this3.props.childFactory(child);
+              var ref = function ref2(r) {
+                _this3.childRefs[key2] = r;
+              };
+              true ? (0, _warning2.default)(isCallbackRef, "string refs are not supported on children of TransitionGroup and will be ignored. Please use a callback ref instead: https://facebook.github.io/react/docs/refs-and-the-dom.html#the-ref-callback-attribute") : void 0;
+              if (factoryChild === child && isCallbackRef) {
+                ref = (0, _chainFunction2.default)(child.ref, ref);
+              }
+              childrenToRender.push(_react2.default.cloneElement(factoryChild, {
+                key: key2,
+                ref
+              }));
+            }
+          };
+          for (var key in this.state.children) {
+            _loop(key);
+          }
+          var props = _extends({}, this.props);
+          delete props.transitionLeave;
+          delete props.transitionName;
+          delete props.transitionAppear;
+          delete props.transitionEnter;
+          delete props.childFactory;
+          delete props.transitionLeaveTimeout;
+          delete props.transitionEnterTimeout;
+          delete props.transitionAppearTimeout;
+          delete props.component;
+          return _react2.default.createElement(this.props.component, props, childrenToRender);
+        };
+        return TransitionGroup2;
+      }(_react2.default.Component);
+      TransitionGroup.displayName = "TransitionGroup";
+      TransitionGroup.propTypes = true ? propTypes : {};
+      TransitionGroup.defaultProps = defaultProps;
+      exports.default = TransitionGroup;
+      module.exports = exports["default"];
+    }
+  });
+
+  // node_modules/react-infinite-calendar/node_modules/react-transition-group/utils/PropTypes.js
+  var require_PropTypes5 = __commonJS({
+    "node_modules/react-infinite-calendar/node_modules/react-transition-group/utils/PropTypes.js"(exports) {
+      "use strict";
+      exports.__esModule = true;
+      exports.nameShape = void 0;
+      exports.transitionTimeout = transitionTimeout;
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function transitionTimeout(transitionType) {
+        var timeoutPropName = "transition" + transitionType + "Timeout";
+        var enabledPropName = "transition" + transitionType;
+        return function(props) {
+          if (props[enabledPropName]) {
+            if (props[timeoutPropName] == null) {
+              return new Error(timeoutPropName + " wasn't supplied to CSSTransitionGroup: this can cause unreliable animations and won't be supported in a future version of React. See https://fb.me/react-animation-transition-group-timeout for more information.");
+            } else if (typeof props[timeoutPropName] !== "number") {
+              return new Error(timeoutPropName + " must be a number (in milliseconds)");
+            }
+          }
+          return null;
+        };
+      }
+      var nameShape = exports.nameShape = _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.shape({
+        enter: _propTypes2.default.string,
+        leave: _propTypes2.default.string,
+        active: _propTypes2.default.string
+      }), _propTypes2.default.shape({
+        enter: _propTypes2.default.string,
+        enterActive: _propTypes2.default.string,
+        leave: _propTypes2.default.string,
+        leaveActive: _propTypes2.default.string,
+        appear: _propTypes2.default.string,
+        appearActive: _propTypes2.default.string
+      })]);
+    }
+  });
+
+  // node_modules/react-infinite-calendar/node_modules/react-transition-group/CSSTransitionGroupChild.js
+  var require_CSSTransitionGroupChild2 = __commonJS({
+    "node_modules/react-infinite-calendar/node_modules/react-transition-group/CSSTransitionGroupChild.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      var _extends = Object.assign || function(target) {
+        for (var i = 1; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      };
+      var _addClass = require_addClass();
+      var _addClass2 = _interopRequireDefault(_addClass);
+      var _removeClass = require_removeClass();
+      var _removeClass2 = _interopRequireDefault(_removeClass);
+      var _requestAnimationFrame = require_requestAnimationFrame();
+      var _requestAnimationFrame2 = _interopRequireDefault(_requestAnimationFrame);
+      var _properties = require_properties();
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      var _reactDom = require_react_dom();
+      var _PropTypes = require_PropTypes5();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _classCallCheck(instance, Constructor) {
+        if (!(instance instanceof Constructor)) {
+          throw new TypeError("Cannot call a class as a function");
+        }
+      }
+      function _possibleConstructorReturn(self2, call) {
+        if (!self2) {
+          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+        }
+        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+      }
+      function _inherits(subClass, superClass) {
+        if (typeof superClass !== "function" && superClass !== null) {
+          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+        }
+        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
+        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+      }
+      var events = [];
+      if (_properties.transitionEnd) events.push(_properties.transitionEnd);
+      if (_properties.animationEnd) events.push(_properties.animationEnd);
+      function addEndListener(node, listener) {
+        if (events.length) {
+          events.forEach(function(e) {
+            return node.addEventListener(e, listener, false);
+          });
+        } else {
+          setTimeout(listener, 0);
+        }
+        return function() {
+          if (!events.length) return;
+          events.forEach(function(e) {
+            return node.removeEventListener(e, listener, false);
+          });
+        };
+      }
+      var propTypes = {
+        children: _propTypes2.default.node,
+        name: _PropTypes.nameShape.isRequired,
+        // Once we require timeouts to be specified, we can remove the
+        // boolean flags (appear etc.) and just accept a number
+        // or a bool for the timeout flags (appearTimeout etc.)
+        appear: _propTypes2.default.bool,
+        enter: _propTypes2.default.bool,
+        leave: _propTypes2.default.bool,
+        appearTimeout: _propTypes2.default.number,
+        enterTimeout: _propTypes2.default.number,
+        leaveTimeout: _propTypes2.default.number
+      };
+      var CSSTransitionGroupChild = function(_React$Component) {
+        _inherits(CSSTransitionGroupChild2, _React$Component);
+        function CSSTransitionGroupChild2() {
+          var _temp, _this, _ret;
+          _classCallCheck(this, CSSTransitionGroupChild2);
+          for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
+            args[_key] = arguments[_key];
+          }
+          return _ret = (_temp = (_this = _possibleConstructorReturn(this, _React$Component.call.apply(_React$Component, [this].concat(args))), _this), _this.componentWillAppear = function(done) {
+            if (_this.props.appear) {
+              _this.transition("appear", done, _this.props.appearTimeout);
+            } else {
+              done();
+            }
+          }, _this.componentWillEnter = function(done) {
+            if (_this.props.enter) {
+              _this.transition("enter", done, _this.props.enterTimeout);
+            } else {
+              done();
+            }
+          }, _this.componentWillLeave = function(done) {
+            if (_this.props.leave) {
+              _this.transition("leave", done, _this.props.leaveTimeout);
+            } else {
+              done();
+            }
+          }, _temp), _possibleConstructorReturn(_this, _ret);
+        }
+        CSSTransitionGroupChild2.prototype.componentWillMount = function componentWillMount() {
+          this.classNameAndNodeQueue = [];
+          this.transitionTimeouts = [];
+        };
+        CSSTransitionGroupChild2.prototype.componentWillUnmount = function componentWillUnmount() {
+          this.unmounted = true;
+          if (this.timeout) {
+            clearTimeout(this.timeout);
+          }
+          this.transitionTimeouts.forEach(function(timeout) {
+            clearTimeout(timeout);
+          });
+          this.classNameAndNodeQueue.length = 0;
+        };
+        CSSTransitionGroupChild2.prototype.transition = function transition(animationType, finishCallback, timeout) {
+          var node = (0, _reactDom.findDOMNode)(this);
+          if (!node) {
+            if (finishCallback) {
+              finishCallback();
+            }
+            return;
+          }
+          var className = this.props.name[animationType] || this.props.name + "-" + animationType;
+          var activeClassName = this.props.name[animationType + "Active"] || className + "-active";
+          var timer = null;
+          var removeListeners = void 0;
+          (0, _addClass2.default)(node, className);
+          this.queueClassAndNode(activeClassName, node);
+          var finish = function finish2(e) {
+            if (e && e.target !== node) {
+              return;
+            }
+            clearTimeout(timer);
+            if (removeListeners) removeListeners();
+            (0, _removeClass2.default)(node, className);
+            (0, _removeClass2.default)(node, activeClassName);
+            if (removeListeners) removeListeners();
+            if (finishCallback) {
+              finishCallback();
+            }
+          };
+          if (timeout) {
+            timer = setTimeout(finish, timeout);
+            this.transitionTimeouts.push(timer);
+          } else if (_properties.transitionEnd) {
+            removeListeners = addEndListener(node, finish);
+          }
+        };
+        CSSTransitionGroupChild2.prototype.queueClassAndNode = function queueClassAndNode(className, node) {
+          var _this2 = this;
+          this.classNameAndNodeQueue.push({
+            className,
+            node
+          });
+          if (!this.rafHandle) {
+            this.rafHandle = (0, _requestAnimationFrame2.default)(function() {
+              return _this2.flushClassNameAndNodeQueue();
+            });
+          }
+        };
+        CSSTransitionGroupChild2.prototype.flushClassNameAndNodeQueue = function flushClassNameAndNodeQueue() {
+          if (!this.unmounted) {
+            this.classNameAndNodeQueue.forEach(function(obj) {
+              obj.node.scrollTop;
+              (0, _addClass2.default)(obj.node, obj.className);
+            });
+          }
+          this.classNameAndNodeQueue.length = 0;
+          this.rafHandle = null;
+        };
+        CSSTransitionGroupChild2.prototype.render = function render() {
+          var props = _extends({}, this.props);
+          delete props.name;
+          delete props.appear;
+          delete props.enter;
+          delete props.leave;
+          delete props.appearTimeout;
+          delete props.enterTimeout;
+          delete props.leaveTimeout;
+          delete props.children;
+          return _react2.default.cloneElement(_react2.default.Children.only(this.props.children), props);
+        };
+        return CSSTransitionGroupChild2;
+      }(_react2.default.Component);
+      CSSTransitionGroupChild.displayName = "CSSTransitionGroupChild";
+      CSSTransitionGroupChild.propTypes = true ? propTypes : {};
+      exports.default = CSSTransitionGroupChild;
+      module.exports = exports["default"];
+    }
+  });
+
+  // node_modules/react-infinite-calendar/node_modules/react-transition-group/CSSTransitionGroup.js
+  var require_CSSTransitionGroup2 = __commonJS({
+    "node_modules/react-infinite-calendar/node_modules/react-transition-group/CSSTransitionGroup.js"(exports, module) {
+      "use strict";
+      exports.__esModule = true;
+      var _extends = Object.assign || function(target) {
+        for (var i = 1; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      };
+      var _react = require_react();
+      var _react2 = _interopRequireDefault(_react);
+      var _propTypes = require_prop_types();
+      var _propTypes2 = _interopRequireDefault(_propTypes);
+      var _TransitionGroup = require_TransitionGroup3();
+      var _TransitionGroup2 = _interopRequireDefault(_TransitionGroup);
+      var _CSSTransitionGroupChild = require_CSSTransitionGroupChild2();
+      var _CSSTransitionGroupChild2 = _interopRequireDefault(_CSSTransitionGroupChild);
+      var _PropTypes = require_PropTypes5();
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : { default: obj };
+      }
+      function _classCallCheck(instance, Constructor) {
+        if (!(instance instanceof Constructor)) {
+          throw new TypeError("Cannot call a class as a function");
+        }
+      }
+      function _possibleConstructorReturn(self2, call) {
+        if (!self2) {
+          throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+        }
+        return call && (typeof call === "object" || typeof call === "function") ? call : self2;
+      }
+      function _inherits(subClass, superClass) {
+        if (typeof superClass !== "function" && superClass !== null) {
+          throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+        }
+        subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
+        if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+      }
+      var propTypes = {
+        transitionName: _PropTypes.nameShape.isRequired,
+        transitionAppear: _propTypes2.default.bool,
+        transitionEnter: _propTypes2.default.bool,
+        transitionLeave: _propTypes2.default.bool,
+        transitionAppearTimeout: (0, _PropTypes.transitionTimeout)("Appear"),
+        transitionEnterTimeout: (0, _PropTypes.transitionTimeout)("Enter"),
+        transitionLeaveTimeout: (0, _PropTypes.transitionTimeout)("Leave")
+      };
+      var defaultProps = {
+        transitionAppear: false,
+        transitionEnter: true,
+        transitionLeave: true
+      };
+      var CSSTransitionGroup = function(_React$Component) {
+        _inherits(CSSTransitionGroup2, _React$Component);
+        function CSSTransitionGroup2() {
+          var _temp, _this, _ret;
+          _classCallCheck(this, CSSTransitionGroup2);
+          for (var _len = arguments.length, args = Array(_len), _key = 0; _key < _len; _key++) {
+            args[_key] = arguments[_key];
+          }
+          return _ret = (_temp = (_this = _possibleConstructorReturn(this, _React$Component.call.apply(_React$Component, [this].concat(args))), _this), _this._wrapChild = function(child) {
+            return _react2.default.createElement(_CSSTransitionGroupChild2.default, {
+              name: _this.props.transitionName,
+              appear: _this.props.transitionAppear,
+              enter: _this.props.transitionEnter,
+              leave: _this.props.transitionLeave,
+              appearTimeout: _this.props.transitionAppearTimeout,
+              enterTimeout: _this.props.transitionEnterTimeout,
+              leaveTimeout: _this.props.transitionLeaveTimeout
+            }, child);
+          }, _temp), _possibleConstructorReturn(_this, _ret);
+        }
+        CSSTransitionGroup2.prototype.render = function render() {
+          return _react2.default.createElement(_TransitionGroup2.default, _extends({}, this.props, { childFactory: this._wrapChild }));
+        };
+        return CSSTransitionGroup2;
+      }(_react2.default.Component);
+      CSSTransitionGroup.displayName = "CSSTransitionGroup";
+      CSSTransitionGroup.propTypes = true ? propTypes : {};
+      CSSTransitionGroup.defaultProps = defaultProps;
+      exports.default = CSSTransitionGroup;
+      module.exports = exports["default"];
+    }
+  });
+
   // node_modules/date-fns/start_of_year/index.js
   var require_start_of_year = __commonJS({
     "node_modules/date-fns/start_of_year/index.js"(exports, module) {
@@ -85216,7 +87111,7 @@
       exports.default = defaultSelectionRenderer;
       var _react = require_react();
       var _react2 = _interopRequireDefault(_react);
-      var _CSSTransitionGroup = require_CSSTransitionGroup();
+      var _CSSTransitionGroup = require_CSSTransitionGroup2();
       var _CSSTransitionGroup2 = _interopRequireDefault(_CSSTransitionGroup);
       var _classnames = require_classnames();
       var _classnames2 = _interopRequireDefault(_classnames);
@@ -87586,7 +89481,7 @@
       exports.default = void 0;
       var _react = require_react();
       var _react2 = _interopRequireDefault(_react);
-      var _CSSTransitionGroup = require_CSSTransitionGroup();
+      var _CSSTransitionGroup = require_CSSTransitionGroup2();
       var _CSSTransitionGroup2 = _interopRequireDefault(_CSSTransitionGroup);
       var _classnames = require_classnames();
       var _classnames2 = _interopRequireDefault(_classnames);
@@ -101321,99 +103216,6 @@
     }
   });
 
-  // node_modules/react-lifecycles-compat/react-lifecycles-compat.cjs.js
-  var require_react_lifecycles_compat_cjs = __commonJS({
-    "node_modules/react-lifecycles-compat/react-lifecycles-compat.cjs.js"(exports) {
-      "use strict";
-      Object.defineProperty(exports, "__esModule", { value: true });
-      function componentWillMount() {
-        var state = this.constructor.getDerivedStateFromProps(this.props, this.state);
-        if (state !== null && state !== void 0) {
-          this.setState(state);
-        }
-      }
-      function componentWillReceiveProps(nextProps) {
-        function updater(prevState) {
-          var state = this.constructor.getDerivedStateFromProps(nextProps, prevState);
-          return state !== null && state !== void 0 ? state : null;
-        }
-        this.setState(updater.bind(this));
-      }
-      function componentWillUpdate(nextProps, nextState) {
-        try {
-          var prevProps = this.props;
-          var prevState = this.state;
-          this.props = nextProps;
-          this.state = nextState;
-          this.__reactInternalSnapshotFlag = true;
-          this.__reactInternalSnapshot = this.getSnapshotBeforeUpdate(
-            prevProps,
-            prevState
-          );
-        } finally {
-          this.props = prevProps;
-          this.state = prevState;
-        }
-      }
-      componentWillMount.__suppressDeprecationWarning = true;
-      componentWillReceiveProps.__suppressDeprecationWarning = true;
-      componentWillUpdate.__suppressDeprecationWarning = true;
-      function polyfill(Component) {
-        var prototype = Component.prototype;
-        if (!prototype || !prototype.isReactComponent) {
-          throw new Error("Can only polyfill class components");
-        }
-        if (typeof Component.getDerivedStateFromProps !== "function" && typeof prototype.getSnapshotBeforeUpdate !== "function") {
-          return Component;
-        }
-        var foundWillMountName = null;
-        var foundWillReceivePropsName = null;
-        var foundWillUpdateName = null;
-        if (typeof prototype.componentWillMount === "function") {
-          foundWillMountName = "componentWillMount";
-        } else if (typeof prototype.UNSAFE_componentWillMount === "function") {
-          foundWillMountName = "UNSAFE_componentWillMount";
-        }
-        if (typeof prototype.componentWillReceiveProps === "function") {
-          foundWillReceivePropsName = "componentWillReceiveProps";
-        } else if (typeof prototype.UNSAFE_componentWillReceiveProps === "function") {
-          foundWillReceivePropsName = "UNSAFE_componentWillReceiveProps";
-        }
-        if (typeof prototype.componentWillUpdate === "function") {
-          foundWillUpdateName = "componentWillUpdate";
-        } else if (typeof prototype.UNSAFE_componentWillUpdate === "function") {
-          foundWillUpdateName = "UNSAFE_componentWillUpdate";
-        }
-        if (foundWillMountName !== null || foundWillReceivePropsName !== null || foundWillUpdateName !== null) {
-          var componentName = Component.displayName || Component.name;
-          var newApiName = typeof Component.getDerivedStateFromProps === "function" ? "getDerivedStateFromProps()" : "getSnapshotBeforeUpdate()";
-          throw Error(
-            "Unsafe legacy lifecycles will not be called for components using new component APIs.\n\n" + componentName + " uses " + newApiName + " but also contains the following legacy lifecycles:" + (foundWillMountName !== null ? "\n  " + foundWillMountName : "") + (foundWillReceivePropsName !== null ? "\n  " + foundWillReceivePropsName : "") + (foundWillUpdateName !== null ? "\n  " + foundWillUpdateName : "") + "\n\nThe above lifecycles should be removed. Learn more about this warning here:\nhttps://fb.me/react-async-component-lifecycle-hooks"
-          );
-        }
-        if (typeof Component.getDerivedStateFromProps === "function") {
-          prototype.componentWillMount = componentWillMount;
-          prototype.componentWillReceiveProps = componentWillReceiveProps;
-        }
-        if (typeof prototype.getSnapshotBeforeUpdate === "function") {
-          if (typeof prototype.componentDidUpdate !== "function") {
-            throw new Error(
-              "Cannot polyfill getSnapshotBeforeUpdate() for components that do not define componentDidUpdate() on the prototype"
-            );
-          }
-          prototype.componentWillUpdate = componentWillUpdate;
-          var componentDidUpdate = prototype.componentDidUpdate;
-          prototype.componentDidUpdate = function componentDidUpdatePolyfill(prevProps, prevState, maybeSnapshot) {
-            var snapshot = this.__reactInternalSnapshotFlag ? this.__reactInternalSnapshot : maybeSnapshot;
-            componentDidUpdate.call(this, prevProps, prevState, snapshot);
-          };
-        }
-        return Component;
-      }
-      exports.polyfill = polyfill;
-    }
-  });
-
   // node_modules/react-virtualized/dist/commonjs/ArrowKeyStepper/ArrowKeyStepper.js
   var require_ArrowKeyStepper = __commonJS({
     "node_modules/react-virtualized/dist/commonjs/ArrowKeyStepper/ArrowKeyStepper.js"(exports) {
@@ -111457,7 +113259,7 @@
       Object.defineProperty(exports, "__esModule", { value: true });
       var setClientOffset_1 = require_setClientOffset();
       var discount_lodash_1 = require_discount_lodash();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var types_1 = require_types();
       var ResetCoordinatesAction = {
         type: types_1.INIT_COORDS,
@@ -111579,7 +113381,7 @@
       Object.defineProperty(exports, "__esModule", { value: true });
       var matchesType_1 = require_matchesType();
       var types_1 = require_types();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function createHover(manager) {
         return function hover(targetIdsArg, _a) {
           var clientOffset = (_a === void 0 ? {} : _a).clientOffset;
@@ -111651,7 +113453,7 @@
       Object.defineProperty(exports, "__esModule", { value: true });
       var types_1 = require_types();
       var discount_lodash_1 = require_discount_lodash();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function createDrop(manager) {
         return function drop(options) {
           if (options === void 0) {
@@ -111704,7 +113506,7 @@
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
       var types_1 = require_types();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function createEndDrag(manager) {
         return function endDrag() {
           var monitor = manager.getMonitor();
@@ -112146,7 +113948,7 @@
       var matchesType_1 = require_matchesType();
       var coords_1 = require_coords();
       var dirtiness_1 = require_dirtiness();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var DragDropMonitorImpl = (
         /** @class */
         function() {
@@ -112322,7 +114124,7 @@
     "node_modules/dnd-core/lib/cjs/contracts.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function validateSourceContract(source) {
         invariant(typeof source.canDrag === "function", "Expected canDrag to be a function.");
         invariant(typeof source.beginDrag === "function", "Expected beginDrag to be a function.");
@@ -112357,7 +114159,7 @@
       var getNextUniqueId_1 = require_getNextUniqueId();
       var interfaces_1 = require_interfaces();
       var contracts_1 = require_contracts();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var asap = require_browser_asap();
       function getNextHandlerId(role) {
         var id = getNextUniqueId_1.default().toString();
@@ -112699,7 +114501,7 @@
       var dnd_core_1 = require_cjs5();
       var checkDecoratorArguments_1 = require_checkDecoratorArguments();
       var isRefable_1 = require_isRefable();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var hoistStatics = require_hoist_non_react_statics_cjs();
       exports.context = React.createContext({
         dragDropManager: void 0
@@ -112865,7 +114667,7 @@
       var isRefable_1 = require_isRefable();
       var discount_lodash_1 = require_discount_lodash2();
       var hoistStatics = require_hoist_non_react_statics_cjs();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var shallowEqual = require_shallowequal();
       function DragLayer(collect, options) {
         if (options === void 0) {
@@ -113163,7 +114965,7 @@
       var disposables_1 = require_disposables();
       var isRefable_1 = require_isRefable();
       var discount_lodash_1 = require_discount_lodash2();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var hoistStatics = require_hoist_non_react_statics_cjs();
       var shallowEqual = require_shallowequal();
       function decorateHandler(_a) {
@@ -113335,7 +115137,7 @@
       Object.defineProperty(exports, "__esModule", { value: true });
       var getDecoratedComponent_1 = require_getDecoratedComponent();
       var discount_lodash_1 = require_discount_lodash2();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var ALLOWED_SPEC_METHODS = ["canDrag", "beginDrag", "isDragging", "endDrag"];
       var REQUIRED_SPEC_METHODS = ["beginDrag"];
       var SourceImpl = (
@@ -113412,7 +115214,7 @@
     "node_modules/react-dnd/lib/cjs/DragSourceMonitorImpl.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var isCallingCanDrag = false;
       var isCallingIsDragging = false;
       var DragSourceMonitorImpl = (
@@ -113516,7 +115318,7 @@
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
       var react_1 = require_react();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function setRef(ref, node) {
         if (typeof ref === "function") {
           ref(node);
@@ -113825,7 +115627,7 @@
       var SourceConnector_1 = require_SourceConnector();
       var isValidType_1 = require_isValidType();
       var discount_lodash_1 = require_discount_lodash2();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function DragSource(type, spec, collect, options) {
         if (options === void 0) {
           options = {};
@@ -113887,7 +115689,7 @@
       Object.defineProperty(exports, "__esModule", { value: true });
       var getDecoratedComponent_1 = require_getDecoratedComponent();
       var discount_lodash_1 = require_discount_lodash2();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var ALLOWED_SPEC_METHODS = ["canDrop", "hover", "drop"];
       var TargetImpl = (
         /** @class */
@@ -113947,7 +115749,7 @@
     "node_modules/react-dnd/lib/cjs/DropTargetMonitorImpl.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", { value: true });
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       var isCallingCanDrop = false;
       var DropTargetMonitorImpl = (
         /** @class */
@@ -114135,7 +115937,7 @@
       var DropTargetMonitorImpl_1 = require_DropTargetMonitorImpl();
       var TargetConnector_1 = require_TargetConnector();
       var discount_lodash_1 = require_discount_lodash2();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function DropTarget(type, spec, collect, options) {
         if (options === void 0) {
           options = {};
@@ -114253,7 +116055,7 @@
       Object.defineProperty(exports, "__esModule", { value: true });
       var react_1 = require_react();
       var DragDropContext_1 = require_DragDropContext();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function useDragDropManager() {
         var dragDropManager = react_1.useContext(DragDropContext_1.context).dragDropManager;
         invariant(dragDropManager != null, "Expected drag drop context");
@@ -114273,7 +116075,7 @@
       var useDragDropManager_1 = require_useDragDropManager();
       var DragSourceMonitorImpl_1 = require_DragSourceMonitorImpl();
       var SourceConnector_1 = require_SourceConnector();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function useDragSourceMonitor() {
         var manager = useDragDropManager_1.useDragDropManager();
         var monitor = react_1.useMemo(function() {
@@ -114341,7 +116143,7 @@
       var useMonitorOutput_1 = require_useMonitorOutput();
       var drag_1 = require_drag();
       var react_1 = require_react();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function useDrag(spec) {
         var specRef = react_1.useRef(spec);
         specRef.current = spec;
@@ -114442,7 +116244,7 @@
       var useMonitorOutput_1 = require_useMonitorOutput();
       var drop_1 = require_drop2();
       var react_1 = require_react();
-      var invariant = require_browser4();
+      var invariant = require_browser3();
       function useDrop(spec) {
         var specRef = react_1.useRef(spec);
         specRef.current = spec;

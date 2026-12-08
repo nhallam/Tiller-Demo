@@ -234,6 +234,26 @@
         else window.open(url, "_blank");
       },
     },
+    // Reports → Export asks where to save, then writes the file with fs.
+    dialog: {
+      showSaveDialog: function (options, callback) {
+        if (typeof options === "function") {
+          callback = options;
+          options = {};
+        }
+        options = options || {};
+        if (native && native.showSaveDialog) {
+          native.showSaveDialog(options).then(function (filePath) {
+            if (callback) callback(filePath || undefined);
+          });
+        } else if (callback) {
+          // In a browser the file is downloaded under its suggested name.
+          callback(options.defaultPath || "export.csv");
+        }
+      },
+      showMessageBox: function () {},
+      showErrorBox: function () {},
+    },
     process: { platform: "darwin" },
     require: function (name) {
       return requireShim(name);
@@ -291,7 +311,29 @@
       (cb || opts)(new Error("fs shim: no file " + p));
     },
     writeFile: function (p, data, opts, cb) {
-      (cb || opts)(null);
+      const done = cb || opts;
+      if (native && native.writeSavedFile) {
+        native.writeSavedFile(String(p), String(data)).then(
+          function () {
+            done();
+          },
+          function (e) {
+            done(e);
+          }
+        );
+        return;
+      }
+      try {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([String(data)], { type: "text/csv" }));
+        link.download = pathShim.basename(p);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        done();
+      } catch (e) {
+        done(e);
+      }
     },
     mkdirSync: function () {},
     readdirSync: function () {

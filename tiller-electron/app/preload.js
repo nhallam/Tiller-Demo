@@ -23,6 +23,14 @@ contextBridge.exposeInMainWorld("tillerNative", {
   setIgnoreMouseEvents(ignore, options) {
     ipcRenderer.send("tiller:set-ignore-mouse-events", !!ignore, options || {});
   },
+  // Reports → Export: ask where to save, then write to the place chosen.
+  showSaveDialog(options) {
+    const o = options || {};
+    return ipcRenderer.invoke("tiller:show-save-dialog", { defaultPath: String(o.defaultPath || ""), filters: o.filters });
+  },
+  writeSavedFile(filePath, data) {
+    return ipcRenderer.invoke("tiller:write-saved-file", String(filePath), String(data));
+  },
   openExternal(url) {
     ipcRenderer.send("tiller:open-external", String(url));
   },

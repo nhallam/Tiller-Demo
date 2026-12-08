@@ -13,7 +13,7 @@
  * The backend is a mock that lives here, so both windows share one set of
  * timers. Nothing leaves the machine.
  */
-const { app, BrowserWindow, Menu, Tray, globalShortcut, ipcMain, screen, shell } = require("electron");
+const { app, BrowserWindow, Menu, Tray, dialog, globalShortcut, ipcMain, screen, shell } = require("electron");
 const fs = require("fs");
 const path = require("path");
 
@@ -25,9 +25,9 @@ const PRELOAD = path.join(__dirname, "preload.js");
 const SUMMON_SHORTCUT = "Control+Alt+T";
 
 // macOS only. A "panel" HUD takes keyboard focus without activating the app,
-// so it never drags the Reports window forward with it. Off by default: the
-// plain window is what the original app used.
-const HUD_AS_PANEL = process.env.TILLER_HUD_PANEL === "1";
+// so it never drags the Reports window forward with it. The original app used
+// a plain window; TILLER_HUD_PANEL=0 brings that back.
+const HUD_AS_PANEL = process.env.TILLER_HUD_PANEL !== "0";
 
 app.setName("Tiller");
 app.setPath("userData", app.getPath("userData") + " Demo");
@@ -484,6 +484,31 @@ ipcMain.handle("tiller:graphql", async (event, query, variables) => {
 ipcMain.on("tiller:set-ignore-mouse-events", (event, ignore, options) => {
   const win = BrowserWindow.fromWebContents(event.sender);
   if (win) win.setIgnoreMouseEvents(ignore, options);
+});
+
+// Reports → Export. The page may only write to the path the user just chose.
+let approvedSavePath = null;
+
+ipcMain.handle("tiller:show-save-dialog", async (event, options) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+  const name = path.basename((options && options.defaultPath) || "Tiller Export.csv");
+  const settings = {
+    defaultPath: path.join(app.getPath("downloads"), name),
+    filters: Array.isArray(options && options.filters) ? options.filters : [],
+  };
+  // TILLER_TEST_SAVE_DIR: test/app.e2e.js saves here instead of asking.
+  const result = process.env.TILLER_TEST_SAVE_DIR
+    ? { canceled: false, filePath: path.join(process.env.TILLER_TEST_SAVE_DIR, name) }
+    : await dialog.showSaveDialog(win, settings);
+  approvedSavePath = result.canceled || !result.filePath ? null : result.filePath;
+  return approvedSavePath;
+});
+
+ipcMain.handle("tiller:write-saved-file", async (event, filePath, data) => {
+  if (!approvedSavePath || filePath !== approvedSavePath) throw new Error("No save location was chosen");
+  approvedSavePath = null;
+  await fs.promises.writeFile(filePath, data, "utf8");
+  log("app: exported " + filePath);
 });
 
 ipcMain.on("tiller:open-external", (event, url) => {

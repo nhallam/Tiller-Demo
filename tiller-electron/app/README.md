@@ -93,9 +93,10 @@ node test/app.e2e.js                       # whole app, simulated puck
 
 ## Tuning
 
-- `TILLER_HUD_PANEL=1 npm start` makes the HUD a macOS panel, which takes the
-  keyboard without activating the app. Try it if summoning the HUD from
-  another app pulls the Reports window forward too.
+- The HUD is a macOS panel, which takes the keyboard without activating the
+  app, so summoning it from another app leaves the Reports window where it
+  was. `TILLER_HUD_PANEL=0 npm start` makes it a plain window, as the
+  original app had.
 - `TILLER_VERBOSE=1` logs the renderers' own log messages.
 
 ## Layout

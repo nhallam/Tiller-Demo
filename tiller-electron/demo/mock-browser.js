@@ -15315,60 +15315,104 @@
         return new Date(d).toISOString();
       }
       var SLOT_SEQ = 1;
+      var TIMER_WEIGHTS = [34, 24, 14, 16, 12];
+      function seeded(seed) {
+        let a = seed >>> 0;
+        return function() {
+          a = a + 1831565813 >>> 0;
+          let t = a;
+          t = Math.imul(t ^ t >>> 15, t | 1);
+          t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+      function pickTimer(rand, previous) {
+        for (let attempt = 0; attempt < 4; attempt++) {
+          let roll = rand() * 100;
+          let index = 0;
+          while (index < TIMER_WEIGHTS.length - 1 && roll >= TIMER_WEIGHTS[index]) {
+            roll -= TIMER_WEIGHTS[index];
+            index++;
+          }
+          if (index !== previous) return index;
+        }
+        return (previous + 1) % TIMER_WEIGHTS.length;
+      }
+      function workBlocks(day) {
+        const rand = seeded(day.getFullYear() * 1e4 + (day.getMonth() + 1) * 100 + day.getDate());
+        const weekday = day.getDay();
+        const weekend = weekday === 0 || weekday === 6;
+        if (weekend && rand() > 0.08) return [];
+        if (!weekend && rand() < 0.04) return [];
+        const at = (minutes) => {
+          const d = new Date(day);
+          d.setHours(0, Math.round(minutes), 0, 0);
+          return d;
+        };
+        const blocks = [];
+        let clock = (weekend ? 10 * 60 : 8 * 60 + 30) + Math.floor(rand() * 60);
+        const finish = weekend ? clock + 90 + rand() * 90 : 17 * 60 + Math.floor(rand() * 75);
+        let hadLunch = weekend;
+        let previous = -1;
+        while (clock < finish - 20) {
+          if (!hadLunch && clock >= 12 * 60 + 10) {
+            clock += 35 + Math.floor(rand() * 35);
+            hadLunch = true;
+          }
+          const timer = pickTimer(rand, previous);
+          previous = timer;
+          const length = timer === 2 || timer === 3 ? 20 + Math.floor(rand() * 50) : 45 + Math.floor(rand() * 90);
+          const end = Math.min(clock + length, finish);
+          blocks.push({ timer, start: at(clock), end: at(end) });
+          clock = end + 4 + Math.floor(rand() * 16);
+        }
+        return blocks;
+      }
       function buildStore() {
         const now = /* @__PURE__ */ new Date();
-        const timers = TIMER_DEFS.map((def, i) => {
-          const id = `timer-${i + 1}`;
-          const timeslots = [];
-          if (!def.archived) {
-            for (let dayBack = 13; dayBack >= 0; dayBack--) {
-              const day = new Date(now);
-              day.setDate(day.getDate() - dayBack);
-              const dow = day.getDay();
-              if (dayBack !== 0 && (dow === 0 || dow === 6)) continue;
-              if ((dayBack + i) % 2 === 0 && dayBack !== 0) continue;
-              const sessions = 1 + (i + dayBack) % 2;
-              for (let s = 0; s < sessions; s++) {
-                const startHour = 9 + s * 3 + i % 2;
-                const start = new Date(day);
-                start.setHours(startHour, i * 7 % 60, 0, 0);
-                const durationMin = 45 + (i + s + dayBack) % 4 * 25;
-                const end = new Date(start.getTime() + durationMin * 6e4);
-                const isToday = dayBack === 0;
-                const leaveRunning = isToday && i === 0 && s === sessions - 1;
-                timeslots.push({
-                  id: `ts-${SLOT_SEQ++}`,
-                  timerId: id,
-                  start: iso(start),
-                  end: leaveRunning ? null : iso(end),
-                  comment: COMMENTS[(SLOT_SEQ + i) % COMMENTS.length],
-                  providerId: null,
-                  providerUserId: null,
-                  providerEntityId: null
-                });
-              }
-            }
-          }
-          return {
+        const timers = TIMER_DEFS.map((def, i) => ({
+          id: `timer-${i + 1}`,
+          auth0UserId: USER_ID,
+          parentTimerId: null,
+          name: def.name,
+          isVisibleInHud: def.visible !== false,
+          isArchived: !!def.archived,
+          isBillable: !!def.billable,
+          isTrackable: true,
+          timeBudgetTotal: def.budget || 0,
+          sortIndex: i,
+          colour: def.colour,
+          providerId: null,
+          providerUserId: null,
+          providerEntityId: null,
+          providerEntityType: null,
+          providerLogoUrl: null,
+          timeslots: []
+        }));
+        const addSlot = (timerIndex, start, end) => {
+          const id = `ts-${SLOT_SEQ++}`;
+          timers[timerIndex].timeslots.push({
             id,
-            auth0UserId: USER_ID,
-            parentTimerId: null,
-            name: def.name,
-            isVisibleInHud: def.visible !== false,
-            isArchived: !!def.archived,
-            isBillable: !!def.billable,
-            isTrackable: true,
-            timeBudgetTotal: def.budget || 0,
-            sortIndex: i,
-            colour: def.colour,
+            timerId: timers[timerIndex].id,
+            start: iso(start),
+            end: end ? iso(end) : null,
+            comment: COMMENTS[(SLOT_SEQ + timerIndex) % COMMENTS.length],
             providerId: null,
             providerUserId: null,
-            providerEntityId: null,
-            providerEntityType: null,
-            providerLogoUrl: null,
-            timeslots
-          };
-        });
+            providerEntityId: null
+          });
+        };
+        const first = new Date(now.getFullYear(), 0, 1);
+        const eightWeeksAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 56);
+        const day = first < eightWeeksAgo ? first : eightWeeksAgo;
+        const runningSince = new Date(now.getTime() - 35 * 6e4);
+        const cutoff = new Date(runningSince.getTime() - 10 * 6e4);
+        for (; day <= now; day.setDate(day.getDate() + 1)) {
+          workBlocks(day).forEach((block) => {
+            if (block.start < cutoff) addSlot(block.timer, block.start, block.end < cutoff ? block.end : cutoff);
+          });
+        }
+        addSlot(0, runningSince, null);
         return { timers };
       }
       function createBackend2(sdl2) {
@@ -15473,6 +15517,13 @@
               providerEntityId: null
             };
             const timer = findTimer(input.timerId);
+            if (timer && !slot.end) {
+              store.timers.forEach(
+                (t) => t.timeslots.forEach((open) => {
+                  if (!open.end) open.end = open.start > slot.start ? open.start : slot.start;
+                })
+              );
+            }
             if (timer) timer.timeslots.push(slot);
             return { createdTimeslot: slot, clientMutationId: input.clientMutationId };
           },

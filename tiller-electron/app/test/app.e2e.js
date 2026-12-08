@@ -9,6 +9,8 @@
  * On Linux run it under xvfb-run and set TILLER_NO_SANDBOX=1 when root.
  */
 const assert = require("assert");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { _electron } = require("playwright");
 
@@ -31,6 +33,8 @@ async function until(what, fn, timeout) {
   throw new Error("timed out waiting for " + what + " (last: " + JSON.stringify(last) + ")");
 }
 
+const SAVE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tiller-e2e-"));
+
 (async () => {
   const args = [APP].concat(process.env.TILLER_NO_SANDBOX ? ["--no-sandbox"] : []);
   const app = await _electron.launch({
@@ -39,6 +43,7 @@ async function until(what, fn, timeout) {
     env: Object.assign({}, process.env, {
       TILLER_FAKE_HID: path.join(__dirname, "fake-hid.js"),
       TILLER_TEST: "1",
+      TILLER_TEST_SAVE_DIR: SAVE_DIR,
     }),
   });
   const mainLog = [];
@@ -61,6 +66,29 @@ async function until(what, fn, timeout) {
     // --- Reports renders from the main-process backend
     await until("reports to render", () => admin.evaluate(() => document.body.innerText.includes("Billable")));
     await shot(admin, "1-reports");
+
+    // --- The sample data covers the year, not just the last fortnight
+    await admin.click('.lr-c-date-picker__preset:text-is("Year")');
+    await until("a year of data", () =>
+      admin.evaluate(() => {
+        const m = /(\d+)h \d+m Total/.exec(document.body.innerText);
+        return m && Number(m[1]) > 200;
+      })
+    );
+
+    // --- Export saves the timeslots on screen as CSV
+    await admin.click(".lr-c-button--export");
+    const exported = await until("an exported CSV", () => fs.readdirSync(SAVE_DIR).find((f) => f.endsWith(".csv")));
+    const csv = fs.readFileSync(path.join(SAVE_DIR, exported), "utf8");
+    assert.ok(csv.startsWith("Date,Hours,Timer 1"), "CSV has its header");
+    assert.ok(csv.split("\n").length > 100, "CSV has the year's timeslots");
+
+    // --- Custom opens the calendar, and it closes again
+    await admin.click('.lr-c-date-picker__preset:has-text("Custom")');
+    await until("the range calendar", () => admin.evaluate(() => !!document.querySelector('[class*="Cal__"]')));
+    await admin.click(".pt-popover-backdrop", { position: { x: 20, y: 300 } });
+    await until("the calendar to close", () => admin.evaluate(() => !document.querySelector('[class*="Cal__"]')));
+    await admin.click('.lr-c-date-picker__preset--today');
 
     // --- The puck is found and configured; the HUD stays hidden until touched
     await until("device connected", () => inMain(() => global.__tillerTest.device.state === "connected"));
