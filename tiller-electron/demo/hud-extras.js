@@ -2,9 +2,9 @@
  * Changes to the HUD for the demo, made from outside the compiled 2019 bundle.
  *
  *   1. Rounded corners, and no filter field or icons along the top.
- *   2. The selection is a frosted-glass lens: a rounded box set in from the
- *      edges and fixed in the centre. The list passes behind it blurred, and
- *      the row inside it is drawn dark, sharp and slightly magnified.
+ *   2. The selection is a glass lens: a rounded box set in from the edges and
+ *      fixed in the centre. The list stays readable as it passes behind it,
+ *      and whatever is inside it is drawn dark and sharp.
  *   3. Detents. The list holds on each row and moves quickly between rows as
  *      the puck turns, with a soft click each time the selection changes.
  *      (The settle on release is shortened in build-single.js.)
@@ -18,9 +18,9 @@
   const CORNER_PX = 10;
   const LENS_INSET_PX = 8; // gap between the lens and the HUD's edges
   const LENS_CORNER_PX = 12;
-  const LENS_MAGNIFY = 1.02;
+  const LENS_MAGNIFY = 1; // above 1 enlarges the selected row, but doubles its text against the list behind
   const TITLE_SHIFT_PX = 12; // how far timer names move left of their original margin
-  const LENS_FROST_PX = 9; // how much the lens blurs the list behind it
+  const LENS_FROST_PX = 1.5; // how much the lens blurs the list behind it; keep low so rows stay readable through it
   const ACCENT_RGB = "240, 68, 56"; // the faint warm glow low in the panel
   const ROW_PX = 100; // height of a timer row; the lens is one row tall
   const DETENT_STRENGTH = 2; // 1 = no detents; higher holds each row harder
@@ -54,11 +54,11 @@
     .lr-c-hud__timers__list__item__label__container,
     .lr-c-hud__timers__list__item__parent-row { position: relative; left: -${TITLE_SHIFT_PX}px; }
 
-    /* The lens is frosted glass over the grey list: what passes behind it
-       shows through blurred... */
+    /* The lens is clear glass over the grey list: rows stay readable as they
+       pass behind it, only slightly softened... */
     ${resting} .lr-c-hud__backgroundtimers::after {
       content: ""; position: absolute; top: 270px; ${lensBox} pointer-events: none;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.46));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.28));
       -webkit-backdrop-filter: blur(${LENS_FROST_PX}px) saturate(1.6); backdrop-filter: blur(${LENS_FROST_PX}px) saturate(1.6);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.55),
         0 0 0 1px rgba(20, 24, 40, 0.04), 0 1px 2px rgba(20, 24, 40, 0.05), 0 12px 30px rgba(20, 24, 40, 0.1);
