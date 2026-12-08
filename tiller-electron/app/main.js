@@ -153,10 +153,25 @@ function wireDevice() {
     touchDiagnostics();
   });
 
+  // The puck reports continuously (about 125 a second) even when idle, so
+  // only log a report when it differs from the one before it.
   let reportsLogged = 0;
+  let lastReport = "";
+  let repeats = 0;
   device.on("report", (bytes) => {
+    // Compare [touch, turn] only: the later bytes drift about once a second.
+    const key = bytes[0] + "," + bytes[1];
+    if (key === lastReport) {
+      repeats++;
+      return;
+    }
     remember(diagnostics.reports, bytes, 14);
-    if (reportsLogged++ < 200) log("device: report [" + bytes.join(", ") + "]");
+    if (reportsLogged++ < 5000) {
+      if (repeats) log("device:   (repeated " + repeats + " more times)");
+      log("device: report [" + bytes.join(", ") + "]");
+    }
+    lastReport = key;
+    repeats = 0;
     touchDiagnostics();
   });
 

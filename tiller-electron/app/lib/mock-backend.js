@@ -230,6 +230,16 @@ function createBackend(sdl) {
         providerEntityId: null,
       };
       const timer = findTimer(input.timerId);
+      // Only one timer runs at a time. The client relies on the server for
+      // this: starting a timer sends createTimeslot alone and expects whatever
+      // was running to be closed at that moment.
+      if (timer && !slot.end) {
+        store.timers.forEach((t) =>
+          t.timeslots.forEach((open) => {
+            if (!open.end) open.end = open.start > slot.start ? open.start : slot.start;
+          })
+        );
+      }
       if (timer) timer.timeslots.push(slot);
       return { createdTimeslot: slot, clientMutationId: input.clientMutationId };
     },
