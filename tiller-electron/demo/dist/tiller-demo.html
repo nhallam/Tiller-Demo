@@ -737,6 +737,357 @@
   console.log("[shim] electron-renderer shim installed");
 })();
 </script>
+<script>/*
+ * Additions to the Reports screen that the 2019 bundles did not have.
+ *
+ * The original renderer is compiled code, so these work from the outside:
+ * they read what the page has drawn and add to it, without changing it.
+ *
+ *   1. A day's timeline opens on working hours (7am to 7pm) rather than
+ *      midnight to midnight, widened to take in any time tracked outside
+ *      them. It uses the chart's own zoom, so shift-scroll still works.
+ *   2. A Bars / Pie switch under the date. Pie shows how the period's time
+ *      divides between timers, read from the totals table below it.
+ */
+(function () {
+  const screenName = (location.hash || "").replace("#", "") || new URLSearchParams(location.search).get("screen");
+  if (screenName !== "admin") return;
+
+  const WORK_START_HOUR = 7;
+  const WORK_END_HOUR = 19;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const css = `
+    .tiller-chart-switch { height: 16px; margin: 12px 0 -28px; font-size: 11px; letter-spacing: 1.38px; text-transform: uppercase; user-select: none; }
+    .tiller-chart-switch span { display: inline-block; margin-right: 20px; color: rgba(0, 0, 0, 0.4); cursor: default; }
+    .tiller-chart-switch span:hover { color: rgba(0, 0, 0, 0.6); }
+    .tiller-chart-switch span.is-active { color: rgba(0, 0, 0, 0.8); }
+
+    body.tiller-reports-pie .lr-c-app__chart__container { visibility: hidden; }
+    body.tiller-reports-pie .lr-c-app__chart__container--daterange ~ .lr-c-app__chart__container--daychart { height: 0; overflow: hidden; }
+
+    .tiller-pie { display: none; position: sticky; top: 38px; z-index: 6; height: 240px; margin-bottom: -240px; padding: 0 100px; box-sizing: border-box; align-items: center; }
+    body.tiller-reports-pie .tiller-pie { display: flex; }
+    .tiller-pie svg { flex: none; width: 220px; height: 220px; }
+    .tiller-pie path, .tiller-pie circle.tiller-pie__slice { transition: opacity 0.12s ease; }
+    .tiller-pie.is-hovering .tiller-pie__slice { opacity: 0.25; }
+    .tiller-pie.is-hovering .tiller-pie__slice.is-active { opacity: 1; }
+    .tiller-pie__centre-big { font-size: 26px; fill: rgb(24, 32, 38); }
+    .tiller-pie__centre-small { font-size: 13px; fill: rgba(0, 0, 0, 0.5); }
+    .tiller-pie__legend { list-style: none; margin: 0 0 0 64px; padding: 0; flex: 1; max-width: 520px; }
+    .tiller-pie__legend li { display: flex; align-items: center; height: 32px; font-size: 16px; color: rgb(24, 32, 38); cursor: default; transition: opacity 0.12s ease; }
+    .tiller-pie.is-hovering .tiller-pie__legend li { opacity: 0.35; }
+    .tiller-pie.is-hovering .tiller-pie__legend li.is-active { opacity: 1; }
+    .tiller-pie__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-right: 14px; }
+    .tiller-pie__name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tiller-pie__time { flex: none; margin-left: 16px; color: rgba(0, 0, 0, 0.5); }
+    .tiller-pie__share { flex: none; width: 52px; text-align: right; }
+    .tiller-pie__empty { font-size: 16px; color: rgba(0, 0, 0, 0.4); margin-left: 64px; }
+  `;
+  const style = document.createElement("style");
+  style.textContent = css;
+  (document.head || document.documentElement).appendChild(style);
+
+  // Kept for the session only: the app always opens on the original chart.
+  let mode = "bars";
+
+  function setMode(next) {
+    mode = next;
+    update();
+    // The charts measure themselves on resize; let them catch up after being hidden.
+    if (next === "bars") window.dispatchEvent(new Event("resize"));
+  }
+
+  /* ------------------------------ the switch ------------------------------ */
+
+  function ensureSwitch(heading) {
+    const column = heading.parentNode;
+    let element = column.querySelector(".tiller-chart-switch");
+    if (!element) {
+      element = document.createElement("div");
+      element.className = "tiller-chart-switch";
+      [
+        ["bars", "Bars"],
+        ["pie", "Pie"],
+      ].forEach(function (option) {
+        const item = document.createElement("span");
+        item.dataset.mode = option[0];
+        item.textContent = option[1];
+        item.addEventListener("click", function () {
+          setMode(option[0]);
+        });
+        element.appendChild(item);
+      });
+      column.appendChild(element);
+    }
+    Array.prototype.forEach.call(element.children, function (item) {
+      const active = item.dataset.mode === mode;
+      if (item.classList.contains("is-active") !== active) item.classList.toggle("is-active", active);
+    });
+  }
+
+  /* -------------------------------- the pie ------------------------------- */
+
+  // "600h 31m ", "40m ", "35s" → seconds.
+  function parseDuration(text) {
+    let seconds = 0;
+    const pattern = /(\d+)\s*([hms])/g;
+    let match;
+    while ((match = pattern.exec(text))) {
+      seconds += Number(match[1]) * { h: 3600, m: 60, s: 1 }[match[2]];
+    }
+    return seconds;
+  }
+
+  function formatDuration(seconds) {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    if (hours) return hours + "h " + minutes + "m";
+    if (minutes) return minutes + "m";
+    return seconds + "s";
+  }
+
+  // The top-level rows of the totals table: one per timer, sub-timers included in it.
+  function readTotals() {
+    const rows = document.querySelectorAll(".lr-c-app__section--reports-data li.lr-c-list__item");
+    const totals = [];
+    Array.prototype.forEach.call(rows, function (row) {
+      if (row.closest(".lr-c-list__item--list-container")) return;
+      const label = row.querySelector(".lr-c-cell__label");
+      const value = row.querySelector(".lr-c-cell__value");
+      const indicator = row.querySelector(".lr-c-list__item__indicator");
+      if (!label || !value) return;
+      const seconds = parseDuration(value.textContent);
+      if (!seconds) return;
+      totals.push({
+        name: label.textContent.trim(),
+        time: value.textContent.trim(),
+        seconds: seconds,
+        colour: (indicator && indicator.style.borderColor) || "rgb(154, 154, 154)",
+      });
+    });
+    return totals;
+  }
+
+  function svg(name, attributes) {
+    const element = document.createElementNS(SVG_NS, name);
+    Object.keys(attributes || {}).forEach(function (key) {
+      element.setAttribute(key, attributes[key]);
+    });
+    return element;
+  }
+
+  function point(radius, turn) {
+    const angle = turn * 2 * Math.PI - Math.PI / 2;
+    return (110 + radius * Math.cos(angle)).toFixed(2) + " " + (110 + radius * Math.sin(angle)).toFixed(2);
+  }
+
+  function slicePath(from, to) {
+    const outer = 104;
+    const inner = 64;
+    const large = to - from > 0.5 ? 1 : 0;
+    return (
+      "M " + point(outer, from) +
+      " A " + outer + " " + outer + " 0 " + large + " 1 " + point(outer, to) +
+      " L " + point(inner, to) +
+      " A " + inner + " " + inner + " 0 " + large + " 0 " + point(inner, from) +
+      " Z"
+    );
+  }
+
+  function share(part, whole) {
+    const percent = (part / whole) * 100;
+    return (percent > 0 && percent < 1 ? "<1" : Math.round(percent)) + "%";
+  }
+
+  let drawnSignature = null;
+
+  function drawPie(container, totals) {
+    const signature = JSON.stringify(totals);
+    if (signature === drawnSignature && container.firstChild) return;
+    drawnSignature = signature;
+    container.textContent = "";
+    container.classList.remove("is-hovering");
+
+    const whole = totals.reduce(function (sum, t) {
+      return sum + t.seconds;
+    }, 0);
+    const chart = svg("svg", { viewBox: "0 0 220 220" });
+    container.appendChild(chart);
+
+    if (!whole) {
+      chart.appendChild(svg("circle", { cx: 110, cy: 110, r: 84, fill: "none", stroke: "rgba(0,0,0,0.06)", "stroke-width": 40 }));
+      const empty = document.createElement("div");
+      empty.className = "tiller-pie__empty";
+      empty.textContent = "No time tracked in this period";
+      container.appendChild(empty);
+      return;
+    }
+
+    const big = svg("text", { x: 110, y: 112, "text-anchor": "middle", class: "tiller-pie__centre-big" });
+    const small = svg("text", { x: 110, y: 134, "text-anchor": "middle", class: "tiller-pie__centre-small" });
+    const legend = document.createElement("ul");
+    legend.className = "tiller-pie__legend";
+    const parts = [];
+
+    function showCentre(index) {
+      // A long total ("1620h 19m") does not fit the hole; hours are enough there.
+      const total = whole >= 360000 ? Math.round(whole / 3600) + "h" : formatDuration(whole);
+      big.textContent = index === null ? total : share(totals[index].seconds, whole);
+      small.textContent = index === null ? "Total" : totals[index].time;
+    }
+
+    function highlight(index) {
+      container.classList.toggle("is-hovering", index !== null);
+      parts.forEach(function (part, i) {
+        part.slice.classList.toggle("is-active", i === index);
+        part.row.classList.toggle("is-active", i === index);
+      });
+      showCentre(index);
+    }
+
+    let turn = 0;
+    totals.forEach(function (total, index) {
+      const size = total.seconds / whole;
+      const slice =
+        totals.length === 1
+          ? svg("circle", { cx: 110, cy: 110, r: 84, fill: "none", stroke: total.colour, "stroke-width": 40 })
+          : svg("path", { d: slicePath(turn, turn + size), fill: total.colour, stroke: "#fff", "stroke-width": 1.5 });
+      slice.setAttribute("class", "tiller-pie__slice");
+      turn += size;
+      chart.appendChild(slice);
+
+      const row = document.createElement("li");
+      const dot = document.createElement("span");
+      dot.className = "tiller-pie__dot";
+      dot.style.background = total.colour;
+      const name = document.createElement("span");
+      name.className = "tiller-pie__name";
+      name.textContent = total.name;
+      const time = document.createElement("span");
+      time.className = "tiller-pie__time";
+      time.textContent = total.time;
+      const portion = document.createElement("span");
+      portion.className = "tiller-pie__share";
+      portion.textContent = share(total.seconds, whole);
+      [dot, name, time, portion].forEach(function (child) {
+        row.appendChild(child);
+      });
+      if (index < 7) legend.appendChild(row);
+
+      parts.push({ slice: slice, row: row });
+      [slice, row].forEach(function (target) {
+        target.addEventListener("mouseenter", function () {
+          highlight(index);
+        });
+        target.addEventListener("mouseleave", function () {
+          highlight(null);
+        });
+      });
+    });
+
+    chart.appendChild(big);
+    chart.appendChild(small);
+    showCentre(null);
+    container.appendChild(legend);
+  }
+
+  function ensurePie() {
+    const page = document.querySelector(".lr-c-app__container--reports");
+    const chart = page && page.querySelector(".lr-c-app__chart__container");
+    if (!chart) return;
+    let container = page.querySelector(".tiller-pie");
+    if (!container) {
+      container = document.createElement("div");
+      container.className = "tiller-pie";
+      drawnSignature = null;
+    }
+    if (container.nextSibling !== chart) chart.parentNode.insertBefore(container, chart);
+    drawPie(container, readTotals());
+  }
+
+  /* --------------------------- working-hours view -------------------------- */
+
+  // Each day chart is framed once per day shown, so zooming by hand sticks.
+  const framed = new WeakMap();
+
+  function wheel(target, deltaY, clientX) {
+    target.dispatchEvent(
+      new WheelEvent("wheel", { deltaY: deltaY, deltaMode: 0, shiftKey: true, clientX: clientX, bubbles: true, cancelable: true })
+    );
+  }
+
+  function frameDayChart(container, key) {
+    const clip = container.querySelector(".lr-c-app__chart__clip");
+    const zoom = container.querySelector(".lr-c-app__chart__zoom");
+    const chart = container.querySelector(".lr-c-app__chart");
+    if (!clip || !zoom || !chart || zoom.getBoundingClientRect().width < 10) return;
+    if (framed.get(zoom) === key) return;
+    framed.set(zoom, key);
+
+    // Blocks are placed as a percentage of the day.
+    let first = WORK_START_HOUR;
+    let last = WORK_END_HOUR;
+    Array.prototype.forEach.call(chart.querySelectorAll(".lr-c-app__chart__item"), function (block) {
+      const left = parseFloat(block.style.left);
+      const width = parseFloat(block.style.width);
+      if (isNaN(left) || isNaN(width)) return;
+      first = Math.min(first, Math.floor((left / 100) * 24 + 0.001));
+      last = Math.max(last, Math.ceil(((left + width) / 100) * 24 - 0.001));
+    });
+    first = Math.max(0, first);
+    last = Math.min(24, last);
+
+    // Back to the whole day, then in to the window, through the chart's own zoom.
+    wheel(clip, 1e7, zoom.getBoundingClientRect().left + 1);
+    if (last - first >= 24) return;
+
+    const full = zoom.getBoundingClientRect();
+    const outer = container.getBoundingClientRect().width;
+    if (!full.width || !outer) return;
+    const from = first / 24;
+    const to = last / 24;
+    const growth = full.width / (to - from) - full.width;
+    const anchor = (from * (full.width + growth) * full.width) / growth;
+    wheel(clip, -growth / (full.width / outer), full.left + anchor);
+  }
+
+  function frameDayCharts(heading) {
+    const key = heading.textContent;
+    const charts = document.querySelectorAll(".lr-c-app__chart__container--daychart");
+    Array.prototype.forEach.call(charts, function (container) {
+      frameDayChart(container, key);
+    });
+  }
+
+  /* -------------------------------- updates ------------------------------- */
+
+  function update() {
+    const heading = document.querySelector(".lr-c-app__header--reports h1");
+    const onReports = !!heading;
+    const pie = onReports && mode === "pie";
+    if (document.body.classList.contains("tiller-reports-pie") !== pie) document.body.classList.toggle("tiller-reports-pie", pie);
+    if (!onReports) return;
+    ensureSwitch(heading);
+    if (pie) ensurePie();
+    else frameDayCharts(heading);
+  }
+
+  let scheduled = false;
+  new MutationObserver(function () {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function () {
+      scheduled = false;
+      try {
+        update();
+      } catch (e) {
+        console.log("[reports-extras]", e && e.message);
+      }
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+})();
+</script>
 <script>(()=>{var Er=Object.getOwnPropertyNames,x=(e,h)=>function(){return h||(0,e[Er(e)[0]])((h={exports:{}}).exports,h),h.exports},en=x({"../app/node_modules/graphql/polyfills/find.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=Array.prototype.find?function(f,l){return Array.prototype.find.call(f,l)}:function(f,l){for(var n=0;n<f.length;n++){var t=f[n];if(l(t))return t}},r=h;e.default=r}}),Ce=x({"../app/node_modules/graphql/polyfills/objectValues.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=Object.values||function(f){return Object.keys(f).map(function(l){return f[l]})},r=h;e.default=r}}),tn=x({"../app/node_modules/graphql/polyfills/objectEntries.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=Object.entries||function(f){return Object.keys(f).map(function(l){return[l,f[l]]})},r=h;e.default=r}}),kn=x({"../app/node_modules/graphql/jsutils/nodejsCustomInspectSymbol.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=typeof Symbol=="function"?Symbol.for("nodejs.util.inspect.custom"):void 0,r=h;e.default=r}}),fn=x({"../app/node_modules/graphql/jsutils/defineToJSON.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=f;var h=r(kn());function r(l){return l&&l.__esModule?l:{default:l}}function f(l){var n=arguments.length>1&&arguments[1]!==void 0?arguments[1]:l.prototype.toString;l.prototype.toJSON=n,l.prototype.inspect=n,h.default&&(l.prototype[h.default]=n)}}}),dn=x({"../app/node_modules/graphql/jsutils/defineToStringTag.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=h;function h(r){typeof Symbol=="function"&&Symbol.toStringTag&&Object.defineProperty(r.prototype,Symbol.toStringTag,{get:function(){return this.constructor.name}})}}}),hn=x({"../app/node_modules/graphql/jsutils/instanceOf.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=function(f,l){return f instanceof l};e.default=h}}),Ue=x({"../app/node_modules/graphql/jsutils/inspect.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=l;var h=r(kn());function r(t){return t&&t.__esModule?t:{default:t}}function f(t){return typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?f=function(s){return typeof s}:f=function(s){return s&&typeof Symbol=="function"&&s.constructor===Symbol&&s!==Symbol.prototype?"symbol":typeof s},f(t)}function l(t){switch(f(t)){case"string":return JSON.stringify(t);case"function":return t.name?"[function ".concat(t.name,"]"):"[function]";case"object":if(t){var a=n(t);if(a){var s=a.call(t);return typeof s=="string"?s:l(s)}else if(Array.isArray(t))return"["+t.map(l).join(", ")+"]";var i=Object.keys(t).map(function(d){return"".concat(d,": ").concat(l(t[d]))}).join(", ");return i?"{ "+i+" }":"{}"}return String(t);default:return String(t)}}function n(t){var a=t[String(h.default)];if(typeof a=="function")return a;if(typeof t.inspect=="function")return t.inspect}}}),qe=x({"../app/node_modules/graphql/jsutils/invariant.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=h;function h(r,f){if(!r)throw new Error(f)}}}),$e=x({"../app/node_modules/graphql/jsutils/keyMap.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=h;function h(r,f){return r.reduce(function(l,n){return l[f(n)]=n,l},Object.create(null))}}}),wn=x({"../app/node_modules/graphql/jsutils/mapValue.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=f;var h=r(tn());function r(l){return l&&l.__esModule?l:{default:l}}function f(l,n){var t=Object.create(null),a=!0,s=!1,i=void 0;try{for(var d=(0,h.default)(l)[Symbol.iterator](),y;!(a=(y=d.next()).done);a=!0){var c=y.value,u=c[0],p=c[1];t[u]=n(p,u)}}catch(b){s=!0,i=b}finally{try{!a&&d.return!=null&&d.return()}finally{if(s)throw i}}return t}}}),ke=x({"../app/node_modules/graphql/language/kinds.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.Kind=void 0;var h=Object.freeze({NAME:"Name",DOCUMENT:"Document",OPERATION_DEFINITION:"OperationDefinition",VARIABLE_DEFINITION:"VariableDefinition",SELECTION_SET:"SelectionSet",FIELD:"Field",ARGUMENT:"Argument",FRAGMENT_SPREAD:"FragmentSpread",INLINE_FRAGMENT:"InlineFragment",FRAGMENT_DEFINITION:"FragmentDefinition",VARIABLE:"Variable",INT:"IntValue",FLOAT:"FloatValue",STRING:"StringValue",BOOLEAN:"BooleanValue",NULL:"NullValue",ENUM:"EnumValue",LIST:"ListValue",OBJECT:"ObjectValue",OBJECT_FIELD:"ObjectField",DIRECTIVE:"Directive",NAMED_TYPE:"NamedType",LIST_TYPE:"ListType",NON_NULL_TYPE:"NonNullType",SCHEMA_DEFINITION:"SchemaDefinition",OPERATION_TYPE_DEFINITION:"OperationTypeDefinition",SCALAR_TYPE_DEFINITION:"ScalarTypeDefinition",OBJECT_TYPE_DEFINITION:"ObjectTypeDefinition",FIELD_DEFINITION:"FieldDefinition",INPUT_VALUE_DEFINITION:"InputValueDefinition",INTERFACE_TYPE_DEFINITION:"InterfaceTypeDefinition",UNION_TYPE_DEFINITION:"UnionTypeDefinition",ENUM_TYPE_DEFINITION:"EnumTypeDefinition",ENUM_VALUE_DEFINITION:"EnumValueDefinition",INPUT_OBJECT_TYPE_DEFINITION:"InputObjectTypeDefinition",DIRECTIVE_DEFINITION:"DirectiveDefinition",SCHEMA_EXTENSION:"SchemaExtension",SCALAR_TYPE_EXTENSION:"ScalarTypeExtension",OBJECT_TYPE_EXTENSION:"ObjectTypeExtension",INTERFACE_TYPE_EXTENSION:"InterfaceTypeExtension",UNION_TYPE_EXTENSION:"UnionTypeExtension",ENUM_TYPE_EXTENSION:"EnumTypeExtension",INPUT_OBJECT_TYPE_EXTENSION:"InputObjectTypeExtension"});e.Kind=h}}),an=x({"../app/node_modules/graphql/jsutils/keyValMap.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=h;function h(r,f,l){return r.reduce(function(n,t){return n[f(t)]=l(t),n},Object.create(null))}}}),ze=x({"../app/node_modules/graphql/jsutils/isInvalid.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=h;function h(r){return r===void 0||r!==r}}}),Rn=x({"../app/node_modules/graphql/utilities/valueFromASTUntyped.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.valueFromASTUntyped=n;var h=l(an()),r=l(ze()),f=ke();function l(t){return t&&t.__esModule?t:{default:t}}function n(t,a){switch(t.kind){case f.Kind.NULL:return null;case f.Kind.INT:return parseInt(t.value,10);case f.Kind.FLOAT:return parseFloat(t.value);case f.Kind.STRING:case f.Kind.ENUM:case f.Kind.BOOLEAN:return t.value;case f.Kind.LIST:return t.values.map(function(i){return n(i,a)});case f.Kind.OBJECT:return(0,h.default)(t.fields,function(i){return i.name.value},function(i){return n(i.value,a)});case f.Kind.VARIABLE:var s=t.name.value;return a&&!(0,r.default)(a[s])?a[s]:void 0}throw new Error("Unexpected value kind: "+t.kind)}}}),Le=x({"../app/node_modules/graphql/type/definition.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.isType=b,e.assertType=g,e.isScalarType=E,e.assertScalarType=T,e.isObjectType=_,e.assertObjectType=j,e.isInterfaceType=P,e.assertInterfaceType=V,e.isUnionType=q,e.assertUnionType=U,e.isEnumType=m,e.assertEnumType=I,e.isInputObjectType=D,e.assertInputObjectType=L,e.isListType=v,e.assertListType=S,e.isNonNullType=w,e.assertNonNullType=N,e.isInputType=F,e.assertInputType=C,e.isOutputType=M,e.assertOutputType=G,e.isLeafType=Q,e.assertLeafType=Y,e.isCompositeType=A,e.assertCompositeType=k,e.isAbstractType=O,e.assertAbstractType=K,e.GraphQLList=X,e.GraphQLNonNull=ne,e.isWrappingType=re,e.assertWrappingType=H,e.isNullableType=$,e.assertNullableType=ae,e.getNullableType=se,e.isNamedType=ye,e.assertNamedType=be,e.getNamedType=Te,e.isRequiredArgument=le,e.isRequiredInputField=Fe,e.GraphQLInputObjectType=e.GraphQLEnumType=e.GraphQLUnionType=e.GraphQLInterfaceType=e.GraphQLObjectType=e.GraphQLScalarType=void 0;var h=y(tn()),r=y(fn()),f=y(dn()),l=y(hn()),n=y(Ue()),t=y(qe()),a=y($e()),s=y(wn()),i=ke(),d=Rn();function y(R){return R&&R.__esModule?R:{default:R}}function c(R){return typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?c=function(ee){return typeof ee}:c=function(ee){return ee&&typeof Symbol=="function"&&ee.constructor===Symbol&&ee!==Symbol.prototype?"symbol":typeof ee},c(R)}function u(R){for(var ve=1;ve<arguments.length;ve++){var ee=arguments[ve]!=null?arguments[ve]:{},Se=Object.keys(ee);typeof Object.getOwnPropertySymbols=="function"&&(Se=Se.concat(Object.getOwnPropertySymbols(ee).filter(function(fe){return Object.getOwnPropertyDescriptor(ee,fe).enumerable}))),Se.forEach(function(fe){p(R,fe,ee[fe])})}return R}function p(R,ve,ee){return ve in R?Object.defineProperty(R,ve,{value:ee,enumerable:!0,configurable:!0,writable:!0}):R[ve]=ee,R}function b(R){return E(R)||_(R)||P(R)||q(R)||m(R)||D(R)||v(R)||w(R)}function g(R){return b(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL type.")),R}function E(R){return(0,l.default)(R,Oe)}function T(R){return E(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Scalar type.")),R}function _(R){return(0,l.default)(R,B)}function j(R){return _(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Object type.")),R}function P(R){return(0,l.default)(R,ie)}function V(R){return P(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Interface type.")),R}function q(R){return(0,l.default)(R,ue)}function U(R){return q(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Union type.")),R}function m(R){return(0,l.default)(R,he)}function I(R){return m(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Enum type.")),R}function D(R){return(0,l.default)(R,Ae)}function L(R){return D(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Input Object type.")),R}function v(R){return(0,l.default)(R,X)}function S(R){return v(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL List type.")),R}function w(R){return(0,l.default)(R,ne)}function N(R){return w(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL Non-Null type.")),R}function F(R){return E(R)||m(R)||D(R)||re(R)&&F(R.ofType)}function C(R){return F(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL input type.")),R}function M(R){return E(R)||_(R)||P(R)||q(R)||m(R)||re(R)&&M(R.ofType)}function G(R){return M(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL output type.")),R}function Q(R){return E(R)||m(R)}function Y(R){return Q(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL leaf type.")),R}function A(R){return _(R)||P(R)||q(R)}function k(R){return A(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL composite type.")),R}function O(R){return P(R)||q(R)}function K(R){return O(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL abstract type.")),R}function X(R){if(this instanceof X)this.ofType=g(R);else return new X(R)}X.prototype.toString=function(){return"["+String(this.ofType)+"]"},(0,r.default)(X);function ne(R){if(this instanceof ne)this.ofType=ae(R);else return new ne(R)}ne.prototype.toString=function(){return String(this.ofType)+"!"},(0,r.default)(ne);function re(R){return v(R)||w(R)}function H(R){return re(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL wrapping type.")),R}function $(R){return b(R)&&!w(R)}function ae(R){return $(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL nullable type.")),R}function se(R){if(R)return w(R)?R.ofType:R}function ye(R){return E(R)||_(R)||P(R)||q(R)||m(R)||D(R)}function be(R){return ye(R)||(0,t.default)(0,"Expected ".concat((0,n.default)(R)," to be a GraphQL named type.")),R}function Te(R){if(R){for(var ve=R;re(ve);)ve=ve.ofType;return ve}}function _e(R){return typeof R=="function"?R():R}var Oe=function(){function R(ee){this.name=ee.name,this.description=ee.description,this.serialize=ee.serialize,this.parseValue=ee.parseValue||function(Se){return Se},this.parseLiteral=ee.parseLiteral||d.valueFromASTUntyped,this.astNode=ee.astNode,this.extensionASTNodes=ee.extensionASTNodes,typeof ee.name!="string"&&(0,t.default)(0,"Must provide name."),typeof ee.serialize!="function"&&(0,t.default)(0,"".concat(this.name,' must provide "serialize" function. If this custom Scalar ')+'is also used as an input type, ensure "parseValue" and "parseLiteral" functions are also provided.'),(ee.parseValue||ee.parseLiteral)&&(typeof ee.parseValue=="function"&&typeof ee.parseLiteral=="function"||(0,t.default)(0,"".concat(this.name,' must provide both "parseValue" and "parseLiteral" ')+"functions."))}var ve=R.prototype;return ve.toString=function(){return this.name},R}();e.GraphQLScalarType=Oe,(0,f.default)(Oe),(0,r.default)(Oe);var B=function(){function R(ee){this.name=ee.name,this.description=ee.description,this.astNode=ee.astNode,this.extensionASTNodes=ee.extensionASTNodes,this.isTypeOf=ee.isTypeOf,this._fields=te.bind(void 0,ee),this._interfaces=z.bind(void 0,ee),typeof ee.name!="string"&&(0,t.default)(0,"Must provide name."),ee.isTypeOf==null||typeof ee.isTypeOf=="function"||(0,t.default)(0,"".concat(this.name,' must provide "isTypeOf" as a function, ')+"but got: ".concat((0,n.default)(ee.isTypeOf),"."))}var ve=R.prototype;return ve.getFields=function(){return typeof this._fields=="function"&&(this._fields=this._fields()),this._fields},ve.getInterfaces=function(){return typeof this._interfaces=="function"&&(this._interfaces=this._interfaces()),this._interfaces},ve.toString=function(){return this.name},R}();e.GraphQLObjectType=B,(0,f.default)(B),(0,r.default)(B);function z(R){var ve=_e(R.interfaces)||[];return Array.isArray(ve)||(0,t.default)(0,"".concat(R.name," interfaces must be an Array or a function which returns ")+"an Array."),ve}function te(R){var ve=_e(R.fields)||{};return oe(ve)||(0,t.default)(0,"".concat(R.name," fields must be an object with field names as keys or a ")+"function which returns such an object."),(0,s.default)(ve,function(ee,Se){oe(ee)||(0,t.default)(0,"".concat(R.name,".").concat(Se," field config must be an object")),ee.hasOwnProperty("isDeprecated")&&(0,t.default)(0,"".concat(R.name,".").concat(Se,' should provide "deprecationReason" ')+'instead of "isDeprecated".'),ee.resolve==null||typeof ee.resolve=="function"||(0,t.default)(0,"".concat(R.name,".").concat(Se," field resolver must be a function if ")+"provided, but got: ".concat((0,n.default)(ee.resolve),"."));var fe=ee.args||{};oe(fe)||(0,t.default)(0,"".concat(R.name,".").concat(Se," args must be an object with argument ")+"names as keys.");var He=(0,h.default)(fe).map(function(je){var Re=je[0],W=je[1];return{name:Re,description:W.description===void 0?null:W.description,type:W.type,defaultValue:W.defaultValue,astNode:W.astNode}});return u({},ee,{isDeprecated:!!ee.deprecationReason,name:Se,args:He})})}function oe(R){return R&&c(R)==="object"&&!Array.isArray(R)}function le(R){return w(R.type)&&R.defaultValue===void 0}var ie=function(){function R(ee){this.name=ee.name,this.description=ee.description,this.astNode=ee.astNode,this.extensionASTNodes=ee.extensionASTNodes,this.resolveType=ee.resolveType,this._fields=te.bind(void 0,ee),typeof ee.name!="string"&&(0,t.default)(0,"Must provide name."),ee.resolveType==null||typeof ee.resolveType=="function"||(0,t.default)(0,"".concat(this.name,' must provide "resolveType" as a function, ')+"but got: ".concat((0,n.default)(ee.resolveType),"."))}var ve=R.prototype;return ve.getFields=function(){return typeof this._fields=="function"&&(this._fields=this._fields()),this._fields},ve.toString=function(){return this.name},R}();e.GraphQLInterfaceType=ie,(0,f.default)(ie),(0,r.default)(ie);var ue=function(){function R(ee){this.name=ee.name,this.description=ee.description,this.astNode=ee.astNode,this.extensionASTNodes=ee.extensionASTNodes,this.resolveType=ee.resolveType,this._types=pe.bind(void 0,ee),typeof ee.name!="string"&&(0,t.default)(0,"Must provide name."),ee.resolveType==null||typeof ee.resolveType=="function"||(0,t.default)(0,"".concat(this.name,' must provide "resolveType" as a function, ')+"but got: ".concat((0,n.default)(ee.resolveType),"."))}var ve=R.prototype;return ve.getTypes=function(){return typeof this._types=="function"&&(this._types=this._types()),this._types},ve.toString=function(){return this.name},R}();e.GraphQLUnionType=ue,(0,f.default)(ue),(0,r.default)(ue);function pe(R){var ve=_e(R.types)||[];return Array.isArray(ve)||(0,t.default)(0,"Must provide Array of types or a function which returns "+"such an array for Union ".concat(R.name,".")),ve}var he=function(){function R(ee){this.name=ee.name,this.description=ee.description,this.astNode=ee.astNode,this.extensionASTNodes=ee.extensionASTNodes,this._values=Ie(this,ee.values),this._valueLookup=new Map(this._values.map(function(Se){return[Se.value,Se]})),this._nameLookup=(0,a.default)(this._values,function(Se){return Se.name}),typeof ee.name!="string"&&(0,t.default)(0,"Must provide name.")}var ve=R.prototype;return ve.getValues=function(){return this._values},ve.getValue=function(Se){return this._nameLookup[Se]},ve.serialize=function(Se){var fe=this._valueLookup.get(Se);if(fe)return fe.name},ve.parseValue=function(Se){if(typeof Se=="string"){var fe=this.getValue(Se);if(fe)return fe.value}},ve.parseLiteral=function(Se,fe){if(Se.kind===i.Kind.ENUM){var He=this.getValue(Se.value);if(He)return He.value}},ve.toString=function(){return this.name},R}();e.GraphQLEnumType=he,(0,f.default)(he),(0,r.default)(he);function Ie(R,ve){return oe(ve)||(0,t.default)(0,"".concat(R.name," values must be an object with value names as keys.")),(0,h.default)(ve).map(function(ee){var Se=ee[0],fe=ee[1];return oe(fe)||(0,t.default)(0,"".concat(R.name,".").concat(Se,' must refer to an object with a "value" key ')+"representing an internal value but got: ".concat((0,n.default)(fe),".")),fe.hasOwnProperty("isDeprecated")&&(0,t.default)(0,"".concat(R.name,".").concat(Se,' should provide "deprecationReason" instead ')+'of "isDeprecated".'),{name:Se,description:fe.description,isDeprecated:!!fe.deprecationReason,deprecationReason:fe.deprecationReason,astNode:fe.astNode,value:fe.hasOwnProperty("value")?fe.value:Se}})}var Ae=function(){function R(ee){this.name=ee.name,this.description=ee.description,this.astNode=ee.astNode,this.extensionASTNodes=ee.extensionASTNodes,this._fields=Ve.bind(void 0,ee),typeof ee.name!="string"&&(0,t.default)(0,"Must provide name.")}var ve=R.prototype;return ve.getFields=function(){return typeof this._fields=="function"&&(this._fields=this._fields()),this._fields},ve.toString=function(){return this.name},R}();e.GraphQLInputObjectType=Ae,(0,f.default)(Ae),(0,r.default)(Ae);function Ve(R){var ve=_e(R.fields)||{};return oe(ve)||(0,t.default)(0,"".concat(R.name," fields must be an object with field names as keys or a ")+"function which returns such an object."),(0,s.default)(ve,function(ee,Se){return ee.hasOwnProperty("resolve")&&(0,t.default)(0,"".concat(R.name,".").concat(Se," field has a resolve property, but ")+"Input Types cannot define resolvers."),u({},ee,{name:Se})})}function Fe(R){return w(R.type)&&R.defaultValue===void 0}}}),_r=x({"../app/node_modules/graphql/polyfills/isFinite.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=Number.isFinite||function(f){return typeof f=="number"&&h(f)},r=h;e.default=r}}),Or=x({"../app/node_modules/graphql/polyfills/isInteger.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var h=Number.isInteger||function(f){return typeof f=="number"&&isFinite(f)&&Math.floor(f)===f},r=h;e.default=r}}),Ye=x({"../app/node_modules/graphql/type/scalars.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.isSpecifiedScalarType=D,e.specifiedScalarTypes=e.GraphQLID=e.GraphQLBoolean=e.GraphQLString=e.GraphQLFloat=e.GraphQLInt=void 0;var h=t(_r()),r=t(Or()),f=t(Ue()),l=Le(),n=ke();function t(L){return L&&L.__esModule?L:{default:L}}function a(L){return typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?a=function(S){return typeof S}:a=function(S){return S&&typeof Symbol=="function"&&S.constructor===Symbol&&S!==Symbol.prototype?"symbol":typeof S},a(L)}var s=2147483647,i=-2147483648;function d(L){if(typeof L=="boolean")return L?1:0;var v=L;if(typeof L=="string"&&L!==""&&(v=Number(L)),!(0,r.default)(v))throw new TypeError("Int cannot represent non-integer value: ".concat((0,f.default)(L)));if(v>s||v<i)throw new TypeError("Int cannot represent non 32-bit signed integer value: ".concat((0,f.default)(L)));return v}function y(L){if(!(0,r.default)(L))throw new TypeError("Int cannot represent non-integer value: ".concat((0,f.default)(L)));if(L>s||L<i)throw new TypeError("Int cannot represent non 32-bit signed integer value: ".concat((0,f.default)(L)));return L}var c=new l.GraphQLScalarType({name:"Int",description:"The `Int` scalar type represents non-fractional signed whole numeric values. Int can represent values between -(2^31) and 2^31 - 1. ",serialize:d,parseValue:y,parseLiteral:function(v){if(v.kind===n.Kind.INT){var S=parseInt(v.value,10);if(S<=s&&S>=i)return S}}});e.GraphQLInt=c;function u(L){if(typeof L=="boolean")return L?1:0;var v=L;if(typeof L=="string"&&L!==""&&(v=Number(L)),!(0,h.default)(v))throw new TypeError("Float cannot represent non numeric value: ".concat((0,f.default)(L)));return v}function p(L){if(!(0,h.default)(L))throw new TypeError("Float cannot represent non numeric value: ".concat((0,f.default)(L)));return L}var b=new l.GraphQLScalarType({name:"Float",description:"The `Float` scalar type represents signed double-precision fractional values as specified by [IEEE 754](https://en.wikipedia.org/wiki/IEEE_floating_point). ",serialize:u,parseValue:p,parseLiteral:function(v){return v.kind===n.Kind.FLOAT||v.kind===n.Kind.INT?parseFloat(v.value):void 0}});e.GraphQLFloat=b;function g(L){if(a(L)==="object"&&L!==null){if(typeof L.valueOf=="function"){var v=L.valueOf();if(a(v)!=="object")return v}if(typeof L.toJSON=="function")return L.toJSON()}return L}function E(L){var v=g(L);if(typeof v=="string")return v;if(typeof v=="boolean")return v?"true":"false";if((0,h.default)(v))return v.toString();throw new TypeError("String cannot represent value: ".concat((0,f.default)(L)))}function T(L){if(typeof L!="string")throw new TypeError("String cannot represent a non string value: ".concat((0,f.default)(L)));return L}var _=new l.GraphQLScalarType({name:"String",description:"The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.",serialize:E,parseValue:T,parseLiteral:function(v){return v.kind===n.Kind.STRING?v.value:void 0}});e.GraphQLString=_;function j(L){if(typeof L=="boolean")return L;if((0,h.default)(L))return L!==0;throw new TypeError("Boolean cannot represent a non boolean value: ".concat((0,f.default)(L)))}function P(L){if(typeof L!="boolean")throw new TypeError("Boolean cannot represent a non boolean value: ".concat((0,f.default)(L)));return L}var V=new l.GraphQLScalarType({name:"Boolean",description:"The `Boolean` scalar type represents `true` or `false`.",serialize:j,parseValue:P,parseLiteral:function(v){return v.kind===n.Kind.BOOLEAN?v.value:void 0}});e.GraphQLBoolean=V;function q(L){var v=g(L);if(typeof v=="string")return v;if((0,r.default)(v))return String(v);throw new TypeError("ID cannot represent value: ".concat((0,f.default)(L)))}function U(L){if(typeof L=="string")return L;if((0,r.default)(L))return L.toString();throw new TypeError("ID cannot represent value: ".concat((0,f.default)(L)))}var m=new l.GraphQLScalarType({name:"ID",description:'The `ID` scalar type represents a unique identifier, often used to refetch an object or as key for a cache. The ID type appears in a JSON response as a String; however, it is not intended to be human-readable. When expected as an input type, any string (such as `"4"`) or integer (such as `4`) input value will be accepted as an ID.',serialize:q,parseValue:U,parseLiteral:function(v){return v.kind===n.Kind.STRING||v.kind===n.Kind.INT?v.value:void 0}});e.GraphQLID=m;var I=[_,c,b,V,m];e.specifiedScalarTypes=I;function D(L){return(0,l.isNamedType)(L)&&(L.name===_.name||L.name===c.name||L.name===b.name||L.name===V.name||L.name===m.name)}}}),un=x({"../app/node_modules/graphql/language/directiveLocation.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.DirectiveLocation=void 0;var h=Object.freeze({QUERY:"QUERY",MUTATION:"MUTATION",SUBSCRIPTION:"SUBSCRIPTION",FIELD:"FIELD",FRAGMENT_DEFINITION:"FRAGMENT_DEFINITION",FRAGMENT_SPREAD:"FRAGMENT_SPREAD",INLINE_FRAGMENT:"INLINE_FRAGMENT",VARIABLE_DEFINITION:"VARIABLE_DEFINITION",SCHEMA:"SCHEMA",SCALAR:"SCALAR",OBJECT:"OBJECT",FIELD_DEFINITION:"FIELD_DEFINITION",ARGUMENT_DEFINITION:"ARGUMENT_DEFINITION",INTERFACE:"INTERFACE",UNION:"UNION",ENUM:"ENUM",ENUM_VALUE:"ENUM_VALUE",INPUT_OBJECT:"INPUT_OBJECT",INPUT_FIELD_DEFINITION:"INPUT_FIELD_DEFINITION"});e.DirectiveLocation=h}}),Ke=x({"../app/node_modules/graphql/type/directives.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.isDirective=c,e.assertDirective=u,e.isSpecifiedDirective=j,e.specifiedDirectives=e.GraphQLDeprecatedDirective=e.DEFAULT_DEPRECATION_REASON=e.GraphQLSkipDirective=e.GraphQLIncludeDirective=e.GraphQLDirective=void 0;var h=d(tn()),r=Le(),f=Ye(),l=d(dn()),n=d(fn()),t=d(hn()),a=d(qe()),s=d(Ue()),i=un();function d(P){return P&&P.__esModule?P:{default:P}}function y(P){return typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?y=function(q){return typeof q}:y=function(q){return q&&typeof Symbol=="function"&&q.constructor===Symbol&&q!==Symbol.prototype?"symbol":typeof q},y(P)}function c(P){return(0,t.default)(P,p)}function u(P){return c(P)||(0,a.default)(0,"Expected ".concat((0,s.default)(P)," to be a GraphQL directive.")),P}var p=function(){function P(q){this.name=q.name,this.description=q.description,this.locations=q.locations,this.astNode=q.astNode,q.name||(0,a.default)(0,"Directive must be named."),Array.isArray(q.locations)||(0,a.default)(0,"@".concat(q.name," locations must be an Array."));var U=q.args||{};y(U)==="object"&&!Array.isArray(U)||(0,a.default)(0,"@".concat(q.name," args must be an object with argument names as keys.")),this.args=(0,h.default)(U).map(function(m){var I=m[0],D=m[1];return{name:I,description:D.description===void 0?null:D.description,type:D.type,defaultValue:D.defaultValue,astNode:D.astNode}})}var V=P.prototype;return V.toString=function(){return"@"+this.name},P}();e.GraphQLDirective=p,(0,l.default)(p),(0,n.default)(p);var b=new p({name:"include",description:"Directs the executor to include this field or fragment only when the `if` argument is true.",locations:[i.DirectiveLocation.FIELD,i.DirectiveLocation.FRAGMENT_SPREAD,i.DirectiveLocation.INLINE_FRAGMENT],args:{if:{type:(0,r.GraphQLNonNull)(f.GraphQLBoolean),description:"Included when true."}}});e.GraphQLIncludeDirective=b;var g=new p({name:"skip",description:"Directs the executor to skip this field or fragment when the `if` argument is true.",locations:[i.DirectiveLocation.FIELD,i.DirectiveLocation.FRAGMENT_SPREAD,i.DirectiveLocation.INLINE_FRAGMENT],args:{if:{type:(0,r.GraphQLNonNull)(f.GraphQLBoolean),description:"Skipped when true."}}});e.GraphQLSkipDirective=g;var E="No longer supported";e.DEFAULT_DEPRECATION_REASON=E;var T=new p({name:"deprecated",description:"Marks an element of a GraphQL schema as no longer supported.",locations:[i.DirectiveLocation.FIELD_DEFINITION,i.DirectiveLocation.ENUM_VALUE],args:{reason:{type:f.GraphQLString,description:"Explains why this element was deprecated, usually also including a suggestion for how to access supported similar data. Formatted using the Markdown syntax (as specified by [CommonMark](https://commonmark.org/).",defaultValue:E}}});e.GraphQLDeprecatedDirective=T;var _=[b,g,T];e.specifiedDirectives=_;function j(P){return _.some(function(V){return V.name===P.name})}}}),on=x({"../app/node_modules/iterall/index.js"(e){"use strict";e.isIterable=l,e.isArrayLike=n,e.isCollection=t,e.getIterator=a,e.getIteratorMethod=s,e.createIterator=i,e.forEach=y,e.isAsyncIterable=p,e.getAsyncIterator=b,e.getAsyncIteratorMethod=g,e.createAsyncIterator=E,e.forAwaitEach=j;var h=typeof Symbol=="function"?Symbol:void 0,r=h&&h.iterator,f=e.$$iterator=r||"@@iterator";function l(P){return!!s(P)}function n(P){var V=P!=null&&P.length;return typeof V=="number"&&V>=0&&V%1===0}function t(P){return Object(P)===P&&(n(P)||l(P))}function a(P){var V=s(P);if(V)return V.call(P)}function s(P){if(P!=null){var V=r&&P[r]||P["@@iterator"];if(typeof V=="function")return V}}function i(P){if(P!=null){var V=a(P);if(V)return V;if(n(P))return new d(P)}}function d(P){this._o=P,this._i=0}d.prototype[f]=function(){return this},d.prototype.next=function(){return this._o===void 0||this._i>=this._o.length?(this._o=void 0,{value:void 0,done:!0}):{value:this._o[this._i++],done:!1}};function y(P,V,q){if(P!=null){if(typeof P.forEach=="function")return P.forEach(V,q);var U=0,m=a(P);if(m){for(var I;!(I=m.next()).done;)if(V.call(q,I.value,U++,P),U>9999999)throw new TypeError("Near-infinite iteration.")}else if(n(P))for(;U<P.length;U++)P.hasOwnProperty(U)&&V.call(q,P[U],U,P)}}var c=h&&h.asyncIterator,u=e.$$asyncIterator=c||"@@asyncIterator";function p(P){return!!g(P)}function b(P){var V=g(P);if(V)return V.call(P)}function g(P){if(P!=null){var V=c&&P[c]||P["@@asyncIterator"];if(typeof V=="function")return V}}function E(P){if(P!=null){var V=b(P);if(V)return V;var q=i(P);if(q)return new T(q)}}function T(P){this._i=P}T.prototype[u]=function(){return this},T.prototype.next=function(P){return _(this._i,"next",P)},T.prototype.return=function(P){return this._i.return?_(this._i,"return",P):Promise.resolve({value:P,done:!0})},T.prototype.throw=function(P){return this._i.throw?_(this._i,"throw",P):Promise.reject(P)};function _(P,V,q){var U;return new Promise(function(m){U=P[V](q),m(U.value)}).then(function(m){return{value:m,done:U.done}})}function j(P,V,q){var U=E(P);if(U){var m=0;return new Promise(function(I,D){function L(){return U.next().then(function(v){return v.done?I():Promise.resolve(V.call(q,v.value,m++,P)).then(L).catch(D),null}).catch(D),null}L()})}}}}),bn=x({"../app/node_modules/graphql/jsutils/isNullish.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=h;function h(r){return r==null||r!==r}}}),En=x({"../app/node_modules/graphql/utilities/astFromValue.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.astFromValue=y;var h=on(),r=i(Ce()),f=i(Ue()),l=i(bn()),n=i(ze()),t=ke(),a=Le(),s=Ye();function i(u){return u&&u.__esModule?u:{default:u}}function d(u){return typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?d=function(b){return typeof b}:d=function(b){return b&&typeof Symbol=="function"&&b.constructor===Symbol&&b!==Symbol.prototype?"symbol":typeof b},d(u)}function y(u,p){if((0,a.isNonNullType)(p)){var b=y(u,p.ofType);return b&&b.kind===t.Kind.NULL?null:b}if(u===null)return{kind:t.Kind.NULL};if((0,n.default)(u))return null;if((0,a.isListType)(p)){var g=p.ofType;if((0,h.isCollection)(u)){var E=[];return(0,h.forEach)(u,function(v){var S=y(v,g);S&&E.push(S)}),{kind:t.Kind.LIST,values:E}}return y(u,g)}if((0,a.isInputObjectType)(p)){if(u===null||d(u)!=="object")return null;var T=(0,r.default)(p.getFields()),_=[],j=!0,P=!1,V=void 0;try{for(var q=T[Symbol.iterator](),U;!(j=(U=q.next()).done);j=!0){var m=U.value,I=y(u[m.name],m.type);I&&_.push({kind:t.Kind.OBJECT_FIELD,name:{kind:t.Kind.NAME,value:m.name},value:I})}}catch(v){P=!0,V=v}finally{try{!j&&q.return!=null&&q.return()}finally{if(P)throw V}}return{kind:t.Kind.OBJECT,fields:_}}if((0,a.isScalarType)(p)||(0,a.isEnumType)(p)){var D=p.serialize(u);if((0,l.default)(D))return null;if(typeof D=="boolean")return{kind:t.Kind.BOOLEAN,value:D};if(typeof D=="number"){var L=String(D);return c.test(L)?{kind:t.Kind.INT,value:L}:{kind:t.Kind.FLOAT,value:L}}if(typeof D=="string")return(0,a.isEnumType)(p)?{kind:t.Kind.ENUM,value:D}:p===s.GraphQLID&&c.test(D)?{kind:t.Kind.INT,value:D}:{kind:t.Kind.STRING,value:D};throw new TypeError("Cannot convert value to AST: ".concat((0,f.default)(D)))}throw new Error("Unknown type: ".concat(p,"."))}var c=/^-?(0|[1-9][0-9]*)$/}}),Ze=x({"../app/node_modules/graphql/language/visitor.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.visit=n,e.visitInParallel=a,e.visitWithTypeInfo=s,e.getVisitFn=i,e.BREAK=e.QueryDocumentKeys=void 0;var h=r(Ue());function r(d){return d&&d.__esModule?d:{default:d}}var f={Name:[],Document:["definitions"],OperationDefinition:["name","variableDefinitions","directives","selectionSet"],VariableDefinition:["variable","type","defaultValue","directives"],Variable:["name"],SelectionSet:["selections"],Field:["alias","name","arguments","directives","selectionSet"],Argument:["name","value"],FragmentSpread:["name","directives"],InlineFragment:["typeCondition","directives","selectionSet"],FragmentDefinition:["name","variableDefinitions","typeCondition","directives","selectionSet"],IntValue:[],FloatValue:[],StringValue:[],BooleanValue:[],NullValue:[],EnumValue:[],ListValue:["values"],ObjectValue:["fields"],ObjectField:["name","value"],Directive:["name","arguments"],NamedType:["name"],ListType:["type"],NonNullType:["type"],SchemaDefinition:["directives","operationTypes"],OperationTypeDefinition:["type"],ScalarTypeDefinition:["description","name","directives"],ObjectTypeDefinition:["description","name","interfaces","directives","fields"],FieldDefinition:["description","name","arguments","type","directives"],InputValueDefinition:["description","name","type","defaultValue","directives"],InterfaceTypeDefinition:["description","name","directives","fields"],UnionTypeDefinition:["description","name","directives","types"],EnumTypeDefinition:["description","name","directives","values"],EnumValueDefinition:["description","name","directives"],InputObjectTypeDefinition:["description","name","directives","fields"],DirectiveDefinition:["description","name","arguments","locations"],SchemaExtension:["directives","operationTypes"],ScalarTypeExtension:["name","directives"],ObjectTypeExtension:["name","interfaces","directives","fields"],InterfaceTypeExtension:["name","directives","fields"],UnionTypeExtension:["name","directives","types"],EnumTypeExtension:["name","directives","values"],InputObjectTypeExtension:["name","directives","fields"]};e.QueryDocumentKeys=f;var l={};e.BREAK=l;function n(d,y){var c=arguments.length>2&&arguments[2]!==void 0?arguments[2]:f,u=void 0,p=Array.isArray(d),b=[d],g=-1,E=[],T=void 0,_=void 0,j=void 0,P=[],V=[],q=d;do{g++;var U=g===b.length,m=U&&E.length!==0;if(U){if(_=V.length===0?void 0:P[P.length-1],T=j,j=V.pop(),m){if(p)T=T.slice();else{for(var I={},D=Object.keys(T),L=0;L<D.length;L++){var v=D[L];I[v]=T[v]}T=I}for(var S=0,w=0;w<E.length;w++){var N=E[w][0],F=E[w][1];p&&(N-=S),p&&F===null?(T.splice(N,1),S++):T[N]=F}}g=u.index,b=u.keys,E=u.edits,p=u.inArray,u=u.prev}else{if(_=j?p?g:b[g]:void 0,T=j?j[_]:q,T==null)continue;j&&P.push(_)}var C=void 0;if(!Array.isArray(T)){if(!t(T))throw new Error("Invalid AST Node: "+(0,h.default)(T));var M=i(y,T.kind,U);if(M){if(C=M.call(y,T,_,j,P,V),C===l)break;if(C===!1){if(!U){P.pop();continue}}else if(C!==void 0&&(E.push([_,C]),!U))if(t(C))T=C;else{P.pop();continue}}}C===void 0&&m&&E.push([_,T]),U?P.pop():(u={inArray:p,index:g,keys:b,edits:E,prev:u},p=Array.isArray(T),b=p?T:c[T.kind]||[],g=-1,E=[],j&&V.push(j),j=T)}while(u!==void 0);return E.length!==0&&(q=E[E.length-1][1]),q}function t(d){return!!(d&&typeof d.kind=="string")}function a(d){var y=new Array(d.length);return{enter:function(u){for(var p=0;p<d.length;p++)if(!y[p]){var b=i(d[p],u.kind,!1);if(b){var g=b.apply(d[p],arguments);if(g===!1)y[p]=u;else if(g===l)y[p]=l;else if(g!==void 0)return g}}},leave:function(u){for(var p=0;p<d.length;p++)if(y[p])y[p]===u&&(y[p]=null);else{var b=i(d[p],u.kind,!0);if(b){var g=b.apply(d[p],arguments);if(g===l)y[p]=l;else if(g!==void 0&&g!==!1)return g}}}}}function s(d,y){return{enter:function(u){d.enter(u);var p=i(y,u.kind,!1);if(p){var b=p.apply(y,arguments);return b!==void 0&&(d.leave(u),t(b)&&d.enter(b)),b}},leave:function(u){var p=i(y,u.kind,!0),b;return p&&(b=p.apply(y,arguments)),d.leave(u),b}}}function i(d,y,c){var u=d[y];if(u){if(!c&&typeof u=="function")return u;var p=c?u.leave:u.enter;if(typeof p=="function")return p}else{var b=c?d.leave:d.enter;if(b){if(typeof b=="function")return b;var g=b[y];if(typeof g=="function")return g}}}}}),Xe=x({"../app/node_modules/graphql/language/printer.js"(e){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.print=r;var h=Ze();function r(c){return(0,h.visit)(c,{leave:f})}var f={Name:function(u){return u.value},Variable:function(u){return"$"+u.name},Document:function(u){return n(u.definitions,`
 
 `)+`

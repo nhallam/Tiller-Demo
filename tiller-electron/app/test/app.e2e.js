@@ -67,6 +67,25 @@ const SAVE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tiller-e2e-"));
     await until("reports to render", () => admin.evaluate(() => document.body.innerText.includes("Billable")));
     await shot(admin, "1-reports");
 
+    // --- Today's timeline opens on working hours, not midnight to midnight
+    const visibleHours = await until("the day chart to be framed", () =>
+      admin.evaluate(() => {
+        const zoom = document.querySelector(".lr-c-app__chart__zoom");
+        const outer = document.querySelector(".lr-c-app__chart__container");
+        if (!zoom || !outer) return null;
+        const z = zoom.getBoundingClientRect();
+        const hours = (outer.getBoundingClientRect().width / z.width) * 24;
+        return hours < 20 ? hours : null;
+      })
+    );
+    assert.ok(visibleHours > 8, "the day chart still shows a working day");
+
+    // --- Pie shows the same totals as a chart, and Bars brings the timeline back
+    await admin.click('.tiller-chart-switch span[data-mode="pie"]');
+    await until("a pie with slices", () => admin.evaluate(() => document.querySelectorAll(".tiller-pie .tiller-pie__slice").length >= 2));
+    await admin.click('.tiller-chart-switch span[data-mode="bars"]');
+    await until("the timeline again", () => admin.evaluate(() => !document.body.classList.contains("tiller-reports-pie")));
+
     // --- The sample data covers the year, not just the last fortnight
     await admin.click('.lr-c-date-picker__preset:text-is("Year")');
     await until("a year of data", () =>

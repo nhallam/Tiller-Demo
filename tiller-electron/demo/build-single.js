@@ -36,6 +36,7 @@ function asLiteral(source) {
 }
 
 const shim = read(path.join(DEMO, "shim.js"));
+const reportsExtras = read(path.join(DEMO, "reports-extras.js"));
 const assets = fs.existsSync(path.join(DEMO, "assets.js")) ? read(path.join(DEMO, "assets.js")) : "";
 const mock = minify(read(path.join(DEMO, "mock-browser.js")), "mock");
 const vendor = minify(read(path.join(DEMO, "vendor.js")), "vendor");
@@ -153,6 +154,7 @@ const html = `<meta charset="utf-8">
 <body>
 <script>${assets}</script>
 <script>${shim}</script>
+<script>${reportsExtras}</script>
 <script>${mock}</script>
 <script>${vendor}</script>
 <script>${chunkScript}</script>
