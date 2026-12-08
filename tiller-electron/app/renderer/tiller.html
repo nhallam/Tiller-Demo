@@ -688,6 +688,22 @@
     attributeFilter: ["src"],
   });
 
+  // Settings → Integrations was filled in by a third-party service's SDK,
+  // which the demo does not load. Say so rather than leave the page blank.
+  new MutationObserver(function () {
+    const container = document.querySelector(".lr-c-integrations-container");
+    if (!container || !container.parentNode || container.parentNode.querySelector(".tiller-demo-note")) return;
+    const note = document.createElement("div");
+    note.className = "lr-c-app__section tiller-demo-note";
+    note.innerHTML =
+      '<div class="lr-c-app__section--inner"><ul class="lr-c-list"><li class="lr-c-list__item">' +
+      '<div class="lr-c-list__item__row"><div class="lr-c-cell__label">Integrations are switched off in this demo</div></div>' +
+      '<div class="lr-c-list__item__row"><div class="lr-c-cell__description">' +
+      "The original app connected Tiller to other tools here, through a third-party service this demo does not use." +
+      "</div></div></li></ul></div>";
+    container.parentNode.appendChild(note);
+  }).observe(document.documentElement, { subtree: true, childList: true });
+
   // Expose for the harness/console: fake a message from the main process.
   window.__TILLER_EMIT__ = function () {
     ipcRenderer.emit.apply(ipcRenderer, arguments);
