@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Tiller device</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #17191c;
+    --panel: #22262b;
+    --line: #2f343a;
+    --text: #e8eaed;
+    --muted: #8d949c;
+    --accent: #137cbd;
+    --good: #3dcc91;
+    --warn: #ffb366;
+    --bad: #ff7373;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; background: var(--ground); color: var(--text);
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  h1 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .status { display: flex; align-items: center; gap: 12px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot[data-state="connected"] { background: var(--good); }
+  .dot[data-state="simulated"] { background: var(--accent); }
+  .dot[data-state="scanning"] { background: var(--warn); animation: pulse 1.2s ease-in-out infinite; }
+  .dot[data-state="error"] { background: var(--bad); }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
+  .state { font-size: 17px; font-weight: 600; }
+  .detail { color: var(--muted); }
+  .led { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); background: transparent; }
+  .mono { font: 12px/1.6 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .rows { max-height: 150px; overflow-y: auto; }
+  .row { display: flex; gap: 12px; padding: 1px 0; }
+  .row .dim { color: var(--muted); }
+  .empty { color: var(--muted); }
+  .tiller { color: var(--good); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    font: inherit; color: var(--text); background: #2b3037; border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 11px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  label.toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; cursor: pointer; }
+  .colour { width: 26px; height: 26px; padding: 0; border-radius: 50%; }
+  .error { color: var(--bad); margin-top: 8px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <section>
+    <div class="status">
+      <span class="dot" id="dot"></span>
+      <div>
+        <div class="state" id="state">Starting…</div>
+        <div class="detail" id="detail"></div>
+      </div>
+      <div class="led">LED <span class="swatch" id="led"></span></div>
+    </div>
+    <div class="error" id="hid-error" hidden></div>
+  </section>
+
+  <section>
+    <h1>Gestures</h1>
+    <div class="rows mono" id="actions"><div class="empty">Touch, tap or turn the puck…</div></div>
+  </section>
+
+  <section>
+    <h1>Raw reports <span style="text-transform:none;letter-spacing:0">(touch byte, turn byte)</span></h1>
+    <div class="rows mono" id="reports"><div class="empty">Nothing received yet.</div></div>
+  </section>
+
+  <section>
+    <h1>USB HID devices seen</h1>
+    <div class="rows mono" id="devices"><div class="empty">No scan yet.</div></div>
+  </section>
+
+  <section>
+    <h1>Without the puck</h1>
+    <label class="toggle"><input type="checkbox" id="simulated"> Simulate a connected puck</label>
+    <div class="buttons">
+      <button data-gesture="TAP">Tap</button>
+      <button data-gesture="DOUBLETAP">Double tap</button>
+      <button data-gesture="ANTICLOCKWISE" data-value="4">Turn ↺</button>
+      <button data-gesture="CLOCKWISE" data-value="4">Turn ↻</button>
+    </div>
+  </section>
+
+  <section>
+    <h1>LED test</h1>
+    <div class="buttons">
+      <button class="colour" data-led="#137CBD" style="background:#137CBD" aria-label="Blue"></button>
+      <button class="colour" data-led="#0F9960" style="background:#0F9960" aria-label="Green"></button>
+      <button class="colour" data-led="#D9822B" style="background:#D9822B" aria-label="Orange"></button>
+      <button class="colour" data-led="#DB3737" style="background:#DB3737" aria-label="Red"></button>
+      <button data-led="">Off</button>
+      <button id="open-log" style="margin-left:auto">Show log file</button>
+    </div>
+  </section>
+
+<script>
+  const api = window.tillerDiagnostics;
+  const $ = (id) => document.getElementById(id);
+  const STATE_NAMES = {
+    idle: "Starting…", scanning: "Looking for a Tiller", connected: "Tiller connected",
+    simulated: "Simulated puck", error: "Device unavailable",
+  };
+  const hex = (n) => "0x" + (n || 0).toString(16).padStart(4, "0");
+
+  function rows(el, items, render, emptyText) {
+    el.textContent = "";
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = emptyText;
+      el.appendChild(empty);
+      return;
+    }
+    items.forEach((item) => el.appendChild(render(item)));
+  }
+
+  function row(cells, className) {
+    const div = document.createElement("div");
+    div.className = "row" + (className ? " " + className : "");
+    cells.forEach(([text, dim]) => {
+      const span = document.createElement("span");
+      if (dim) span.className = "dim";
+      span.textContent = text;
+      div.appendChild(span);
+    });
+    return div;
+  }
+
+  api.onState((s) => {
+    $("dot").dataset.state = s.status.state;
+    $("state").textContent = STATE_NAMES[s.status.state] || s.status.state;
+    $("detail").textContent = s.status.detail || "";
+    $("led").style.background = s.led === "off" ? "transparent" : s.led === "on" ? "#9a9a9a" : s.led;
+    $("hid-error").hidden = !s.hidError;
+    $("hid-error").textContent = s.hidError ? "The USB library did not load:\n" + s.hidError : "";
+    $("simulated").checked = s.status.state === "simulated";
+
+    rows($("actions"), s.actions.slice().reverse(), (a) =>
+      row([[new Date(a.at).toLocaleTimeString(), true], [a.name + (a.value !== undefined ? " " + a.value : "")]]),
+      "Touch, tap or turn the puck…");
+
+    rows($("reports"), s.reports.slice().reverse(), (bytes) => {
+      const turn = bytes[1] > 127 ? bytes[1] - 256 : bytes[1];
+      return row([[bytes.map((b) => b.toString(16).padStart(2, "0")).join(" ")],
+        ["touch=" + bytes[0] + " turn=" + turn, true]]);
+    }, "Nothing received yet.");
+
+    rows($("devices"), s.devices, (d) =>
+      row([[hex(d.vendorId) + ":" + hex(d.productId)], [d.product || "(no name)"],
+        [d.isTiller ? "← Tiller" : "", !d.isTiller]], d.isTiller ? "tiller" : ""),
+      "No scan yet.");
+  });
+
+  document.querySelectorAll("[data-gesture]").forEach((b) =>
+    b.addEventListener("click", () =>
+      api.command("simulate", { name: b.dataset.gesture, value: b.dataset.value ? Number(b.dataset.value) : undefined })));
+  document.querySelectorAll("[data-led]").forEach((b) =>
+    b.addEventListener("click", () => api.command("led", b.dataset.led)));
+  $("simulated").addEventListener("change", (e) => api.command("set-simulated", e.target.checked));
+  $("open-log").addEventListener("click", () => api.command("open-log"));
+</script>
+</body>
+</html>

@@ -4,9 +4,9 @@
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/find.js
+  // ../app/node_modules/graphql/polyfills/find.js
   var require_find = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/find.js"(exports) {
+    "../app/node_modules/graphql/polyfills/find.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -27,9 +27,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/objectValues.js
+  // ../app/node_modules/graphql/polyfills/objectValues.js
   var require_objectValues = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/objectValues.js"(exports) {
+    "../app/node_modules/graphql/polyfills/objectValues.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -45,9 +45,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/objectEntries.js
+  // ../app/node_modules/graphql/polyfills/objectEntries.js
   var require_objectEntries = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/objectEntries.js"(exports) {
+    "../app/node_modules/graphql/polyfills/objectEntries.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -63,9 +63,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/nodejsCustomInspectSymbol.js
+  // ../app/node_modules/graphql/jsutils/nodejsCustomInspectSymbol.js
   var require_nodejsCustomInspectSymbol = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/nodejsCustomInspectSymbol.js"(exports) {
+    "../app/node_modules/graphql/jsutils/nodejsCustomInspectSymbol.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -77,9 +77,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/defineToJSON.js
+  // ../app/node_modules/graphql/jsutils/defineToJSON.js
   var require_defineToJSON = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/defineToJSON.js"(exports) {
+    "../app/node_modules/graphql/jsutils/defineToJSON.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -100,9 +100,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/defineToStringTag.js
+  // ../app/node_modules/graphql/jsutils/defineToStringTag.js
   var require_defineToStringTag = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/defineToStringTag.js"(exports) {
+    "../app/node_modules/graphql/jsutils/defineToStringTag.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -120,9 +120,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/instanceOf.js
+  // ../app/node_modules/graphql/jsutils/instanceOf.js
   var require_instanceOf = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/instanceOf.js"(exports) {
+    "../app/node_modules/graphql/jsutils/instanceOf.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -153,9 +153,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/inspect.js
+  // ../app/node_modules/graphql/jsutils/inspect.js
   var require_inspect = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/inspect.js"(exports) {
+    "../app/node_modules/graphql/jsutils/inspect.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -214,9 +214,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/invariant.js
+  // ../app/node_modules/graphql/jsutils/invariant.js
   var require_invariant = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/invariant.js"(exports) {
+    "../app/node_modules/graphql/jsutils/invariant.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -230,9 +230,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/keyMap.js
+  // ../app/node_modules/graphql/jsutils/keyMap.js
   var require_keyMap = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/keyMap.js"(exports) {
+    "../app/node_modules/graphql/jsutils/keyMap.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -246,9 +246,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/mapValue.js
+  // ../app/node_modules/graphql/jsutils/mapValue.js
   var require_mapValue = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/mapValue.js"(exports) {
+    "../app/node_modules/graphql/jsutils/mapValue.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -289,9 +289,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/kinds.js
+  // ../app/node_modules/graphql/language/kinds.js
   var require_kinds = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/kinds.js"(exports) {
+    "../app/node_modules/graphql/language/kinds.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -357,9 +357,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/keyValMap.js
+  // ../app/node_modules/graphql/jsutils/keyValMap.js
   var require_keyValMap = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/keyValMap.js"(exports) {
+    "../app/node_modules/graphql/jsutils/keyValMap.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -373,9 +373,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/isInvalid.js
+  // ../app/node_modules/graphql/jsutils/isInvalid.js
   var require_isInvalid = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/isInvalid.js"(exports) {
+    "../app/node_modules/graphql/jsutils/isInvalid.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -387,9 +387,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/valueFromASTUntyped.js
+  // ../app/node_modules/graphql/utilities/valueFromASTUntyped.js
   var require_valueFromASTUntyped = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/valueFromASTUntyped.js"(exports) {
+    "../app/node_modules/graphql/utilities/valueFromASTUntyped.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -432,9 +432,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/definition.js
+  // ../app/node_modules/graphql/type/definition.js
   var require_definition = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/definition.js"(exports) {
+    "../app/node_modules/graphql/type/definition.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -947,9 +947,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/isFinite.js
+  // ../app/node_modules/graphql/polyfills/isFinite.js
   var require_isFinite = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/isFinite.js"(exports) {
+    "../app/node_modules/graphql/polyfills/isFinite.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -963,9 +963,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/isInteger.js
+  // ../app/node_modules/graphql/polyfills/isInteger.js
   var require_isInteger = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/polyfills/isInteger.js"(exports) {
+    "../app/node_modules/graphql/polyfills/isInteger.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -979,9 +979,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/scalars.js
+  // ../app/node_modules/graphql/type/scalars.js
   var require_scalars = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/scalars.js"(exports) {
+    "../app/node_modules/graphql/type/scalars.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -1187,9 +1187,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/directiveLocation.js
+  // ../app/node_modules/graphql/language/directiveLocation.js
   var require_directiveLocation = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/directiveLocation.js"(exports) {
+    "../app/node_modules/graphql/language/directiveLocation.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -1222,9 +1222,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/directives.js
+  // ../app/node_modules/graphql/type/directives.js
   var require_directives = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/directives.js"(exports) {
+    "../app/node_modules/graphql/type/directives.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -1343,9 +1343,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/iterall/index.js
+  // ../app/node_modules/iterall/index.js
   var require_iterall = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/iterall/index.js"(exports) {
+    "../app/node_modules/iterall/index.js"(exports) {
       "use strict";
       exports.isIterable = isIterable;
       exports.isArrayLike = isArrayLike;
@@ -1513,9 +1513,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/isNullish.js
+  // ../app/node_modules/graphql/jsutils/isNullish.js
   var require_isNullish = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/isNullish.js"(exports) {
+    "../app/node_modules/graphql/jsutils/isNullish.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -1527,9 +1527,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/astFromValue.js
+  // ../app/node_modules/graphql/utilities/astFromValue.js
   var require_astFromValue = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/astFromValue.js"(exports) {
+    "../app/node_modules/graphql/utilities/astFromValue.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -1681,9 +1681,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/visitor.js
+  // ../app/node_modules/graphql/language/visitor.js
   var require_visitor = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/visitor.js"(exports) {
+    "../app/node_modules/graphql/language/visitor.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -1753,11 +1753,11 @@
       exports.QueryDocumentKeys = QueryDocumentKeys;
       var BREAK = {};
       exports.BREAK = BREAK;
-      function visit(root2, visitor) {
+      function visit(root, visitor) {
         var visitorKeys = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : QueryDocumentKeys;
         var stack = void 0;
-        var inArray = Array.isArray(root2);
-        var keys = [root2];
+        var inArray = Array.isArray(root);
+        var keys = [root];
         var index = -1;
         var edits = [];
         var node = void 0;
@@ -1765,7 +1765,7 @@
         var parent = void 0;
         var path = [];
         var ancestors = [];
-        var newRoot = root2;
+        var newRoot = root;
         do {
           index++;
           var isLeaving = index === keys.length;
@@ -1988,9 +1988,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/printer.js
+  // ../app/node_modules/graphql/language/printer.js
   var require_printer = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/printer.js"(exports) {
+    "../app/node_modules/graphql/language/printer.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -2218,9 +2218,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/introspection.js
+  // ../app/node_modules/graphql/type/introspection.js
   var require_introspection = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/introspection.js"(exports) {
+    "../app/node_modules/graphql/type/introspection.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -2245,36 +2245,36 @@
             types: {
               description: "A list of all types supported by this server.",
               type: (0, _definition.GraphQLNonNull)((0, _definition.GraphQLList)((0, _definition.GraphQLNonNull)(__Type))),
-              resolve: function resolve(schema2) {
-                return (0, _objectValues.default)(schema2.getTypeMap());
+              resolve: function resolve(schema) {
+                return (0, _objectValues.default)(schema.getTypeMap());
               }
             },
             queryType: {
               description: "The type that query operations will be rooted at.",
               type: (0, _definition.GraphQLNonNull)(__Type),
-              resolve: function resolve(schema2) {
-                return schema2.getQueryType();
+              resolve: function resolve(schema) {
+                return schema.getQueryType();
               }
             },
             mutationType: {
               description: "If this server supports mutation, the type that mutation operations will be rooted at.",
               type: __Type,
-              resolve: function resolve(schema2) {
-                return schema2.getMutationType();
+              resolve: function resolve(schema) {
+                return schema.getMutationType();
               }
             },
             subscriptionType: {
               description: "If this server support subscription, the type that subscription operations will be rooted at.",
               type: __Type,
-              resolve: function resolve(schema2) {
-                return schema2.getSubscriptionType();
+              resolve: function resolve(schema) {
+                return schema.getSubscriptionType();
               }
             },
             directives: {
               description: "A list of all directives supported by this server.",
               type: (0, _definition.GraphQLNonNull)((0, _definition.GraphQLList)((0, _definition.GraphQLNonNull)(__Directive))),
-              resolve: function resolve(schema2) {
-                return schema2.getDirectives();
+              resolve: function resolve(schema) {
+                return schema.getDirectives();
               }
             }
           };
@@ -2470,9 +2470,9 @@
             possibleTypes: {
               type: (0, _definition.GraphQLList)((0, _definition.GraphQLNonNull)(__Type)),
               resolve: function resolve(type, args, context, _ref2) {
-                var schema2 = _ref2.schema;
+                var schema = _ref2.schema;
                 if ((0, _definition.isAbstractType)(type)) {
-                  return schema2.getPossibleTypes(type);
+                  return schema.getPossibleTypes(type);
                 }
               }
             },
@@ -2683,8 +2683,8 @@
         description: "Access the current type schema of this server.",
         args: [],
         resolve: function resolve(source, args, context, _ref4) {
-          var schema2 = _ref4.schema;
-          return schema2;
+          var schema = _ref4.schema;
+          return schema;
         }
       };
       exports.SchemaMetaFieldDef = SchemaMetaFieldDef;
@@ -2698,8 +2698,8 @@
         }],
         resolve: function resolve(source, _ref5, context, _ref6) {
           var name = _ref5.name;
-          var schema2 = _ref6.schema;
-          return schema2.getType(name);
+          var schema = _ref6.schema;
+          return schema.getType(name);
         }
       };
       exports.TypeMetaFieldDef = TypeMetaFieldDef;
@@ -2724,9 +2724,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/schema.js
+  // ../app/node_modules/graphql/type/schema.js
   var require_schema = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/schema.js"(exports) {
+    "../app/node_modules/graphql/type/schema.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -2758,12 +2758,12 @@
         }
         return _typeof(obj);
       }
-      function isSchema(schema2) {
-        return (0, _instanceOf.default)(schema2, GraphQLSchema);
+      function isSchema(schema) {
+        return (0, _instanceOf.default)(schema, GraphQLSchema);
       }
-      function assertSchema(schema2) {
-        !isSchema(schema2) ? (0, _invariant.default)(0, "Expected ".concat((0, _inspect.default)(schema2), " to be a GraphQL schema.")) : void 0;
-        return schema2;
+      function assertSchema(schema) {
+        !isSchema(schema) ? (0, _invariant.default)(0, "Expected ".concat((0, _inspect.default)(schema), " to be a GraphQL schema.")) : void 0;
+        return schema;
       }
       var GraphQLSchema = /* @__PURE__ */ function() {
         function GraphQLSchema2(config) {
@@ -2979,9 +2979,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/location.js
+  // ../app/node_modules/graphql/language/location.js
   var require_location = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/location.js"(exports) {
+    "../app/node_modules/graphql/language/location.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -3004,9 +3004,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/printError.js
+  // ../app/node_modules/graphql/error/printError.js
   var require_printError = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/printError.js"(exports) {
+    "../app/node_modules/graphql/error/printError.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -3127,9 +3127,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/GraphQLError.js
+  // ../app/node_modules/graphql/error/GraphQLError.js
   var require_GraphQLError = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/GraphQLError.js"(exports) {
+    "../app/node_modules/graphql/error/GraphQLError.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -3251,9 +3251,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/assertValidName.js
+  // ../app/node_modules/graphql/utilities/assertValidName.js
   var require_assertValidName = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/assertValidName.js"(exports) {
+    "../app/node_modules/graphql/utilities/assertValidName.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -3285,9 +3285,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/typeComparators.js
+  // ../app/node_modules/graphql/utilities/typeComparators.js
   var require_typeComparators = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/typeComparators.js"(exports) {
+    "../app/node_modules/graphql/utilities/typeComparators.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -3308,56 +3308,56 @@
         }
         return false;
       }
-      function isTypeSubTypeOf(schema2, maybeSubType, superType) {
+      function isTypeSubTypeOf(schema, maybeSubType, superType) {
         if (maybeSubType === superType) {
           return true;
         }
         if ((0, _definition.isNonNullType)(superType)) {
           if ((0, _definition.isNonNullType)(maybeSubType)) {
-            return isTypeSubTypeOf(schema2, maybeSubType.ofType, superType.ofType);
+            return isTypeSubTypeOf(schema, maybeSubType.ofType, superType.ofType);
           }
           return false;
         }
         if ((0, _definition.isNonNullType)(maybeSubType)) {
-          return isTypeSubTypeOf(schema2, maybeSubType.ofType, superType);
+          return isTypeSubTypeOf(schema, maybeSubType.ofType, superType);
         }
         if ((0, _definition.isListType)(superType)) {
           if ((0, _definition.isListType)(maybeSubType)) {
-            return isTypeSubTypeOf(schema2, maybeSubType.ofType, superType.ofType);
+            return isTypeSubTypeOf(schema, maybeSubType.ofType, superType.ofType);
           }
           return false;
         }
         if ((0, _definition.isListType)(maybeSubType)) {
           return false;
         }
-        if ((0, _definition.isAbstractType)(superType) && (0, _definition.isObjectType)(maybeSubType) && schema2.isPossibleType(superType, maybeSubType)) {
+        if ((0, _definition.isAbstractType)(superType) && (0, _definition.isObjectType)(maybeSubType) && schema.isPossibleType(superType, maybeSubType)) {
           return true;
         }
         return false;
       }
-      function doTypesOverlap(schema2, typeA, typeB) {
+      function doTypesOverlap(schema, typeA, typeB) {
         if (typeA === typeB) {
           return true;
         }
         if ((0, _definition.isAbstractType)(typeA)) {
           if ((0, _definition.isAbstractType)(typeB)) {
-            return schema2.getPossibleTypes(typeA).some(function(type) {
-              return schema2.isPossibleType(typeB, type);
+            return schema.getPossibleTypes(typeA).some(function(type) {
+              return schema.isPossibleType(typeB, type);
             });
           }
-          return schema2.isPossibleType(typeA, typeB);
+          return schema.isPossibleType(typeA, typeB);
         }
         if ((0, _definition.isAbstractType)(typeB)) {
-          return schema2.isPossibleType(typeB, typeA);
+          return schema.isPossibleType(typeB, typeA);
         }
         return false;
       }
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/validate.js
+  // ../app/node_modules/graphql/type/validate.js
   var require_validate = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/validate.js"(exports) {
+    "../app/node_modules/graphql/type/validate.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -3378,21 +3378,21 @@
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function validateSchema(schema2) {
-        (0, _schema.assertSchema)(schema2);
-        if (schema2.__validationErrors) {
-          return schema2.__validationErrors;
+      function validateSchema(schema) {
+        (0, _schema.assertSchema)(schema);
+        if (schema.__validationErrors) {
+          return schema.__validationErrors;
         }
-        var context = new SchemaValidationContext(schema2);
+        var context = new SchemaValidationContext(schema);
         validateRootTypes(context);
         validateDirectives(context);
         validateTypes(context);
         var errors = context.getErrors();
-        schema2.__validationErrors = errors;
+        schema.__validationErrors = errors;
         return errors;
       }
-      function assertValidSchema(schema2) {
-        var errors = validateSchema(schema2);
+      function assertValidSchema(schema) {
+        var errors = validateSchema(schema);
         if (errors.length !== 0) {
           throw new Error(errors.map(function(error) {
             return error.message;
@@ -3400,9 +3400,9 @@
         }
       }
       var SchemaValidationContext = /* @__PURE__ */ function() {
-        function SchemaValidationContext2(schema2) {
+        function SchemaValidationContext2(schema) {
           this._errors = [];
-          this.schema = schema2;
+          this.schema = schema;
         }
         var _proto = SchemaValidationContext2.prototype;
         _proto.reportError = function reportError(message, nodes) {
@@ -3418,24 +3418,24 @@
         return SchemaValidationContext2;
       }();
       function validateRootTypes(context) {
-        var schema2 = context.schema;
-        var queryType = schema2.getQueryType();
+        var schema = context.schema;
+        var queryType = schema.getQueryType();
         if (!queryType) {
-          context.reportError("Query root type must be provided.", schema2.astNode);
+          context.reportError("Query root type must be provided.", schema.astNode);
         } else if (!(0, _definition.isObjectType)(queryType)) {
-          context.reportError("Query root type must be Object type, it cannot be ".concat((0, _inspect.default)(queryType), "."), getOperationTypeNode(schema2, queryType, "query"));
+          context.reportError("Query root type must be Object type, it cannot be ".concat((0, _inspect.default)(queryType), "."), getOperationTypeNode(schema, queryType, "query"));
         }
-        var mutationType = schema2.getMutationType();
+        var mutationType = schema.getMutationType();
         if (mutationType && !(0, _definition.isObjectType)(mutationType)) {
-          context.reportError("Mutation root type must be Object type if provided, it cannot be " + "".concat((0, _inspect.default)(mutationType), "."), getOperationTypeNode(schema2, mutationType, "mutation"));
+          context.reportError("Mutation root type must be Object type if provided, it cannot be " + "".concat((0, _inspect.default)(mutationType), "."), getOperationTypeNode(schema, mutationType, "mutation"));
         }
-        var subscriptionType = schema2.getSubscriptionType();
+        var subscriptionType = schema.getSubscriptionType();
         if (subscriptionType && !(0, _definition.isObjectType)(subscriptionType)) {
-          context.reportError("Subscription root type must be Object type if provided, it cannot be " + "".concat((0, _inspect.default)(subscriptionType), "."), getOperationTypeNode(schema2, subscriptionType, "subscription"));
+          context.reportError("Subscription root type must be Object type if provided, it cannot be " + "".concat((0, _inspect.default)(subscriptionType), "."), getOperationTypeNode(schema, subscriptionType, "subscription"));
         }
       }
-      function getOperationTypeNode(schema2, type, operation) {
-        var operationNodes = getAllSubNodes(schema2, function(node2) {
+      function getOperationTypeNode(schema, type, operation) {
+        var operationNodes = getAllSubNodes(schema, function(node2) {
           return node2.operationTypes;
         });
         var _iteratorNormalCompletion = true;
@@ -3988,9 +3988,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/source.js
+  // ../app/node_modules/graphql/language/source.js
   var require_source = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/source.js"(exports) {
+    "../app/node_modules/graphql/language/source.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4016,9 +4016,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/syntaxError.js
+  // ../app/node_modules/graphql/error/syntaxError.js
   var require_syntaxError = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/syntaxError.js"(exports) {
+    "../app/node_modules/graphql/error/syntaxError.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4031,9 +4031,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/locatedError.js
+  // ../app/node_modules/graphql/error/locatedError.js
   var require_locatedError = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/locatedError.js"(exports) {
+    "../app/node_modules/graphql/error/locatedError.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4049,9 +4049,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/formatError.js
+  // ../app/node_modules/graphql/error/formatError.js
   var require_formatError = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/formatError.js"(exports) {
+    "../app/node_modules/graphql/error/formatError.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4081,9 +4081,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/index.js
+  // ../app/node_modules/graphql/error/index.js
   var require_error = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/error/index.js"(exports) {
+    "../app/node_modules/graphql/error/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4126,9 +4126,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/blockStringValue.js
+  // ../app/node_modules/graphql/language/blockStringValue.js
   var require_blockStringValue = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/blockStringValue.js"(exports) {
+    "../app/node_modules/graphql/language/blockStringValue.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4173,9 +4173,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/lexer.js
+  // ../app/node_modules/graphql/language/lexer.js
   var require_lexer = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/lexer.js"(exports) {
+    "../app/node_modules/graphql/language/lexer.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -4626,9 +4626,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/parser.js
+  // ../app/node_modules/graphql/language/parser.js
   var require_parser = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/parser.js"(exports) {
+    "../app/node_modules/graphql/language/parser.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5542,9 +5542,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/typeFromAST.js
+  // ../app/node_modules/graphql/utilities/typeFromAST.js
   var require_typeFromAST = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/typeFromAST.js"(exports) {
+    "../app/node_modules/graphql/utilities/typeFromAST.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5552,27 +5552,27 @@
       exports.typeFromAST = typeFromAST;
       var _kinds = require_kinds();
       var _definition = require_definition();
-      function typeFromAST(schema2, typeNode) {
+      function typeFromAST(schema, typeNode) {
         var innerType;
         if (typeNode.kind === _kinds.Kind.LIST_TYPE) {
-          innerType = typeFromAST(schema2, typeNode.type);
+          innerType = typeFromAST(schema, typeNode.type);
           return innerType && (0, _definition.GraphQLList)(innerType);
         }
         if (typeNode.kind === _kinds.Kind.NON_NULL_TYPE) {
-          innerType = typeFromAST(schema2, typeNode.type);
+          innerType = typeFromAST(schema, typeNode.type);
           return innerType && (0, _definition.GraphQLNonNull)(innerType);
         }
         if (typeNode.kind === _kinds.Kind.NAMED_TYPE) {
-          return schema2.getType(typeNode.name.value);
+          return schema.getType(typeNode.name.value);
         }
         throw new Error("Unexpected type kind: ".concat(typeNode.kind, "."));
       }
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/TypeInfo.js
+  // ../app/node_modules/graphql/utilities/TypeInfo.js
   var require_TypeInfo = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/TypeInfo.js"(exports) {
+    "../app/node_modules/graphql/utilities/TypeInfo.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5587,8 +5587,8 @@
         return obj && obj.__esModule ? obj : { default: obj };
       }
       var TypeInfo = /* @__PURE__ */ function() {
-        function TypeInfo2(schema2, getFieldDefFn, initialType) {
-          this._schema = schema2;
+        function TypeInfo2(schema, getFieldDefFn, initialType) {
+          this._schema = schema;
           this._typeStack = [];
           this._parentTypeStack = [];
           this._inputTypeStack = [];
@@ -5651,7 +5651,7 @@
           return this._enumValue;
         };
         _proto.enter = function enter(node) {
-          var schema2 = this._schema;
+          var schema = this._schema;
           switch (node.kind) {
             case _kinds.Kind.SELECTION_SET:
               var namedType = (0, _definition.getNamedType)(this.getType());
@@ -5662,7 +5662,7 @@
               var fieldDef;
               var fieldType;
               if (parentType) {
-                fieldDef = this._getFieldDef(schema2, parentType, node);
+                fieldDef = this._getFieldDef(schema, parentType, node);
                 if (fieldDef) {
                   fieldType = fieldDef.type;
                 }
@@ -5671,27 +5671,27 @@
               this._typeStack.push((0, _definition.isOutputType)(fieldType) ? fieldType : void 0);
               break;
             case _kinds.Kind.DIRECTIVE:
-              this._directive = schema2.getDirective(node.name.value);
+              this._directive = schema.getDirective(node.name.value);
               break;
             case _kinds.Kind.OPERATION_DEFINITION:
               var type;
               if (node.operation === "query") {
-                type = schema2.getQueryType();
+                type = schema.getQueryType();
               } else if (node.operation === "mutation") {
-                type = schema2.getMutationType();
+                type = schema.getMutationType();
               } else if (node.operation === "subscription") {
-                type = schema2.getSubscriptionType();
+                type = schema.getSubscriptionType();
               }
               this._typeStack.push((0, _definition.isObjectType)(type) ? type : void 0);
               break;
             case _kinds.Kind.INLINE_FRAGMENT:
             case _kinds.Kind.FRAGMENT_DEFINITION:
               var typeConditionAST = node.typeCondition;
-              var outputType = typeConditionAST ? (0, _typeFromAST.typeFromAST)(schema2, typeConditionAST) : (0, _definition.getNamedType)(this.getType());
+              var outputType = typeConditionAST ? (0, _typeFromAST.typeFromAST)(schema, typeConditionAST) : (0, _definition.getNamedType)(this.getType());
               this._typeStack.push((0, _definition.isOutputType)(outputType) ? outputType : void 0);
               break;
             case _kinds.Kind.VARIABLE_DEFINITION:
-              var inputType = (0, _typeFromAST.typeFromAST)(schema2, node.type);
+              var inputType = (0, _typeFromAST.typeFromAST)(schema, node.type);
               this._inputTypeStack.push((0, _definition.isInputType)(inputType) ? inputType : void 0);
               break;
             case _kinds.Kind.ARGUMENT:
@@ -5777,12 +5777,12 @@
         return TypeInfo2;
       }();
       exports.TypeInfo = TypeInfo;
-      function getFieldDef(schema2, parentType, fieldNode) {
+      function getFieldDef(schema, parentType, fieldNode) {
         var name = fieldNode.name.value;
-        if (name === _introspection.SchemaMetaFieldDef.name && schema2.getQueryType() === parentType) {
+        if (name === _introspection.SchemaMetaFieldDef.name && schema.getQueryType() === parentType) {
           return _introspection.SchemaMetaFieldDef;
         }
-        if (name === _introspection.TypeMetaFieldDef.name && schema2.getQueryType() === parentType) {
+        if (name === _introspection.TypeMetaFieldDef.name && schema.getQueryType() === parentType) {
           return _introspection.TypeMetaFieldDef;
         }
         if (name === _introspection.TypeNameMetaFieldDef.name && (0, _definition.isCompositeType)(parentType)) {
@@ -5795,9 +5795,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/predicates.js
+  // ../app/node_modules/graphql/language/predicates.js
   var require_predicates = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/predicates.js"(exports) {
+    "../app/node_modules/graphql/language/predicates.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5842,9 +5842,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ExecutableDefinitions.js
+  // ../app/node_modules/graphql/validation/rules/ExecutableDefinitions.js
   var require_ExecutableDefinitions = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ExecutableDefinitions.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/ExecutableDefinitions.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5891,9 +5891,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueOperationNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueOperationNames.js
   var require_UniqueOperationNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueOperationNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueOperationNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5926,9 +5926,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/LoneAnonymousOperation.js
+  // ../app/node_modules/graphql/validation/rules/LoneAnonymousOperation.js
   var require_LoneAnonymousOperation = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/LoneAnonymousOperation.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/LoneAnonymousOperation.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5958,9 +5958,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/SingleFieldSubscriptions.js
+  // ../app/node_modules/graphql/validation/rules/SingleFieldSubscriptions.js
   var require_SingleFieldSubscriptions = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/SingleFieldSubscriptions.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/SingleFieldSubscriptions.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -5985,9 +5985,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/suggestionList.js
+  // ../app/node_modules/graphql/jsutils/suggestionList.js
   var require_suggestionList = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/suggestionList.js"(exports) {
+    "../app/node_modules/graphql/jsutils/suggestionList.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6042,9 +6042,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/orList.js
+  // ../app/node_modules/graphql/jsutils/orList.js
   var require_orList = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/orList.js"(exports) {
+    "../app/node_modules/graphql/jsutils/orList.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6070,9 +6070,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/quotedOrList.js
+  // ../app/node_modules/graphql/jsutils/quotedOrList.js
   var require_quotedOrList = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/quotedOrList.js"(exports) {
+    "../app/node_modules/graphql/jsutils/quotedOrList.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6090,9 +6090,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownTypeNames.js
+  // ../app/node_modules/graphql/validation/rules/KnownTypeNames.js
   var require_KnownTypeNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownTypeNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/KnownTypeNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6115,8 +6115,8 @@
         return message;
       }
       function KnownTypeNames(context) {
-        var schema2 = context.getSchema();
-        var existingTypesMap = schema2 ? schema2.getTypeMap() : /* @__PURE__ */ Object.create(null);
+        var schema = context.getSchema();
+        var existingTypesMap = schema ? schema.getTypeMap() : /* @__PURE__ */ Object.create(null);
         var definedTypes = /* @__PURE__ */ Object.create(null);
         var _iteratorNormalCompletion = true;
         var _didIteratorError = false;
@@ -6170,9 +6170,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/FragmentsOnCompositeTypes.js
+  // ../app/node_modules/graphql/validation/rules/FragmentsOnCompositeTypes.js
   var require_FragmentsOnCompositeTypes = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/FragmentsOnCompositeTypes.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/FragmentsOnCompositeTypes.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6212,9 +6212,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/VariablesAreInputTypes.js
+  // ../app/node_modules/graphql/validation/rules/VariablesAreInputTypes.js
   var require_VariablesAreInputTypes = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/VariablesAreInputTypes.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/VariablesAreInputTypes.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6242,9 +6242,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ScalarLeafs.js
+  // ../app/node_modules/graphql/validation/rules/ScalarLeafs.js
   var require_ScalarLeafs = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ScalarLeafs.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/ScalarLeafs.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6284,9 +6284,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/FieldsOnCorrectType.js
+  // ../app/node_modules/graphql/validation/rules/FieldsOnCorrectType.js
   var require_FieldsOnCorrectType = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/FieldsOnCorrectType.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/FieldsOnCorrectType.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6317,17 +6317,17 @@
             if (type) {
               var fieldDef = context.getFieldDef();
               if (!fieldDef) {
-                var schema2 = context.getSchema();
+                var schema = context.getSchema();
                 var fieldName = node.name.value;
-                var suggestedTypeNames = getSuggestedTypeNames(schema2, type, fieldName);
-                var suggestedFieldNames = suggestedTypeNames.length !== 0 ? [] : getSuggestedFieldNames(schema2, type, fieldName);
+                var suggestedTypeNames = getSuggestedTypeNames(schema, type, fieldName);
+                var suggestedFieldNames = suggestedTypeNames.length !== 0 ? [] : getSuggestedFieldNames(schema, type, fieldName);
                 context.reportError(new _GraphQLError.GraphQLError(undefinedFieldMessage(fieldName, type.name, suggestedTypeNames, suggestedFieldNames), [node]));
               }
             }
           }
         };
       }
-      function getSuggestedTypeNames(schema2, type, fieldName) {
+      function getSuggestedTypeNames(schema, type, fieldName) {
         if ((0, _definition.isAbstractType)(type)) {
           var suggestedObjectTypes = [];
           var interfaceUsageCount = /* @__PURE__ */ Object.create(null);
@@ -6335,7 +6335,7 @@
           var _didIteratorError = false;
           var _iteratorError = void 0;
           try {
-            for (var _iterator = schema2.getPossibleTypes(type)[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+            for (var _iterator = schema.getPossibleTypes(type)[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
               var possibleType = _step.value;
               if (!possibleType.getFields()[fieldName]) {
                 continue;
@@ -6388,7 +6388,7 @@
         }
         return [];
       }
-      function getSuggestedFieldNames(schema2, type, fieldName) {
+      function getSuggestedFieldNames(schema, type, fieldName) {
         if ((0, _definition.isObjectType)(type) || (0, _definition.isInterfaceType)(type)) {
           var possibleFieldNames = Object.keys(type.getFields());
           return (0, _suggestionList.default)(fieldName, possibleFieldNames);
@@ -6398,9 +6398,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueFragmentNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueFragmentNames.js
   var require_UniqueFragmentNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueFragmentNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueFragmentNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6431,9 +6431,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownFragmentNames.js
+  // ../app/node_modules/graphql/validation/rules/KnownFragmentNames.js
   var require_KnownFragmentNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownFragmentNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/KnownFragmentNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6458,9 +6458,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoUnusedFragments.js
+  // ../app/node_modules/graphql/validation/rules/NoUnusedFragments.js
   var require_NoUnusedFragments = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoUnusedFragments.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/NoUnusedFragments.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6525,9 +6525,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/PossibleFragmentSpreads.js
+  // ../app/node_modules/graphql/validation/rules/PossibleFragmentSpreads.js
   var require_PossibleFragmentSpreads = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/PossibleFragmentSpreads.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/PossibleFragmentSpreads.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6580,9 +6580,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoFragmentCycles.js
+  // ../app/node_modules/graphql/validation/rules/NoFragmentCycles.js
   var require_NoFragmentCycles = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoFragmentCycles.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/NoFragmentCycles.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6643,9 +6643,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueVariableNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueVariableNames.js
   var require_UniqueVariableNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueVariableNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueVariableNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6675,9 +6675,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoUndefinedVariables.js
+  // ../app/node_modules/graphql/validation/rules/NoUndefinedVariables.js
   var require_NoUndefinedVariables = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoUndefinedVariables.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/NoUndefinedVariables.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6733,9 +6733,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoUnusedVariables.js
+  // ../app/node_modules/graphql/validation/rules/NoUnusedVariables.js
   var require_NoUnusedVariables = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/NoUnusedVariables.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/NoUnusedVariables.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6797,9 +6797,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownDirectives.js
+  // ../app/node_modules/graphql/validation/rules/KnownDirectives.js
   var require_KnownDirectives = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownDirectives.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/KnownDirectives.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6819,8 +6819,8 @@
       }
       function KnownDirectives(context) {
         var locationsMap = /* @__PURE__ */ Object.create(null);
-        var schema2 = context.getSchema();
-        var definedDirectives = schema2 ? schema2.getDirectives() : _directives.specifiedDirectives;
+        var schema = context.getSchema();
+        var definedDirectives = schema ? schema.getDirectives() : _directives.specifiedDirectives;
         var _iteratorNormalCompletion = true;
         var _didIteratorError = false;
         var _iteratorError = void 0;
@@ -6943,9 +6943,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueDirectivesPerLocation.js
+  // ../app/node_modules/graphql/validation/rules/UniqueDirectivesPerLocation.js
   var require_UniqueDirectivesPerLocation = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueDirectivesPerLocation.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueDirectivesPerLocation.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -6999,9 +6999,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownArgumentNames.js
+  // ../app/node_modules/graphql/validation/rules/KnownArgumentNames.js
   var require_KnownArgumentNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/KnownArgumentNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/KnownArgumentNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7073,8 +7073,8 @@
       }
       function KnownArgumentNamesOnDirectives(context) {
         var directiveArgs = /* @__PURE__ */ Object.create(null);
-        var schema2 = context.getSchema();
-        var definedDirectives = schema2 ? schema2.getDirectives() : _directives.specifiedDirectives;
+        var schema = context.getSchema();
+        var definedDirectives = schema ? schema.getDirectives() : _directives.specifiedDirectives;
         var _iteratorNormalCompletion = true;
         var _didIteratorError = false;
         var _iteratorError = void 0;
@@ -7165,9 +7165,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueArgumentNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueArgumentNames.js
   var require_UniqueArgumentNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueArgumentNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueArgumentNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7201,9 +7201,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ValuesOfCorrectType.js
+  // ../app/node_modules/graphql/validation/rules/ValuesOfCorrectType.js
   var require_ValuesOfCorrectType = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ValuesOfCorrectType.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/ValuesOfCorrectType.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7351,9 +7351,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ProvidedRequiredArguments.js
+  // ../app/node_modules/graphql/validation/rules/ProvidedRequiredArguments.js
   var require_ProvidedRequiredArguments = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/ProvidedRequiredArguments.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/ProvidedRequiredArguments.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7445,8 +7445,8 @@
       }
       function ProvidedRequiredArgumentsOnDirectives(context) {
         var requiredArgsMap = /* @__PURE__ */ Object.create(null);
-        var schema2 = context.getSchema();
-        var definedDirectives = schema2 ? schema2.getDirectives() : _directives.specifiedDirectives;
+        var schema = context.getSchema();
+        var definedDirectives = schema ? schema.getDirectives() : _directives.specifiedDirectives;
         var _iteratorNormalCompletion2 = true;
         var _didIteratorError2 = false;
         var _iteratorError2 = void 0;
@@ -7528,9 +7528,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/VariablesInAllowedPosition.js
+  // ../app/node_modules/graphql/validation/rules/VariablesInAllowedPosition.js
   var require_VariablesInAllowedPosition = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/VariablesInAllowedPosition.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/VariablesInAllowedPosition.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7570,9 +7570,9 @@
                   var varName = node.name.value;
                   var varDef = varDefMap[varName];
                   if (varDef && type) {
-                    var schema2 = context.getSchema();
-                    var varType = (0, _typeFromAST.typeFromAST)(schema2, varDef.type);
-                    if (varType && !allowedVariableUsage(schema2, varType, varDef.defaultValue, type, defaultValue)) {
+                    var schema = context.getSchema();
+                    var varType = (0, _typeFromAST.typeFromAST)(schema, varDef.type);
+                    if (varType && !allowedVariableUsage(schema, varType, varDef.defaultValue, type, defaultValue)) {
                       context.reportError(new _GraphQLError.GraphQLError(badVarPosMessage(varName, (0, _inspect.default)(varType), (0, _inspect.default)(type)), [varDef, node]));
                     }
                   }
@@ -7598,7 +7598,7 @@
           }
         };
       }
-      function allowedVariableUsage(schema2, varType, varDefaultValue, locationType, locationDefaultValue) {
+      function allowedVariableUsage(schema, varType, varDefaultValue, locationType, locationDefaultValue) {
         if ((0, _definition.isNonNullType)(locationType) && !(0, _definition.isNonNullType)(varType)) {
           var hasNonNullVariableDefaultValue = varDefaultValue && varDefaultValue.kind !== _kinds.Kind.NULL;
           var hasLocationDefaultValue = locationDefaultValue !== void 0;
@@ -7606,16 +7606,16 @@
             return false;
           }
           var nullableLocationType = locationType.ofType;
-          return (0, _typeComparators.isTypeSubTypeOf)(schema2, varType, nullableLocationType);
+          return (0, _typeComparators.isTypeSubTypeOf)(schema, varType, nullableLocationType);
         }
-        return (0, _typeComparators.isTypeSubTypeOf)(schema2, varType, locationType);
+        return (0, _typeComparators.isTypeSubTypeOf)(schema, varType, locationType);
       }
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/OverlappingFieldsCanBeMerged.js
+  // ../app/node_modules/graphql/validation/rules/OverlappingFieldsCanBeMerged.js
   var require_OverlappingFieldsCanBeMerged = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/OverlappingFieldsCanBeMerged.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/OverlappingFieldsCanBeMerged.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7959,9 +7959,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueInputFieldNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueInputFieldNames.js
   var require_UniqueInputFieldNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueInputFieldNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueInputFieldNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -7999,9 +7999,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/LoneSchemaDefinition.js
+  // ../app/node_modules/graphql/validation/rules/LoneSchemaDefinition.js
   var require_LoneSchemaDefinition = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/LoneSchemaDefinition.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/LoneSchemaDefinition.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8036,9 +8036,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueOperationTypes.js
+  // ../app/node_modules/graphql/validation/rules/UniqueOperationTypes.js
   var require_UniqueOperationTypes = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueOperationTypes.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueOperationTypes.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8054,12 +8054,12 @@
         return "Type for ".concat(operation, " already defined in the schema. ") + "It cannot be redefined.";
       }
       function UniqueOperationTypes(context) {
-        var schema2 = context.getSchema();
+        var schema = context.getSchema();
         var definedOperationTypes = /* @__PURE__ */ Object.create(null);
-        var existingOperationTypes = schema2 ? {
-          query: schema2.getQueryType(),
-          mutation: schema2.getMutationType(),
-          subscription: schema2.getSubscriptionType()
+        var existingOperationTypes = schema ? {
+          query: schema.getQueryType(),
+          mutation: schema.getMutationType(),
+          subscription: schema.getSubscriptionType()
         } : {};
         return {
           SchemaDefinition: checkOperationTypes,
@@ -8104,9 +8104,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueTypeNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueTypeNames.js
   var require_UniqueTypeNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueTypeNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueTypeNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8123,7 +8123,7 @@
       }
       function UniqueTypeNames(context) {
         var knownTypeNames = /* @__PURE__ */ Object.create(null);
-        var schema2 = context.getSchema();
+        var schema = context.getSchema();
         return {
           ScalarTypeDefinition: checkTypeName,
           ObjectTypeDefinition: checkTypeName,
@@ -8134,7 +8134,7 @@
         };
         function checkTypeName(node) {
           var typeName = node.name.value;
-          if (schema2 && schema2.getType(typeName)) {
+          if (schema && schema.getType(typeName)) {
             context.reportError(new _GraphQLError.GraphQLError(existedTypeNameMessage(typeName), node.name));
             return;
           }
@@ -8149,9 +8149,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueEnumValueNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueEnumValueNames.js
   var require_UniqueEnumValueNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueEnumValueNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueEnumValueNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8168,8 +8168,8 @@
         return 'Enum value "'.concat(typeName, ".").concat(valueName, '" already exists in the schema. ') + "It cannot also be defined in this type extension.";
       }
       function UniqueEnumValueNames(context) {
-        var schema2 = context.getSchema();
-        var existingTypeMap = schema2 ? schema2.getTypeMap() : /* @__PURE__ */ Object.create(null);
+        var schema = context.getSchema();
+        var existingTypeMap = schema ? schema.getTypeMap() : /* @__PURE__ */ Object.create(null);
         var knownValueNames = /* @__PURE__ */ Object.create(null);
         return {
           EnumTypeDefinition: checkValueUniqueness,
@@ -8221,9 +8221,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueFieldDefinitionNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueFieldDefinitionNames.js
   var require_UniqueFieldDefinitionNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueFieldDefinitionNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueFieldDefinitionNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8240,8 +8240,8 @@
         return 'Field "'.concat(typeName, ".").concat(fieldName, '" already exists in the schema. ') + "It cannot also be defined in this type extension.";
       }
       function UniqueFieldDefinitionNames(context) {
-        var schema2 = context.getSchema();
-        var existingTypeMap = schema2 ? schema2.getTypeMap() : /* @__PURE__ */ Object.create(null);
+        var schema = context.getSchema();
+        var existingTypeMap = schema ? schema.getTypeMap() : /* @__PURE__ */ Object.create(null);
         var knownFieldNames = /* @__PURE__ */ Object.create(null);
         return {
           InputObjectTypeDefinition: checkFieldUniqueness,
@@ -8302,9 +8302,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueDirectiveNames.js
+  // ../app/node_modules/graphql/validation/rules/UniqueDirectiveNames.js
   var require_UniqueDirectiveNames = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/UniqueDirectiveNames.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/UniqueDirectiveNames.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8321,11 +8321,11 @@
       }
       function UniqueDirectiveNames(context) {
         var knownDirectiveNames = /* @__PURE__ */ Object.create(null);
-        var schema2 = context.getSchema();
+        var schema = context.getSchema();
         return {
           DirectiveDefinition: function DirectiveDefinition(node) {
             var directiveName = node.name.value;
-            if (schema2 && schema2.getDirective(directiveName)) {
+            if (schema && schema.getDirective(directiveName)) {
               context.reportError(new _GraphQLError.GraphQLError(existedDirectiveNameMessage(directiveName), node.name));
               return;
             }
@@ -8341,9 +8341,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/PossibleTypeExtensions.js
+  // ../app/node_modules/graphql/validation/rules/PossibleTypeExtensions.js
   var require_PossibleTypeExtensions = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/rules/PossibleTypeExtensions.js"(exports) {
+    "../app/node_modules/graphql/validation/rules/PossibleTypeExtensions.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8380,7 +8380,7 @@
         return "Cannot extend non-".concat(kind, ' type "').concat(typeName, '".');
       }
       function PossibleTypeExtensions(context) {
-        var schema2 = context.getSchema();
+        var schema = context.getSchema();
         var definedTypes = /* @__PURE__ */ Object.create(null);
         var _iteratorNormalCompletion = true;
         var _didIteratorError = false;
@@ -8417,7 +8417,7 @@
         function checkExtension(node) {
           var typeName = node.name.value;
           var defNode = definedTypes[typeName];
-          var existingType = schema2 && schema2.getType(typeName);
+          var existingType = schema && schema.getType(typeName);
           if (defNode) {
             var expectedKind = defKindToExtKind[defNode.kind];
             if (expectedKind !== node.kind) {
@@ -8430,8 +8430,8 @@
             }
           } else {
             var allTypeNames = Object.keys(definedTypes);
-            if (schema2) {
-              allTypeNames = allTypeNames.concat(Object.keys(schema2.getTypeMap()));
+            if (schema) {
+              allTypeNames = allTypeNames.concat(Object.keys(schema.getTypeMap()));
             }
             var suggestedTypes = (0, _suggestionList.default)(typeName, allTypeNames);
             context.reportError(new _GraphQLError.GraphQLError(extendingUnknownTypeMessage(typeName, suggestedTypes), node.name));
@@ -8475,9 +8475,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/specifiedRules.js
+  // ../app/node_modules/graphql/validation/specifiedRules.js
   var require_specifiedRules = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/specifiedRules.js"(exports) {
+    "../app/node_modules/graphql/validation/specifiedRules.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8523,9 +8523,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/ValidationContext.js
+  // ../app/node_modules/graphql/validation/ValidationContext.js
   var require_ValidationContext = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/ValidationContext.js"(exports) {
+    "../app/node_modules/graphql/validation/ValidationContext.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8619,10 +8619,10 @@
       exports.ASTValidationContext = ASTValidationContext;
       var SDLValidationContext = /* @__PURE__ */ function(_ASTValidationContext) {
         _inheritsLoose(SDLValidationContext2, _ASTValidationContext);
-        function SDLValidationContext2(ast, schema2) {
+        function SDLValidationContext2(ast, schema) {
           var _this;
           _this = _ASTValidationContext.call(this, ast) || this;
-          _this._schema = schema2;
+          _this._schema = schema;
           return _this;
         }
         var _proto2 = SDLValidationContext2.prototype;
@@ -8634,10 +8634,10 @@
       exports.SDLValidationContext = SDLValidationContext;
       var ValidationContext = /* @__PURE__ */ function(_ASTValidationContext2) {
         _inheritsLoose(ValidationContext2, _ASTValidationContext2);
-        function ValidationContext2(schema2, ast, typeInfo) {
+        function ValidationContext2(schema, ast, typeInfo) {
           var _this2;
           _this2 = _ASTValidationContext2.call(this, ast) || this;
-          _this2._schema = schema2;
+          _this2._schema = schema;
           _this2._typeInfo = typeInfo;
           _this2._variableUsages = /* @__PURE__ */ new Map();
           _this2._recursiveVariableUsages = /* @__PURE__ */ new Map();
@@ -8708,9 +8708,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/validate.js
+  // ../app/node_modules/graphql/validation/validate.js
   var require_validate2 = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/validate.js"(exports) {
+    "../app/node_modules/graphql/validation/validate.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8728,12 +8728,12 @@
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function validate(schema2, documentAST) {
+      function validate(schema, documentAST) {
         var rules = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : _specifiedRules.specifiedRules;
-        var typeInfo = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : new _TypeInfo.TypeInfo(schema2);
+        var typeInfo = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : new _TypeInfo.TypeInfo(schema);
         !documentAST ? (0, _invariant.default)(0, "Must provide document") : void 0;
-        (0, _validate.assertValidSchema)(schema2);
-        var context = new _ValidationContext.ValidationContext(schema2, documentAST, typeInfo);
+        (0, _validate.assertValidSchema)(schema);
+        var context = new _ValidationContext.ValidationContext(schema, documentAST, typeInfo);
         var visitor = (0, _visitor.visitInParallel)(rules.map(function(rule) {
           return rule(context);
         }));
@@ -8757,8 +8757,8 @@
           }).join("\n\n"));
         }
       }
-      function assertValidSDLExtension(documentAST, schema2) {
-        var errors = validateSDL(documentAST, schema2);
+      function assertValidSDLExtension(documentAST, schema) {
+        var errors = validateSDL(documentAST, schema);
         if (errors.length !== 0) {
           throw new Error(errors.map(function(error) {
             return error.message;
@@ -8768,9 +8768,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/isPromise.js
+  // ../app/node_modules/graphql/jsutils/isPromise.js
   var require_isPromise = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/isPromise.js"(exports) {
+    "../app/node_modules/graphql/jsutils/isPromise.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8782,9 +8782,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/memoize3.js
+  // ../app/node_modules/graphql/jsutils/memoize3.js
   var require_memoize3 = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/memoize3.js"(exports) {
+    "../app/node_modules/graphql/jsutils/memoize3.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8823,9 +8823,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/promiseForObject.js
+  // ../app/node_modules/graphql/jsutils/promiseForObject.js
   var require_promiseForObject = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/promiseForObject.js"(exports) {
+    "../app/node_modules/graphql/jsutils/promiseForObject.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8846,9 +8846,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/promiseReduce.js
+  // ../app/node_modules/graphql/jsutils/promiseReduce.js
   var require_promiseReduce = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/jsutils/promiseReduce.js"(exports) {
+    "../app/node_modules/graphql/jsutils/promiseReduce.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -8868,31 +8868,31 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/getOperationRootType.js
+  // ../app/node_modules/graphql/utilities/getOperationRootType.js
   var require_getOperationRootType = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/getOperationRootType.js"(exports) {
+    "../app/node_modules/graphql/utilities/getOperationRootType.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
       });
       exports.getOperationRootType = getOperationRootType;
       var _GraphQLError = require_GraphQLError();
-      function getOperationRootType(schema2, operation) {
+      function getOperationRootType(schema, operation) {
         switch (operation.operation) {
           case "query":
-            var queryType = schema2.getQueryType();
+            var queryType = schema.getQueryType();
             if (!queryType) {
               throw new _GraphQLError.GraphQLError("Schema does not define the required query root type.", [operation]);
             }
             return queryType;
           case "mutation":
-            var mutationType = schema2.getMutationType();
+            var mutationType = schema.getMutationType();
             if (!mutationType) {
               throw new _GraphQLError.GraphQLError("Schema is not configured for mutations.", [operation]);
             }
             return mutationType;
           case "subscription":
-            var subscriptionType = schema2.getSubscriptionType();
+            var subscriptionType = schema.getSubscriptionType();
             if (!subscriptionType) {
               throw new _GraphQLError.GraphQLError("Schema is not configured for subscriptions.", [operation]);
             }
@@ -8904,9 +8904,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/coerceValue.js
+  // ../app/node_modules/graphql/utilities/coerceValue.js
   var require_coerceValue = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/coerceValue.js"(exports) {
+    "../app/node_modules/graphql/utilities/coerceValue.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -9080,9 +9080,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/valueFromAST.js
+  // ../app/node_modules/graphql/utilities/valueFromAST.js
   var require_valueFromAST = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/valueFromAST.js"(exports) {
+    "../app/node_modules/graphql/utilities/valueFromAST.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -9205,9 +9205,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/execution/values.js
+  // ../app/node_modules/graphql/execution/values.js
   var require_values = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/execution/values.js"(exports) {
+    "../app/node_modules/graphql/execution/values.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -9229,13 +9229,13 @@
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function getVariableValues(schema2, varDefNodes, inputs) {
+      function getVariableValues(schema, varDefNodes, inputs) {
         var errors = [];
         var coercedValues = {};
         for (var i = 0; i < varDefNodes.length; i++) {
           var varDefNode = varDefNodes[i];
           var varName = varDefNode.variable.name.value;
-          var varType = (0, _typeFromAST.typeFromAST)(schema2, varDefNode.type);
+          var varType = (0, _typeFromAST.typeFromAST)(schema, varDefNode.type);
           if (!(0, _definition.isInputType)(varType)) {
             errors.push(new _GraphQLError.GraphQLError('Variable "$'.concat(varName, '" expected value of type ') + '"'.concat((0, _printer.print)(varDefNode.type), '" which cannot be used as an input type.'), [varDefNode.type]));
           } else {
@@ -9359,14 +9359,14 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/execution/execute.js
+  // ../app/node_modules/graphql/execution/execute.js
   var require_execute = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/execution/execute.js"(exports) {
+    "../app/node_modules/graphql/execution/execute.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
       });
-      exports.execute = execute;
+      exports.execute = execute2;
       exports.responsePathAsArray = responsePathAsArray;
       exports.addPath = addPath;
       exports.assertValidExecutionArguments = assertValidExecutionArguments;
@@ -9410,12 +9410,12 @@
         }
         return _typeof(obj);
       }
-      function execute(argsOrSchema, document, rootValue, contextValue, variableValues, operationName, fieldResolver) {
+      function execute2(argsOrSchema, document, rootValue, contextValue, variableValues, operationName, fieldResolver) {
         return arguments.length === 1 ? executeImpl(argsOrSchema.schema, argsOrSchema.document, argsOrSchema.rootValue, argsOrSchema.contextValue, argsOrSchema.variableValues, argsOrSchema.operationName, argsOrSchema.fieldResolver) : executeImpl(argsOrSchema, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
       }
-      function executeImpl(schema2, document, rootValue, contextValue, variableValues, operationName, fieldResolver) {
-        assertValidExecutionArguments(schema2, document, variableValues);
-        var exeContext = buildExecutionContext(schema2, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
+      function executeImpl(schema, document, rootValue, contextValue, variableValues, operationName, fieldResolver) {
+        assertValidExecutionArguments(schema, document, variableValues);
+        var exeContext = buildExecutionContext(schema, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
         if (Array.isArray(exeContext)) {
           return {
             errors: exeContext
@@ -9452,12 +9452,12 @@
           key
         };
       }
-      function assertValidExecutionArguments(schema2, document, rawVariableValues) {
+      function assertValidExecutionArguments(schema, document, rawVariableValues) {
         !document ? (0, _invariant.default)(0, "Must provide document") : void 0;
-        (0, _validate.assertValidSchema)(schema2);
+        (0, _validate.assertValidSchema)(schema);
         !(!rawVariableValues || _typeof(rawVariableValues) === "object") ? (0, _invariant.default)(0, "Variables must be provided as an Object where each property is a variable value. Perhaps look to see if an unparsed JSON string was provided.") : void 0;
       }
-      function buildExecutionContext(schema2, document, rootValue, contextValue, rawVariableValues, operationName, fieldResolver) {
+      function buildExecutionContext(schema, document, rootValue, contextValue, rawVariableValues, operationName, fieldResolver) {
         var errors = [];
         var operation;
         var hasMultipleAssumedOperations = false;
@@ -9488,7 +9488,7 @@
         }
         var variableValues;
         if (operation) {
-          var coercedVariableValues = (0, _values.getVariableValues)(schema2, operation.variableDefinitions || [], rawVariableValues || {});
+          var coercedVariableValues = (0, _values.getVariableValues)(schema, operation.variableDefinitions || [], rawVariableValues || {});
           if (coercedVariableValues.errors) {
             errors.push.apply(errors, coercedVariableValues.errors);
           } else {
@@ -9501,7 +9501,7 @@
         !operation ? (0, _invariant.default)(0, "Has operation if no errors.") : void 0;
         !variableValues ? (0, _invariant.default)(0, "Has variables if no errors.") : void 0;
         return {
-          schema: schema2,
+          schema,
           fragments,
           rootValue,
           contextValue,
@@ -9841,10 +9841,10 @@
         }
       };
       exports.defaultFieldResolver = defaultFieldResolver;
-      function getFieldDef(schema2, parentType, fieldName) {
-        if (fieldName === _introspection.SchemaMetaFieldDef.name && schema2.getQueryType() === parentType) {
+      function getFieldDef(schema, parentType, fieldName) {
+        if (fieldName === _introspection.SchemaMetaFieldDef.name && schema.getQueryType() === parentType) {
           return _introspection.SchemaMetaFieldDef;
-        } else if (fieldName === _introspection.TypeMetaFieldDef.name && schema2.getQueryType() === parentType) {
+        } else if (fieldName === _introspection.TypeMetaFieldDef.name && schema.getQueryType() === parentType) {
           return _introspection.TypeMetaFieldDef;
         } else if (fieldName === _introspection.TypeNameMetaFieldDef.name) {
           return _introspection.TypeNameMetaFieldDef;
@@ -9854,20 +9854,20 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/graphql.js
+  // ../app/node_modules/graphql/graphql.js
   var require_graphql = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/graphql.js"(exports) {
+    "../app/node_modules/graphql/graphql.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
       });
-      exports.graphql = graphql2;
+      exports.graphql = graphql;
       exports.graphqlSync = graphqlSync;
       var _validate = require_validate();
       var _parser = require_parser();
       var _validate2 = require_validate2();
       var _execute = require_execute();
-      function graphql2(argsOrSchema, source, rootValue, contextValue, variableValues, operationName, fieldResolver) {
+      function graphql(argsOrSchema, source, rootValue, contextValue, variableValues, operationName, fieldResolver) {
         var _arguments = arguments;
         return new Promise(function(resolve) {
           return resolve(
@@ -9883,8 +9883,8 @@
         }
         return result;
       }
-      function graphqlImpl(schema2, source, rootValue, contextValue, variableValues, operationName, fieldResolver) {
-        var schemaValidationErrors = (0, _validate.validateSchema)(schema2);
+      function graphqlImpl(schema, source, rootValue, contextValue, variableValues, operationName, fieldResolver) {
+        var schemaValidationErrors = (0, _validate.validateSchema)(schema);
         if (schemaValidationErrors.length > 0) {
           return {
             errors: schemaValidationErrors
@@ -9898,20 +9898,20 @@
             errors: [syntaxError]
           };
         }
-        var validationErrors = (0, _validate2.validate)(schema2, document);
+        var validationErrors = (0, _validate2.validate)(schema, document);
         if (validationErrors.length > 0) {
           return {
             errors: validationErrors
           };
         }
-        return (0, _execute.execute)(schema2, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
+        return (0, _execute.execute)(schema, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
       }
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/index.js
+  // ../app/node_modules/graphql/type/index.js
   var require_type = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/type/index.js"(exports) {
+    "../app/node_modules/graphql/type/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10411,9 +10411,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/index.js
+  // ../app/node_modules/graphql/language/index.js
   var require_language = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/language/index.js"(exports) {
+    "../app/node_modules/graphql/language/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10574,9 +10574,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/execution/index.js
+  // ../app/node_modules/graphql/execution/index.js
   var require_execution = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/execution/index.js"(exports) {
+    "../app/node_modules/graphql/execution/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10610,9 +10610,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/subscription/mapAsyncIterator.js
+  // ../app/node_modules/graphql/subscription/mapAsyncIterator.js
   var require_mapAsyncIterator = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/subscription/mapAsyncIterator.js"(exports) {
+    "../app/node_modules/graphql/subscription/mapAsyncIterator.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10684,9 +10684,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/subscription/subscribe.js
+  // ../app/node_modules/graphql/subscription/subscribe.js
   var require_subscribe = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/subscription/subscribe.js"(exports) {
+    "../app/node_modules/graphql/subscription/subscribe.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10714,10 +10714,10 @@
         }
         throw error;
       }
-      function subscribeImpl(schema2, document, rootValue, contextValue, variableValues, operationName, fieldResolver, subscribeFieldResolver) {
-        var sourcePromise = createSourceEventStream(schema2, document, rootValue, contextValue, variableValues, operationName, subscribeFieldResolver);
+      function subscribeImpl(schema, document, rootValue, contextValue, variableValues, operationName, fieldResolver, subscribeFieldResolver) {
+        var sourcePromise = createSourceEventStream(schema, document, rootValue, contextValue, variableValues, operationName, subscribeFieldResolver);
         var mapSourceToResponse = function mapSourceToResponse2(payload) {
-          return (0, _execute.execute)(schema2, document, payload, contextValue, variableValues, operationName, fieldResolver);
+          return (0, _execute.execute)(schema, document, payload, contextValue, variableValues, operationName, fieldResolver);
         };
         return sourcePromise.then(function(resultOrStream) {
           return (
@@ -10726,23 +10726,23 @@
           );
         }, reportGraphQLError);
       }
-      function createSourceEventStream(schema2, document, rootValue, contextValue, variableValues, operationName, fieldResolver) {
-        (0, _execute.assertValidExecutionArguments)(schema2, document, variableValues);
+      function createSourceEventStream(schema, document, rootValue, contextValue, variableValues, operationName, fieldResolver) {
+        (0, _execute.assertValidExecutionArguments)(schema, document, variableValues);
         try {
-          var exeContext = (0, _execute.buildExecutionContext)(schema2, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
+          var exeContext = (0, _execute.buildExecutionContext)(schema, document, rootValue, contextValue, variableValues, operationName, fieldResolver);
           if (Array.isArray(exeContext)) {
             return Promise.resolve({
               errors: exeContext
             });
           }
-          var type = (0, _getOperationRootType.getOperationRootType)(schema2, exeContext.operation);
+          var type = (0, _getOperationRootType.getOperationRootType)(schema, exeContext.operation);
           var fields = (0, _execute.collectFields)(exeContext, type, exeContext.operation.selectionSet, /* @__PURE__ */ Object.create(null), /* @__PURE__ */ Object.create(null));
           var responseNames = Object.keys(fields);
           var responseName = responseNames[0];
           var fieldNodes = fields[responseName];
           var fieldNode = fieldNodes[0];
           var fieldName = fieldNode.name.value;
-          var fieldDef = (0, _execute.getFieldDef)(schema2, type, fieldName);
+          var fieldDef = (0, _execute.getFieldDef)(schema, type, fieldName);
           if (!fieldDef) {
             throw new _GraphQLError.GraphQLError('The subscription field "'.concat(fieldName, '" is not defined.'), fieldNodes);
           }
@@ -10766,9 +10766,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/subscription/index.js
+  // ../app/node_modules/graphql/subscription/index.js
   var require_subscription = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/subscription/index.js"(exports) {
+    "../app/node_modules/graphql/subscription/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10789,9 +10789,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/index.js
+  // ../app/node_modules/graphql/validation/index.js
   var require_validation = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/validation/index.js"(exports) {
+    "../app/node_modules/graphql/validation/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -10995,9 +10995,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/introspectionQuery.js
+  // ../app/node_modules/graphql/utilities/introspectionQuery.js
   var require_introspectionQuery = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/introspectionQuery.js"(exports) {
+    "../app/node_modules/graphql/utilities/introspectionQuery.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -11013,9 +11013,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/getOperationAST.js
+  // ../app/node_modules/graphql/utilities/getOperationAST.js
   var require_getOperationAST = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/getOperationAST.js"(exports) {
+    "../app/node_modules/graphql/utilities/getOperationAST.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -11042,9 +11042,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/introspectionFromSchema.js
+  // ../app/node_modules/graphql/utilities/introspectionFromSchema.js
   var require_introspectionFromSchema = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/introspectionFromSchema.js"(exports) {
+    "../app/node_modules/graphql/utilities/introspectionFromSchema.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -11057,18 +11057,18 @@
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function introspectionFromSchema(schema2, options) {
+      function introspectionFromSchema(schema, options) {
         var queryAST = (0, _parser.parse)((0, _introspectionQuery.getIntrospectionQuery)(options));
-        var result = (0, _execute.execute)(schema2, queryAST);
+        var result = (0, _execute.execute)(schema, queryAST);
         !(!result.then && !result.errors && result.data) ? (0, _invariant.default)(0) : void 0;
         return result.data;
       }
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/buildClientSchema.js
+  // ../app/node_modules/graphql/utilities/buildClientSchema.js
   var require_buildClientSchema = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/buildClientSchema.js"(exports) {
+    "../app/node_modules/graphql/utilities/buildClientSchema.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -11306,16 +11306,16 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/buildASTSchema.js
+  // ../app/node_modules/graphql/utilities/buildASTSchema.js
   var require_buildASTSchema = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/buildASTSchema.js"(exports) {
+    "../app/node_modules/graphql/utilities/buildASTSchema.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
       });
       exports.buildASTSchema = buildASTSchema;
       exports.getDescription = getDescription;
-      exports.buildSchema = buildSchema2;
+      exports.buildSchema = buildSchema;
       exports.ASTDefinitionBuilder = void 0;
       var _objectValues = _interopRequireDefault(require_objectValues());
       var _invariant = _interopRequireDefault(require_invariant());
@@ -11411,13 +11411,13 @@
           assumeValid: options && options.assumeValid,
           allowedLegacyNames: options && options.allowedLegacyNames
         });
-        function getOperationTypes(schema2) {
+        function getOperationTypes(schema) {
           var opTypes = {};
           var _iteratorNormalCompletion2 = true;
           var _didIteratorError2 = false;
           var _iteratorError2 = void 0;
           try {
-            for (var _iterator2 = schema2.operationTypes[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
+            for (var _iterator2 = schema.operationTypes[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
               var operationType = _step2.value;
               opTypes[operationType.operation] = operationType.type;
             }
@@ -11672,15 +11672,15 @@
         }
         return comments.reverse().join("\n");
       }
-      function buildSchema2(source, options) {
+      function buildSchema(source, options) {
         return buildASTSchema((0, _parser.parse)(source, options), options);
       }
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/extendSchema.js
+  // ../app/node_modules/graphql/utilities/extendSchema.js
   var require_extendSchema = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/extendSchema.js"(exports) {
+    "../app/node_modules/graphql/utilities/extendSchema.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -11725,11 +11725,11 @@
         }
         return obj;
       }
-      function extendSchema(schema2, documentAST, options) {
-        (0, _schema.assertSchema)(schema2);
+      function extendSchema(schema, documentAST, options) {
+        (0, _schema.assertSchema)(schema);
         !(documentAST && documentAST.kind === _kinds.Kind.DOCUMENT) ? (0, _invariant.default)(0, "Must provide valid Document AST") : void 0;
         if (!options || !(options.assumeValid || options.assumeValidSDL)) {
-          (0, _validate.assertValidSDLExtension)(documentAST, schema2);
+          (0, _validate.assertValidSDLExtension)(documentAST, schema);
         }
         var typeDefinitionMap = /* @__PURE__ */ Object.create(null);
         var typeExtensionsMap = /* @__PURE__ */ Object.create(null);
@@ -11772,18 +11772,18 @@
           }
         }
         if (Object.keys(typeExtensionsMap).length === 0 && Object.keys(typeDefinitionMap).length === 0 && directiveDefinitions.length === 0 && schemaExtensions.length === 0 && !schemaDef) {
-          return schema2;
+          return schema;
         }
         var astBuilder = new _buildASTSchema.ASTDefinitionBuilder(typeDefinitionMap, options, function(typeName2) {
-          var existingType = schema2.getType(typeName2);
+          var existingType = schema.getType(typeName2);
           !existingType ? (0, _invariant.default)(0, 'Unknown type: "'.concat(typeName2, '".')) : void 0;
           return extendNamedType(existingType);
         });
         var extendTypeCache = /* @__PURE__ */ Object.create(null);
         var operationTypes = {
-          query: extendMaybeNamedType(schema2.getQueryType()),
-          mutation: extendMaybeNamedType(schema2.getMutationType()),
-          subscription: extendMaybeNamedType(schema2.getSubscriptionType())
+          query: extendMaybeNamedType(schema.getQueryType()),
+          mutation: extendMaybeNamedType(schema.getMutationType()),
+          subscription: extendMaybeNamedType(schema.getSubscriptionType())
         };
         if (schemaDef) {
           var _iteratorNormalCompletion2 = true;
@@ -11840,22 +11840,22 @@
             }
           }
         }
-        var schemaExtensionASTNodes = schemaExtensions ? schema2.extensionASTNodes ? schema2.extensionASTNodes.concat(schemaExtensions) : schemaExtensions : schema2.extensionASTNodes;
-        var types = [].concat((0, _objectValues.default)(schema2.getTypeMap()).map(function(type2) {
+        var schemaExtensionASTNodes = schemaExtensions ? schema.extensionASTNodes ? schema.extensionASTNodes.concat(schemaExtensions) : schemaExtensions : schema.extensionASTNodes;
+        var types = [].concat((0, _objectValues.default)(schema.getTypeMap()).map(function(type2) {
           return extendNamedType(type2);
         }), (0, _objectValues.default)(typeDefinitionMap).map(function(type2) {
           return astBuilder.buildType(type2);
         }));
-        var allowedLegacyNames = schema2.__allowedLegacyNames.concat(options && options.allowedLegacyNames || []);
+        var allowedLegacyNames = schema.__allowedLegacyNames.concat(options && options.allowedLegacyNames || []);
         return new _schema.GraphQLSchema(_objectSpread({}, operationTypes, {
           types,
           directives: getMergedDirectives(),
-          astNode: schema2.astNode,
+          astNode: schema.astNode,
           extensionASTNodes: schemaExtensionASTNodes,
           allowedLegacyNames
         }));
         function getMergedDirectives() {
-          var existingDirectives = schema2.getDirectives().map(extendDirective);
+          var existingDirectives = schema.getDirectives().map(extendDirective);
           !existingDirectives ? (0, _invariant.default)(0, "schema must have default directives") : void 0;
           return existingDirectives.concat(directiveDefinitions.map(function(node) {
             return astBuilder.buildDirective(node);
@@ -12295,9 +12295,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/lexicographicSortSchema.js
+  // ../app/node_modules/graphql/utilities/lexicographicSortSchema.js
   var require_lexicographicSortSchema = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/lexicographicSortSchema.js"(exports) {
+    "../app/node_modules/graphql/utilities/lexicographicSortSchema.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -12336,18 +12336,18 @@
         }
         return obj;
       }
-      function lexicographicSortSchema(schema2) {
+      function lexicographicSortSchema(schema) {
         var cache = /* @__PURE__ */ Object.create(null);
         var sortMaybeType = function sortMaybeType2(maybeType) {
           return maybeType && sortNamedType(maybeType);
         };
         return new _schema.GraphQLSchema({
-          types: sortTypes((0, _objectValues.default)(schema2.getTypeMap())),
-          directives: sortByName(schema2.getDirectives()).map(sortDirective),
-          query: sortMaybeType(schema2.getQueryType()),
-          mutation: sortMaybeType(schema2.getMutationType()),
-          subscription: sortMaybeType(schema2.getSubscriptionType()),
-          astNode: schema2.astNode
+          types: sortTypes((0, _objectValues.default)(schema.getTypeMap())),
+          directives: sortByName(schema.getDirectives()).map(sortDirective),
+          query: sortMaybeType(schema.getQueryType()),
+          mutation: sortMaybeType(schema.getMutationType()),
+          subscription: sortMaybeType(schema.getSubscriptionType()),
+          astNode: schema.astNode
         });
         function sortDirective(directive) {
           return new _directives.GraphQLDirective({
@@ -12508,9 +12508,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/schemaPrinter.js
+  // ../app/node_modules/graphql/utilities/schemaPrinter.js
   var require_schemaPrinter = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/schemaPrinter.js"(exports) {
+    "../app/node_modules/graphql/utilities/schemaPrinter.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -12530,58 +12530,58 @@
       function _interopRequireDefault(obj) {
         return obj && obj.__esModule ? obj : { default: obj };
       }
-      function printSchema(schema2, options) {
-        return printFilteredSchema(schema2, function(n) {
+      function printSchema(schema, options) {
+        return printFilteredSchema(schema, function(n) {
           return !(0, _directives.isSpecifiedDirective)(n);
         }, isDefinedType, options);
       }
-      function printIntrospectionSchema(schema2, options) {
-        return printFilteredSchema(schema2, _directives.isSpecifiedDirective, _introspection.isIntrospectionType, options);
+      function printIntrospectionSchema(schema, options) {
+        return printFilteredSchema(schema, _directives.isSpecifiedDirective, _introspection.isIntrospectionType, options);
       }
       function isDefinedType(type) {
         return !(0, _scalars.isSpecifiedScalarType)(type) && !(0, _introspection.isIntrospectionType)(type);
       }
-      function printFilteredSchema(schema2, directiveFilter, typeFilter, options) {
-        var directives = schema2.getDirectives().filter(directiveFilter);
-        var typeMap = schema2.getTypeMap();
+      function printFilteredSchema(schema, directiveFilter, typeFilter, options) {
+        var directives = schema.getDirectives().filter(directiveFilter);
+        var typeMap = schema.getTypeMap();
         var types = (0, _objectValues.default)(typeMap).sort(function(type1, type2) {
           return type1.name.localeCompare(type2.name);
         }).filter(typeFilter);
-        return [printSchemaDefinition(schema2)].concat(directives.map(function(directive) {
+        return [printSchemaDefinition(schema)].concat(directives.map(function(directive) {
           return printDirective(directive, options);
         }), types.map(function(type) {
           return printType(type, options);
         })).filter(Boolean).join("\n\n") + "\n";
       }
-      function printSchemaDefinition(schema2) {
-        if (isSchemaOfCommonNames(schema2)) {
+      function printSchemaDefinition(schema) {
+        if (isSchemaOfCommonNames(schema)) {
           return;
         }
         var operationTypes = [];
-        var queryType = schema2.getQueryType();
+        var queryType = schema.getQueryType();
         if (queryType) {
           operationTypes.push("  query: ".concat(queryType.name));
         }
-        var mutationType = schema2.getMutationType();
+        var mutationType = schema.getMutationType();
         if (mutationType) {
           operationTypes.push("  mutation: ".concat(mutationType.name));
         }
-        var subscriptionType = schema2.getSubscriptionType();
+        var subscriptionType = schema.getSubscriptionType();
         if (subscriptionType) {
           operationTypes.push("  subscription: ".concat(subscriptionType.name));
         }
         return "schema {\n".concat(operationTypes.join("\n"), "\n}");
       }
-      function isSchemaOfCommonNames(schema2) {
-        var queryType = schema2.getQueryType();
+      function isSchemaOfCommonNames(schema) {
+        var queryType = schema.getQueryType();
         if (queryType && queryType.name !== "Query") {
           return false;
         }
-        var mutationType = schema2.getMutationType();
+        var mutationType = schema.getMutationType();
         if (mutationType && mutationType.name !== "Mutation") {
           return false;
         }
-        var subscriptionType = schema2.getSubscriptionType();
+        var subscriptionType = schema.getSubscriptionType();
         if (subscriptionType && subscriptionType.name !== "Subscription") {
           return false;
         }
@@ -12746,9 +12746,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/isValidJSValue.js
+  // ../app/node_modules/graphql/utilities/isValidJSValue.js
   var require_isValidJSValue = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/isValidJSValue.js"(exports) {
+    "../app/node_modules/graphql/utilities/isValidJSValue.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -12764,9 +12764,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/isValidLiteralValue.js
+  // ../app/node_modules/graphql/utilities/isValidLiteralValue.js
   var require_isValidLiteralValue = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/isValidLiteralValue.js"(exports) {
+    "../app/node_modules/graphql/utilities/isValidLiteralValue.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -12793,9 +12793,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/concatAST.js
+  // ../app/node_modules/graphql/utilities/concatAST.js
   var require_concatAST = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/concatAST.js"(exports) {
+    "../app/node_modules/graphql/utilities/concatAST.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -12817,9 +12817,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/separateOperations.js
+  // ../app/node_modules/graphql/utilities/separateOperations.js
   var require_separateOperations = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/separateOperations.js"(exports) {
+    "../app/node_modules/graphql/utilities/separateOperations.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -12890,9 +12890,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/findBreakingChanges.js
+  // ../app/node_modules/graphql/utilities/findBreakingChanges.js
   var require_findBreakingChanges = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/findBreakingChanges.js"(exports) {
+    "../app/node_modules/graphql/utilities/findBreakingChanges.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -13906,8 +13906,8 @@
         }
         return removedLocations;
       }
-      function getDirectiveMapForSchema(schema2) {
-        return (0, _keyMap.default)(schema2.getDirectives(), function(dir) {
+      function getDirectiveMapForSchema(schema) {
+        return (0, _keyMap.default)(schema.getDirectives(), function(dir) {
           return dir.name;
         });
       }
@@ -13919,9 +13919,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/findDeprecatedUsages.js
+  // ../app/node_modules/graphql/utilities/findDeprecatedUsages.js
   var require_findDeprecatedUsages = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/findDeprecatedUsages.js"(exports) {
+    "../app/node_modules/graphql/utilities/findDeprecatedUsages.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -13931,9 +13931,9 @@
       var _visitor = require_visitor();
       var _definition = require_definition();
       var _TypeInfo = require_TypeInfo();
-      function findDeprecatedUsages(schema2, ast) {
+      function findDeprecatedUsages(schema, ast) {
         var errors = [];
-        var typeInfo = new _TypeInfo.TypeInfo(schema2);
+        var typeInfo = new _TypeInfo.TypeInfo(schema);
         (0, _visitor.visit)(ast, (0, _visitor.visitWithTypeInfo)(typeInfo, {
           Field: function Field(node) {
             var fieldDef = typeInfo.getFieldDef();
@@ -13961,9 +13961,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/index.js
+  // ../app/node_modules/graphql/utilities/index.js
   var require_utilities = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/utilities/index.js"(exports) {
+    "../app/node_modules/graphql/utilities/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -14198,9 +14198,9 @@
     }
   });
 
-  // ../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/index.js
+  // ../app/node_modules/graphql/index.js
   var require_graphql2 = __commonJS({
-    "../../../../../tmp/claude-0/-home-user-Tiller-Demo/8a179ae1-9872-51ea-96a1-fe173a83bdf6/scratchpad/gql/node_modules/graphql/index.js"(exports) {
+    "../app/node_modules/graphql/index.js"(exports) {
       "use strict";
       Object.defineProperty(exports, "__esModule", {
         value: true
@@ -15278,6 +15278,256 @@
     }
   });
 
+  // ../app/lib/mock-backend.js
+  var require_mock_backend = __commonJS({
+    "../app/lib/mock-backend.js"(exports, module) {
+      var { buildSchema, graphql } = require_graphql2();
+      var USER_ID = "user-1";
+      var PALETTE = {
+        blue: "#137CBD",
+        green: "#0F9960",
+        orange: "#D9822B",
+        red: "#DB3737",
+        violet: "#8F398F",
+        teal: "#00B3A4"
+      };
+      var TIMER_DEFS = [
+        { name: "Acme Corp \u2014 Website Redesign", colour: PALETTE.blue, billable: true, budget: 144e3, visible: true },
+        { name: "Beta Labs \u2014 Mobile App", colour: PALETTE.green, billable: true, budget: 108e3, visible: true },
+        { name: "Client Calls & Meetings", colour: PALETTE.orange, billable: true, budget: 36e3, visible: true },
+        { name: "Internal \u2014 Admin & Email", colour: PALETTE.violet, billable: false, budget: 0, visible: true },
+        { name: "Learning & Development", colour: PALETTE.teal, billable: false, budget: 18e3, visible: true },
+        { name: "Old Retainer (archived)", colour: PALETTE.red, billable: true, budget: 0, visible: false, archived: true }
+      ];
+      var COMMENTS = [
+        "Drafting components",
+        "Design review",
+        "Bug triage",
+        "Pairing session",
+        "Standup + planning",
+        "Client feedback",
+        "Refactoring",
+        "Writing tests",
+        "Docs & notes",
+        "Email & Slack"
+      ];
+      function iso(d) {
+        return new Date(d).toISOString();
+      }
+      var SLOT_SEQ = 1;
+      function buildStore() {
+        const now = /* @__PURE__ */ new Date();
+        const timers = TIMER_DEFS.map((def, i) => {
+          const id = `timer-${i + 1}`;
+          const timeslots = [];
+          if (!def.archived) {
+            for (let dayBack = 13; dayBack >= 0; dayBack--) {
+              const day = new Date(now);
+              day.setDate(day.getDate() - dayBack);
+              const dow = day.getDay();
+              if (dayBack !== 0 && (dow === 0 || dow === 6)) continue;
+              if ((dayBack + i) % 2 === 0 && dayBack !== 0) continue;
+              const sessions = 1 + (i + dayBack) % 2;
+              for (let s = 0; s < sessions; s++) {
+                const startHour = 9 + s * 3 + i % 2;
+                const start = new Date(day);
+                start.setHours(startHour, i * 7 % 60, 0, 0);
+                const durationMin = 45 + (i + s + dayBack) % 4 * 25;
+                const end = new Date(start.getTime() + durationMin * 6e4);
+                const isToday = dayBack === 0;
+                const leaveRunning = isToday && i === 0 && s === sessions - 1;
+                timeslots.push({
+                  id: `ts-${SLOT_SEQ++}`,
+                  timerId: id,
+                  start: iso(start),
+                  end: leaveRunning ? null : iso(end),
+                  comment: COMMENTS[(SLOT_SEQ + i) % COMMENTS.length],
+                  providerId: null,
+                  providerUserId: null,
+                  providerEntityId: null
+                });
+              }
+            }
+          }
+          return {
+            id,
+            auth0UserId: USER_ID,
+            parentTimerId: null,
+            name: def.name,
+            isVisibleInHud: def.visible !== false,
+            isArchived: !!def.archived,
+            isBillable: !!def.billable,
+            isTrackable: true,
+            timeBudgetTotal: def.budget || 0,
+            sortIndex: i,
+            colour: def.colour,
+            providerId: null,
+            providerUserId: null,
+            providerEntityId: null,
+            providerEntityType: null,
+            providerLogoUrl: null,
+            timeslots
+          };
+        });
+        return { timers };
+      }
+      function createBackend2(sdl2) {
+        const schema = buildSchema(sdl2);
+        const store = buildStore();
+        function inRange(slot, start, end) {
+          if (!start && !end) return true;
+          const s = new Date(slot.start).getTime();
+          const e = slot.end ? new Date(slot.end).getTime() : Date.now();
+          const lo = start ? new Date(start).getTime() : -Infinity;
+          const hi = end ? new Date(end).getTime() : Infinity;
+          return s <= hi && e >= lo;
+        }
+        function timerView(timer, start, end) {
+          return Object.assign({}, timer, {
+            timeslots: timer.timeslots.filter((sl) => inRange(sl, start, end))
+          });
+        }
+        function findTimer(id) {
+          return store.timers.find((t) => t.id === id);
+        }
+        function nextId(prefix) {
+          return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
+        }
+        const MUTABLE_TIMER_FIELDS = [
+          "parentTimerId",
+          "name",
+          "isVisibleInHud",
+          "isArchived",
+          "isBillable",
+          "timeBudgetTotal",
+          "sortIndex",
+          "colour"
+        ];
+        const root = {
+          viewer: () => ({
+            id: USER_ID,
+            timers: (args) => store.timers.filter((t) => typeof args.isArchived === "boolean" ? t.isArchived === args.isArchived : true).map((t) => timerView(t, args.start, args.end)),
+            integryUser: {
+              id: "integry-1",
+              appSdkUrl: null,
+              appKey: null,
+              userId: USER_ID,
+              hash: null,
+              bundleId: null,
+              bundleInstanceId: null
+            }
+          }),
+          createTimer: ({ input }) => {
+            const timer = {
+              id: nextId("timer"),
+              auth0UserId: USER_ID,
+              parentTimerId: input.parentTimerId || null,
+              name: input.name || "New timer",
+              isVisibleInHud: input.isVisibleInHud !== false,
+              isArchived: !!input.isArchived,
+              isBillable: !!input.isBillable,
+              isTrackable: true,
+              timeBudgetTotal: input.timeBudgetTotal || 0,
+              sortIndex: input.sortIndex != null ? input.sortIndex : store.timers.length,
+              colour: input.colour || PALETTE.blue,
+              providerId: null,
+              providerUserId: null,
+              providerEntityId: null,
+              providerEntityType: null,
+              providerLogoUrl: null,
+              timeslots: []
+            };
+            store.timers.push(timer);
+            return { createdTimer: timer, clientMutationId: input.clientMutationId };
+          },
+          updateTimer: ({ input }) => {
+            const timer = findTimer(input.id);
+            if (timer) {
+              MUTABLE_TIMER_FIELDS.forEach((k) => {
+                if (input[k] !== void 0 && input[k] !== null) timer[k] = input[k];
+              });
+            }
+            return { updatedTimer: timer, clientMutationId: input.clientMutationId };
+          },
+          bulkUpdateTimers: ({ input }) => {
+            const updated = (input.timersToUpdate || []).map((u) => {
+              const timer = findTimer(u.id);
+              if (timer) {
+                MUTABLE_TIMER_FIELDS.forEach((k) => {
+                  if (u[k] !== void 0 && u[k] !== null) timer[k] = u[k];
+                });
+              }
+              return timer;
+            }).filter(Boolean);
+            return { updatedTimers: updated, clientMutationId: input.clientMutationId };
+          },
+          createTimeslot: ({ input }) => {
+            const slot = {
+              id: nextId("ts"),
+              timerId: input.timerId,
+              start: input.start,
+              end: input.end || null,
+              comment: input.comment || null,
+              providerId: null,
+              providerUserId: null,
+              providerEntityId: null
+            };
+            const timer = findTimer(input.timerId);
+            if (timer) timer.timeslots.push(slot);
+            return { createdTimeslot: slot, clientMutationId: input.clientMutationId };
+          },
+          updateTimeslot: ({ input }) => {
+            const timer = findTimer(input.timerId);
+            let slot = null;
+            if (timer) {
+              slot = timer.timeslots.find((s) => s.id === input.id);
+              if (slot) {
+                if (input.start !== void 0) slot.start = input.start;
+                if (input.end !== void 0) slot.end = input.end;
+                if (input.comment !== void 0) slot.comment = input.comment;
+              }
+            }
+            return { updatedTimeslot: slot, clientMutationId: input.clientMutationId };
+          },
+          deleteTimeslot: ({ input }) => {
+            let removed = 0;
+            store.timers.forEach((t) => {
+              const before = t.timeslots.length;
+              t.timeslots = t.timeslots.filter((s) => s.id !== input.id);
+              removed += before - t.timeslots.length;
+            });
+            return {
+              deletedTimeslot: { id: input.id, numDeletedTimeslots: removed },
+              clientMutationId: input.clientMutationId
+            };
+          },
+          upsertIntegryBundle: ({ input }) => ({
+            upserted: {
+              id: input.integryBundle && input.integryBundle.id || "integry-bundle-1",
+              bundleInstanceId: input.integryBundle && input.integryBundle.bundleInstanceId || null
+            },
+            clientMutationId: input.clientMutationId
+          }),
+          unsyncIntegration: ({ input }) => ({
+            clientMutationId: input.clientMutationId,
+            unsyncedIntegration: {
+              providerId: input.providerId || null,
+              numUnsyncedTimers: 0,
+              numUnsyncedTimeslots: 0
+            }
+          })
+        };
+        return {
+          store,
+          execute(query, variables) {
+            return graphql(schema, query, root, null, variables || {});
+          }
+        };
+      }
+      module.exports = createBackend2;
+    }
+  });
+
   // ../graphql/schema.graphql
   var require_schema2 = __commonJS({
     "../graphql/schema.graphql"(exports, module) {
@@ -15286,267 +15536,38 @@
   });
 
   // mock-browser-entry.js
-  var { buildSchema, graphql } = require_graphql2();
+  var createBackend = require_mock_backend();
   var sdl = require_schema2();
-  var schema = buildSchema(sdl);
-  var USER_ID = "user-1";
-  var PALETTE = {
-    blue: "#137CBD",
-    green: "#0F9960",
-    orange: "#D9822B",
-    red: "#DB3737",
-    violet: "#8F398F",
-    teal: "#00B3A4"
-  };
-  var TIMER_DEFS = [
-    { name: "Acme Corp \u2014 Website Redesign", colour: PALETTE.blue, billable: true, budget: 144e3, visible: true },
-    { name: "Beta Labs \u2014 Mobile App", colour: PALETTE.green, billable: true, budget: 108e3, visible: true },
-    { name: "Client Calls & Meetings", colour: PALETTE.orange, billable: true, budget: 36e3, visible: true },
-    { name: "Internal \u2014 Admin & Email", colour: PALETTE.violet, billable: false, budget: 0, visible: true },
-    { name: "Learning & Development", colour: PALETTE.teal, billable: false, budget: 18e3, visible: true },
-    { name: "Old Retainer (archived)", colour: PALETTE.red, billable: true, budget: 0, visible: false, archived: true }
-  ];
-  var COMMENTS = [
-    "Drafting components",
-    "Design review",
-    "Bug triage",
-    "Pairing session",
-    "Standup + planning",
-    "Client feedback",
-    "Refactoring",
-    "Writing tests",
-    "Docs & notes",
-    "Email & Slack"
-  ];
-  function iso(d) {
-    return new Date(d).toISOString();
-  }
-  var SLOT_SEQ = 1;
-  function buildStore() {
-    const now = /* @__PURE__ */ new Date();
-    const timers = TIMER_DEFS.map((def, i) => {
-      const id = `timer-${i + 1}`;
-      const timeslots = [];
-      if (!def.archived) {
-        for (let dayBack = 13; dayBack >= 0; dayBack--) {
-          const day = new Date(now);
-          day.setDate(day.getDate() - dayBack);
-          const dow = day.getDay();
-          if (dayBack !== 0 && (dow === 0 || dow === 6)) continue;
-          if ((dayBack + i) % 2 === 0 && dayBack !== 0) continue;
-          const sessions = 1 + (i + dayBack) % 2;
-          for (let s = 0; s < sessions; s++) {
-            const startHour = 9 + s * 3 + i % 2;
-            const start = new Date(day);
-            start.setHours(startHour, i * 7 % 60, 0, 0);
-            const durationMin = 45 + (i + s + dayBack) % 4 * 25;
-            const end = new Date(start.getTime() + durationMin * 6e4);
-            const isToday = dayBack === 0;
-            const leaveRunning = isToday && i === 0 && s === sessions - 1;
-            timeslots.push({
-              id: `ts-${SLOT_SEQ++}`,
-              timerId: id,
-              start: iso(start),
-              end: leaveRunning ? null : iso(end),
-              comment: COMMENTS[(SLOT_SEQ + i) % COMMENTS.length],
-              providerId: null,
-              providerUserId: null,
-              providerEntityId: null
-            });
-          }
-        }
-      }
-      return {
-        id,
-        auth0UserId: USER_ID,
-        parentTimerId: null,
-        name: def.name,
-        isVisibleInHud: def.visible !== false,
-        isArchived: !!def.archived,
-        isBillable: !!def.billable,
-        isTrackable: true,
-        timeBudgetTotal: def.budget || 0,
-        sortIndex: i,
-        colour: def.colour,
-        providerId: null,
-        providerUserId: null,
-        providerEntityId: null,
-        providerEntityType: null,
-        providerLogoUrl: null,
-        timeslots
-      };
-    });
-    return { timers };
-  }
-  var store = buildStore();
-  function inRange(slot, start, end) {
-    if (!start && !end) return true;
-    const s = new Date(slot.start).getTime();
-    const e = slot.end ? new Date(slot.end).getTime() : Date.now();
-    const lo = start ? new Date(start).getTime() : -Infinity;
-    const hi = end ? new Date(end).getTime() : Infinity;
-    return s <= hi && e >= lo;
-  }
-  function timerView(timer, start, end) {
-    return Object.assign({}, timer, {
-      timeslots: timer.timeslots.filter((sl) => inRange(sl, start, end))
-    });
-  }
-  function findTimer(id) {
-    return store.timers.find((t) => t.id === id);
-  }
-  function nextId(prefix) {
-    return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
-  }
-  var MUTABLE_TIMER_FIELDS = [
-    "parentTimerId",
-    "name",
-    "isVisibleInHud",
-    "isArchived",
-    "isBillable",
-    "timeBudgetTotal",
-    "sortIndex",
-    "colour"
-  ];
-  var root = {
-    viewer: () => ({
-      id: USER_ID,
-      timers: (args) => store.timers.filter((t) => typeof args.isArchived === "boolean" ? t.isArchived === args.isArchived : true).map((t) => timerView(t, args.start, args.end)),
-      integryUser: {
-        id: "integry-1",
-        appSdkUrl: null,
-        appKey: null,
-        userId: USER_ID,
-        hash: null,
-        bundleId: null,
-        bundleInstanceId: null
-      }
-    }),
-    createTimer: ({ input }) => {
-      const timer = {
-        id: nextId("timer"),
-        auth0UserId: USER_ID,
-        parentTimerId: input.parentTimerId || null,
-        name: input.name || "New timer",
-        isVisibleInHud: input.isVisibleInHud !== false,
-        isArchived: !!input.isArchived,
-        isBillable: !!input.isBillable,
-        isTrackable: true,
-        timeBudgetTotal: input.timeBudgetTotal || 0,
-        sortIndex: input.sortIndex != null ? input.sortIndex : store.timers.length,
-        colour: input.colour || PALETTE.blue,
-        providerId: null,
-        providerUserId: null,
-        providerEntityId: null,
-        providerEntityType: null,
-        providerLogoUrl: null,
-        timeslots: []
-      };
-      store.timers.push(timer);
-      return { createdTimer: timer, clientMutationId: input.clientMutationId };
-    },
-    updateTimer: ({ input }) => {
-      const timer = findTimer(input.id);
-      if (timer) {
-        MUTABLE_TIMER_FIELDS.forEach((k) => {
-          if (input[k] !== void 0 && input[k] !== null) timer[k] = input[k];
-        });
-      }
-      return { updatedTimer: timer, clientMutationId: input.clientMutationId };
-    },
-    bulkUpdateTimers: ({ input }) => {
-      const updated = (input.timersToUpdate || []).map((u) => {
-        const timer = findTimer(u.id);
-        if (timer) {
-          MUTABLE_TIMER_FIELDS.forEach((k) => {
-            if (u[k] !== void 0 && u[k] !== null) timer[k] = u[k];
-          });
-        }
-        return timer;
-      }).filter(Boolean);
-      return { updatedTimers: updated, clientMutationId: input.clientMutationId };
-    },
-    createTimeslot: ({ input }) => {
-      const slot = {
-        id: nextId("ts"),
-        timerId: input.timerId,
-        start: input.start,
-        end: input.end || null,
-        comment: input.comment || null,
-        providerId: null,
-        providerUserId: null,
-        providerEntityId: null
-      };
-      const timer = findTimer(input.timerId);
-      if (timer) timer.timeslots.push(slot);
-      return { createdTimeslot: slot, clientMutationId: input.clientMutationId };
-    },
-    updateTimeslot: ({ input }) => {
-      const timer = findTimer(input.timerId);
-      let slot = null;
-      if (timer) {
-        slot = timer.timeslots.find((s) => s.id === input.id);
-        if (slot) {
-          if (input.start !== void 0) slot.start = input.start;
-          if (input.end !== void 0) slot.end = input.end;
-          if (input.comment !== void 0) slot.comment = input.comment;
-        }
-      }
-      return { updatedTimeslot: slot, clientMutationId: input.clientMutationId };
-    },
-    deleteTimeslot: ({ input }) => {
-      let removed = 0;
-      store.timers.forEach((t) => {
-        const before = t.timeslots.length;
-        t.timeslots = t.timeslots.filter((s) => s.id !== input.id);
-        removed += before - t.timeslots.length;
-      });
-      return {
-        deletedTimeslot: { id: input.id, numDeletedTimeslots: removed },
-        clientMutationId: input.clientMutationId
-      };
-    },
-    upsertIntegryBundle: ({ input }) => ({
-      upserted: {
-        id: input.integryBundle && input.integryBundle.id || "integry-bundle-1",
-        bundleInstanceId: input.integryBundle && input.integryBundle.bundleInstanceId || null
-      },
-      clientMutationId: input.clientMutationId
-    }),
-    unsyncIntegration: ({ input }) => ({
-      clientMutationId: input.clientMutationId,
-      unsyncedIntegration: {
-        providerId: input.providerId || null,
-        numUnsyncedTimers: 0,
-        numUnsyncedTimeslots: 0
-      }
-    })
-  };
   var MOCK_ORIGIN = "http://localhost:8080";
   var realFetch = window.fetch.bind(window);
+  var localBackend = null;
+  function execute(query, variables) {
+    const native = window.tillerNative;
+    if (native && native.graphql) return native.graphql(query, variables || {});
+    if (!localBackend) localBackend = createBackend(sdl);
+    return localBackend.execute(query, variables);
+  }
+  function json(body) {
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
   window.fetch = function(input, opts) {
     const url = String(input && input.url ? input.url : input);
     if (!url.startsWith(MOCK_ORIGIN)) return realFetch(input, opts);
     const method = (opts && opts.method || input && input.method || "GET").toUpperCase();
     if (method !== "POST" || !url.includes("/graphql")) {
-      return Promise.resolve(
-        new Response(JSON.stringify({ status: "ok", mock: true }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" }
-        })
-      );
+      return Promise.resolve(json({ status: "ok", mock: true }));
     }
     let body = {};
     try {
       body = JSON.parse(opts && opts.body || "{}");
     } catch (e) {
     }
-    return graphql(schema, body.query, root, null, body.variables || {}).then(
-      (result) => new Response(JSON.stringify(result), {
-        status: 200,
-        headers: { "Content-Type": "application/json" }
-      })
-    );
+    return Promise.resolve(execute(body.query, body.variables)).then(json);
   };
-  console.log("[mock] in-page GraphQL backend installed for " + MOCK_ORIGIN);
+  console.log(
+    "[mock] GraphQL backend: " + (window.tillerNative ? "app main process" : "in-page") + " for " + MOCK_ORIGIN
+  );
 })();

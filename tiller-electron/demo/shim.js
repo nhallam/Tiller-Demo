@@ -56,34 +56,71 @@
   };
 
   /* ----------------------------- ipcRenderer ---------------------------- */
-  // Renderer<->main IPC becomes a loopback: sends are logged, and a few
-  // channels get canned replies so services relying on them don't hang.
+  // Inside the Electron app (window.tillerNative, see app/preload.js) the
+  // original IPC traffic goes to a real main process. A plain browser has no
+  // main process, so the few exchanges the UI depends on are looped back here.
+  const native = window.tillerNative || null;
   const ipcRenderer = new EventEmitter();
+
+  if (native) {
+    native.onMessage(function (channel, args) {
+      ipcRenderer.emit.apply(ipcRenderer, [channel, {}].concat(args));
+    });
+  }
+
+  // Each screen is its own page load in the browser build.
+  function switchScreen(name) {
+    if (location.hash) {
+      location.hash = name;
+      location.reload();
+    } else {
+      location.href = name + ".html";
+    }
+  }
+
+  const KEY_ACTIONS = { 38: "UP", 40: "DOWN", 13: "ENTER", 27: "ESCAPE" };
+
+  const BROWSER_LOOPBACK = {
+    // Main would relay this to the HUD window; here, carry it across the
+    // page switch instead (picked up by the load handler below).
+    "replay-onboarding": function () {
+      localStorage.setItem("tiller-demo:replay-onboarding", "1");
+      if (document.getElementById("admin")) switchScreen("hud");
+    },
+    "show-hud": function () {
+      switchScreen("hud");
+    },
+    "show-reports": function () {
+      switchScreen("admin");
+    },
+    "show-settings": function () {
+      switchScreen("admin");
+    },
+    // Main maps raw key codes to input actions and sends them back.
+    "key-press-from-hud-renderer": function (args) {
+      ipcRenderer.emit(KEY_ACTIONS[args[0]] || "ANYKEY", {}, "");
+    },
+    // A browser tab has nowhere to hide the HUD: dismiss it, then return.
+    "blur-hud-request-from-hud-renderer": function () {
+      ipcRenderer.emit("hud-will-blur", {}, "");
+      setTimeout(function () {
+        ipcRenderer.emit("hud-did-show-from-tray", {}, "");
+      }, 900);
+    },
+  };
+
   ipcRenderer.send = function (channel) {
     const args = Array.prototype.slice.call(arguments, 1);
-    console.log("[ipc→main]", channel, args);
-
-    // In Electron, main relays this to the HUD window. Here the HUD is a
-    // separate page load: persist the request and switch to the HUD screen.
-    if (channel === "replay-onboarding") {
-      localStorage.setItem("tiller-demo:replay-onboarding", "1");
-      setTimeout(function () {
-        if (document.getElementById("admin")) {
-          if (location.hash) {
-            location.hash = "hud";
-            location.reload();
-          } else {
-            location.href = "hud.html";
-          }
-        }
-      }, 50);
+    if (native) {
+      native.send(channel, args);
+      return;
     }
-
-    const reply = window.__TILLER_IPC_REPLIES__ && window.__TILLER_IPC_REPLIES__[channel];
-    if (reply) {
+    console.log("[ipc→main]", channel, args);
+    const loopback = BROWSER_LOOPBACK[channel];
+    if (loopback) {
       setTimeout(function () {
-        reply(ipcRenderer, args);
-      }, 0);
+        loopback(args);
+      }, 50);
     }
   };
   // A decodable, never-expiring fake JWT for the demo user (alg "none").
@@ -109,6 +146,7 @@
       return { accessToken: FAKE_JWT };
     },
     "set-onboarding": function (args) {
+      if (native) native.send("set-onboarding", args);
       return { ok: true, value: args[0] };
     },
   };
@@ -148,7 +186,9 @@
       return true;
     },
     setAlwaysOnTop: function () {},
-    setIgnoreMouseEvents: function () {},
+    setIgnoreMouseEvents: function (ignore, options) {
+      if (native) native.setIgnoreMouseEvents(ignore, options);
+    },
     setResizable: function () {},
     setMovable: function () {},
     setOpacity: function () {},
@@ -190,7 +230,8 @@
     },
     shell: {
       openExternal: function (url) {
-        window.open(url, "_blank");
+        if (native) native.openExternal(url);
+        else window.open(url, "_blank");
       },
     },
     process: { platform: "darwin" },
@@ -606,10 +647,11 @@
     ipcRenderer.emit.apply(ipcRenderer, arguments);
   };
 
-  // The HUD boots hidden and waits for the tray to summon it — do that here.
+  // Browser build only (the app's main process does all of this for real):
+  // the HUD boots hidden and waits for the tray to summon it — do that here.
   // If settings requested an onboarding replay, restart the walkthrough too.
   window.addEventListener("load", function () {
-    if (document.getElementById("hud")) {
+    if (!native && document.getElementById("hud")) {
       const replay = localStorage.getItem("tiller-demo:replay-onboarding") === "1";
       if (replay) localStorage.removeItem("tiller-demo:replay-onboarding");
       setTimeout(function () {

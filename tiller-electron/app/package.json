@@ -1,0 +1,21 @@
+{
+  "name": "tiller-demo-app",
+  "productName": "Tiller",
+  "version": "0.93.3",
+  "description": "The original Tiller time-tracking app, running on sample data with the Tiller puck over USB.",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Tiller --platform=darwin --icon=assets/icon.icns --app-bundle-id=com.gettiller.demo --out=dist --overwrite --ignore=^/test --ignore=^/dist",
+    "test": "node test/driver.test.js"
+  },
+  "dependencies": {
+    "graphql": "14.1.1",
+    "node-hid": "3.4.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "18.4.4",
+    "electron": "45.6.1"
+  }
+}

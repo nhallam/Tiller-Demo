@@ -1,0 +1,218 @@
+scalar DateTime
+scalar Double
+
+# An object with an ID
+interface Node {
+  id: ID! # The id of the object.
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query { 
+  viewer: User
+}
+
+type Mutation {
+  createTimer(input: CreateTimerInput!): CreateTimerMutationPayload
+  updateTimer(input: UpdateTimerInput!): UpdateTimerMutationPayload
+  createTimeslot(input: CreateTimeslotInput!): CreateTimeslotMutationPayload
+  updateTimeslot(input: UpdateTimeslotInput!): UpdateTimeslotMutationPayload
+  deleteTimeslot(input: DeleteTimeslotInput!): DeleteTimeslotMutationPayload
+  bulkUpdateTimers(input: BulkUpdateTimersInput!): BulkUpdatesTimersMutationPayload
+  upsertIntegryBundle(input: UpsertIntegryBundleInput!): UpsertIntegryBundleMutationPayload
+  unsyncIntegration(input: UnsyncIntegrationInput!): UnsyncIntegrationPayload
+}
+
+
+# /*
+#   Objects 
+# */
+type User implements Node {
+  id: ID!
+  timers(start: String, end: String, isArchived: Boolean): [Timer!]!
+  integryUser: IntegryUser!
+}
+
+type Timer implements Node {
+  id: ID!
+  auth0UserId: String
+  parentTimerId: ID
+  name: String
+  isVisibleInHud: Boolean
+  isArchived: Boolean
+  isBillable: Boolean
+  isTrackable: Boolean
+  timeBudgetTotal: Float
+  sortIndex: Int
+  colour: String
+  providerId: String 
+  providerUserId: String
+  providerEntityId: String
+  providerEntityType: String
+  providerLogoUrl: String
+  timeslots: [Timeslot!]!
+}
+
+type Timeslot implements Node {
+  id: ID!
+  timerId: ID!
+  start: DateTime!
+  end: DateTime
+  comment: String
+  providerId: String 
+  providerUserId: String
+  providerEntityId: String
+}
+
+type TimeslotDeleted implements Node {
+  id: ID!
+  numDeletedTimeslots: Int
+}
+
+# -- Integry Types
+type IntegryUser implements Node {
+  id: ID!
+  appSdkUrl: String
+  appKey: String
+  userId: String
+  hash: String
+  bundleId: String
+  bundleInstanceId: String
+}
+
+type IntegryBundleInstance implements Node {
+  id: ID!
+  bundleInstanceId: String
+}
+
+# /*
+#   Mutations 
+# */
+
+# -- Update Timer 
+input CreateTimerInput {
+  parentTimerId: ID
+  name: String
+  isVisibleInHud: Boolean
+  isArchived: Boolean
+  isBillable: Boolean
+  timeBudgetTotal: Float
+  sortIndex: Int
+  colour: String
+  clientMutationId: String
+}
+
+type CreateTimerMutationPayload {
+  createdTimer: Timer
+  clientMutationId: String
+}
+
+# -- Update Timer 
+input UpdateTimerInput {
+  id: ID!
+  parentTimerId: ID
+  name: String
+  isVisibleInHud: Boolean
+  isArchived: Boolean
+  isBillable: Boolean
+  timeBudgetTotal: Float
+  sortIndex: Int
+  colour: String
+  clientMutationId: String
+}
+
+type UpdateTimerMutationPayload {
+  updatedTimer: Timer
+  clientMutationId: String
+}
+
+# --- Timer bulk updates
+input BulkUpdateTimersInput {
+  clientMutationId: String
+  timersToUpdate: [UpdateTimerInput!]!
+}
+
+type BulkUpdatesTimersMutationPayload {
+  updatedTimers: [Timer!]!
+  clientMutationId: String
+}
+
+
+# -- Create Timeslot
+input CreateTimeslotInput {
+  timerId: ID!
+  start: String!
+  end: String
+  comment: String
+  clientMutationId: String
+}
+
+type CreateTimeslotMutationPayload {
+  createdTimeslot: Timeslot
+  clientMutationId: String
+}
+
+# -- Update Timeslot
+input UpdateTimeslotInput {
+  id: ID!
+  timerId: ID!
+  start: String!
+  end: String
+  comment: String
+  clientMutationId: String
+}
+
+type UpdateTimeslotMutationPayload {
+  updatedTimeslot: Timeslot
+  clientMutationId: String
+}
+
+# -- Delete Timeslot
+input DeleteTimeslotInput {
+  id: ID!
+  clientMutationId: String
+}
+
+type DeleteTimeslotMutationPayload {
+  deletedTimeslot: TimeslotDeleted
+  clientMutationId: String
+}
+
+# -- Upsert Integry Mutation
+input IntegryBundleInstanceInput {
+  id: ID!
+  bundleInstanceId: String
+}
+
+input UpsertIntegryBundleInput {
+  integryBundle: IntegryBundleInstanceInput
+  clientMutationId: String
+}
+
+type UpsertIntegryBundleMutationPayload {
+  upserted: IntegryBundleInstance
+  clientMutationId: String
+}
+
+# Unsync
+input UnsyncIntegrationInput {
+  clientMutationId: String
+  providerId: String
+}
+
+type UnsyncedIntegration {
+  providerId: String
+  numUnsyncedTimers: Int
+  numUnsyncedTimeslots: Int
+}
+
+type UnsyncIntegrationPayload {
+  clientMutationId: String
+  unsyncedIntegration: UnsyncedIntegration
+  
+}
+
+

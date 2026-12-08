@@ -79,10 +79,6 @@ const launcher = `
       hud.id = "hud";
       document.body.appendChild(hud);
       window.require("./hud_entry.js");
-      // The HUD boots hidden and waits for the tray to summon it.
-      setTimeout(function () {
-        window.__TILLER_EMIT__("hud-did-show-from-tray", {}, "true");
-      }, 1200);
     } else {
       document.body.id = "admin-body";
       var admin = document.createElement("div");
@@ -167,3 +163,13 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const out = path.join(OUT_DIR, "tiller-demo.html");
 fs.writeFileSync(out, html);
 console.log(`\n${out}: ${(html.length / 1e6).toFixed(2)}MB`);
+
+// The Electron app (../app) loads the same page and runs the same schema.
+const APP = path.join(DEMO, "..", "app");
+if (fs.existsSync(APP)) {
+  fs.mkdirSync(path.join(APP, "renderer"), { recursive: true });
+  fs.mkdirSync(path.join(APP, "assets"), { recursive: true });
+  fs.writeFileSync(path.join(APP, "renderer", "tiller.html"), html);
+  fs.copyFileSync(path.join(DEMO, "..", "graphql", "schema.graphql"), path.join(APP, "assets", "schema.graphql"));
+  console.log("copied page and schema into app/");
+}
