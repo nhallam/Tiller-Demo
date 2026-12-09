@@ -21,6 +21,7 @@
   const LENS_MAGNIFY = 1; // above 1 enlarges the selected row, but doubles its text against the list behind
   const TITLE_SHIFT_PX = 12; // how far timer names move left of their original margin
   const LENS_FROST_PX = 1.5; // how much the lens blurs the list behind it; keep low so rows stay readable through it
+  const RECORDING_COLOUR = "#FF2E00"; // the running dot is always this, whatever the project's colour
   const ACCENT_RGB = "240, 68, 56"; // the faint warm glow low in the panel
   const ROW_PX = 100; // height of a timer row; the lens is one row tall
   const DETENT_STRENGTH = 2; // 1 = no detents; higher holds each row harder
@@ -54,6 +55,10 @@
     ${resting} .lr-c-hud__foregroundtimers .lr-c-hud__timers__list__item:hover,
     ${resting} .lr-c-hud__foregroundtimers .lr-c-hud__timers__list__item:active { color: #181818; }
     ${resting} .lr-c-hud__timers__list__item:hover .lr-c-hud__timer_indicator:not(.lr-is-timing) { opacity: 0; }
+
+    /* The running dot is a recording light, not a project colour. */
+    .lr-c-hud .lr-c-hud__timer_indicator.lr-is-timing { border-color: ${RECORDING_COLOUR} !important; }
+    .lr-c-hud .lr-c-hud__timer_indicator_button.lr-is-timing .lr-c-hud__timer_indicator_pulse { background: ${RECORDING_COLOUR} !important; }
 
     /* Titles sit closer to the lens's left edge, to balance the dot on the right. */
     .lr-c-hud__timers__list__item__label__container,

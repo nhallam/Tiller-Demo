@@ -97,7 +97,7 @@ const SAVE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tiller-e2e-"));
 
     // --- Export saves the timeslots on screen as CSV
     await admin.click(".lr-c-button--export");
-    const exported = await until("an exported CSV", () => fs.readdirSync(SAVE_DIR).find((f) => f.endsWith(".csv")));
+    const exported = await until("an exported CSV", () => fs.readdirSync(SAVE_DIR).find((f) => f.endsWith(".csv") && fs.statSync(path.join(SAVE_DIR, f)).size > 0));
     const csv = fs.readFileSync(path.join(SAVE_DIR, exported), "utf8");
     assert.ok(csv.startsWith("Date,Hours,Timer 1"), "CSV has its header");
     assert.ok(csv.split("\n").length > 100, "CSV has the year's timeslots");
