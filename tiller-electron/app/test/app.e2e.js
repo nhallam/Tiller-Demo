@@ -116,7 +116,7 @@ const SAVE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tiller-e2e-"));
     assert.strictEqual(await inMain(() => global.__tillerTest.getWindows().hudWindow.isVisible()), false, "HUD starts hidden");
 
     // --- A timer is running in the sample data, so the LED lights in its colour
-    await until("LED on in the running timer's colour", async () => (await writes()).includes("49,1,6,6"));
+    await until("LED on in the running timer's colour", async () => (await writes()).includes("49,4,7,8"));
     assert.ok((await writes()).includes("48,1"), "LED switched on");
 
     // --- Touching the puck summons the HUD; turning moves the selection

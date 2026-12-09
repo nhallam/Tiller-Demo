@@ -13,21 +13,21 @@ const { buildSchema, graphql } = require("graphql");
 const USER_ID = "user-1";
 
 const PALETTE = {
-  blue: "#137CBD",
-  green: "#0F9960",
-  orange: "#D9822B",
-  red: "#DB3737",
-  violet: "#8F398F",
-  teal: "#00B3A4",
+  yellow: "#F4C145",
+  orange: "#E8632B",
+  pink: "#EB336E",
+  violet: "#7F3BDE",
+  blue: "#4F86F7",
+  grey: "#9AA0A6", // archived projects only
 };
 
 const TIMER_DEFS = [
   { name: "Acme Corp — Website Redesign", colour: PALETTE.blue, billable: true, budget: 144000, visible: true },
-  { name: "Beta Labs — Mobile App", colour: PALETTE.green, billable: true, budget: 108000, visible: true },
+  { name: "Beta Labs — Mobile App", colour: PALETTE.pink, billable: true, budget: 108000, visible: true },
   { name: "Client Calls & Meetings", colour: PALETTE.orange, billable: true, budget: 36000, visible: true },
   { name: "Internal — Admin & Email", colour: PALETTE.violet, billable: false, budget: 0, visible: true },
-  { name: "Learning & Development", colour: PALETTE.teal, billable: false, budget: 18000, visible: true },
-  { name: "Old Retainer (archived)", colour: PALETTE.red, billable: true, budget: 0, visible: false, archived: true },
+  { name: "Learning & Development", colour: PALETTE.yellow, billable: false, budget: 18000, visible: true },
+  { name: "Old Retainer (archived)", colour: PALETTE.grey, billable: true, budget: 0, visible: false, archived: true },
 ];
 
 const COMMENTS = [
