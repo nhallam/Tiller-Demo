@@ -1135,9 +1135,14 @@
        the mouse pointer was over the HUD, and showed a dot on the row under
        the pointer, which reads as a second running timer. The HUD is driven
        by the puck here, so the pointer changes nothing. */
-    .lr-c-hud__position:hover .lr-c-hud__foregroundtimers--collapsed { opacity: 1; visibility: visible; }
+    /* (!important: the app adds its own stylesheet after this one, so an
+       equally specific rule here would lose to it.) */
+    .lr-c-hud__position:hover .lr-c-hud__foregroundtimers.lr-c-hud__foregroundtimers--collapsed { opacity: 1 !important; visibility: visible !important; }
     ${resting} .lr-c-hud__timers__list__item:hover,
     ${resting} .lr-c-hud__timers__list__item:active { background-color: transparent; color: inherit; }
+    /* ...including on the selected row, whose sharp copy must stay dark. */
+    ${resting} .lr-c-hud__foregroundtimers .lr-c-hud__timers__list__item:hover,
+    ${resting} .lr-c-hud__foregroundtimers .lr-c-hud__timers__list__item:active { color: #181818; }
     ${resting} .lr-c-hud__timers__list__item:hover .lr-c-hud__timer_indicator:not(.lr-is-timing) { opacity: 0; }
 
     /* Titles sit closer to the lens's left edge, to balance the dot on the right. */

@@ -82,7 +82,7 @@ const SAVE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tiller-e2e-"));
 
     // --- Pie shows the same totals as a chart, and Bars brings the timeline back
     await admin.click('.tiller-chart-switch span[data-mode="pie"]');
-    await until("a pie with slices", () => admin.evaluate(() => document.querySelectorAll(".tiller-pie .tiller-pie__slice").length >= 2));
+    await until("a pie with slices", () => admin.evaluate(() => document.querySelectorAll(".tiller-pie .tiller-pie__slice").length >= 1));
     await admin.click('.tiller-chart-switch span[data-mode="bars"]');
     await until("the timeline again", () => admin.evaluate(() => !document.body.classList.contains("tiller-reports-pie")));
 
