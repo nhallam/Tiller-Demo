@@ -13,7 +13,7 @@
  * The backend is a mock that lives here, so both windows share one set of
  * timers. Nothing leaves the machine.
  */
-const { app, BrowserWindow, Menu, Tray, dialog, globalShortcut, ipcMain, screen, shell } = require("electron");
+const { app, BrowserWindow, Menu, Tray, dialog, globalShortcut, ipcMain, nativeTheme, screen, shell } = require("electron");
 const fs = require("fs");
 const path = require("path");
 
@@ -28,6 +28,14 @@ const SUMMON_SHORTCUT = "Control+Alt+T";
 // so it never drags the Reports window forward with it. The original app used
 // a plain window; TILLER_HUD_PANEL=0 brings that back.
 const HUD_AS_PANEL = process.env.TILLER_HUD_PANEL !== "0";
+// The HUD is frosted glass over the desktop (macOS vibrancy). For that its
+// window is the size of the panel rather than the whole screen, because the
+// frosting fills the window. TILLER_HUD_GLASS=0 brings back the opaque panel.
+const HUD_GLASS = process.platform === "darwin" && process.env.TILLER_HUD_GLASS !== "0";
+const HUD_GLASS_MATERIAL = "fullscreen-ui"; // the clearest light material; milkier: "menu", "popover", "under-window"
+const HUD_PANEL_SIZE = { width: 566, height: 640 };
+// The glass follows the system's light or dark appearance; the HUD is a light design.
+if (HUD_GLASS) nativeTheme.themeSource = "light";
 
 app.setName("Tiller");
 app.setPath("userData", app.getPath("userData") + " Demo");
@@ -261,8 +269,37 @@ function showAdmin(screenName) {
   adminWindow.focus();
 }
 
+// Onboarding draws beside the HUD as well, so it keeps the whole screen and
+// the original opaque panel.
+function hudIsGlass() {
+  return HUD_GLASS && !onboarding;
+}
+
 function hudBounds() {
-  return screen.getPrimaryDisplay().workArea;
+  const area = screen.getPrimaryDisplay().workArea;
+  if (!hudIsGlass()) return area;
+  return {
+    x: area.x + Math.round((area.width - HUD_PANEL_SIZE.width) / 2),
+    y: area.y + Math.round((area.height - HUD_PANEL_SIZE.height) / 2),
+    width: HUD_PANEL_SIZE.width,
+    height: HUD_PANEL_SIZE.height,
+  };
+}
+
+// Sizes the HUD window and switches its frosting to match the current mode,
+// and tells the page which look to draw (see demo/hud-extras.js).
+function shapeHud() {
+  if (!hudWindow || hudWindow.isDestroyed()) return;
+  const glass = hudIsGlass();
+  hudWindow.setBounds(hudBounds());
+  if (!HUD_GLASS) return;
+  hudWindow.setVibrancy(glass ? HUD_GLASS_MATERIAL : null);
+  // No window shadow: macOS draws it with a dark outline round the glass. The
+  // page draws a light rim instead (demo/hud-extras.js).
+  hudWindow.setHasShadow(false);
+  hudWindow.webContents
+    .executeJavaScript(`document.documentElement.classList.toggle("tiller-glass", ${glass})`)
+    .catch(() => {});
 }
 
 function createHudWindow() {
@@ -273,6 +310,7 @@ function createHudWindow() {
     transparent: true,
     backgroundColor: "#00000000",
     hasShadow: false,
+    visualEffectState: "active", // stay frosted though the HUD never becomes the active window
     resizable: false,
     fullscreenable: false,
     skipTaskbar: true,
@@ -280,7 +318,8 @@ function createHudWindow() {
     alwaysOnTop: false,
     webPreferences: webPreferences(),
   });
-  hudWindow.setBounds(hudBounds());
+  shapeHud();
+  hudWindow.webContents.on("did-finish-load", shapeHud);
   // skipTransformProcessType: otherwise macOS briefly hides the Dock icon.
   hudWindow.setVisibleOnAllWorkspaces(true, { skipTransformProcessType: true });
   hudWindow.loadFile(PAGE, { hash: "hud" });
@@ -308,7 +347,7 @@ function showHud(source, force) {
   if (!hudWindow.isVisible()) hudSummonedFromOutside = BrowserWindow.getFocusedWindow() === null;
 
   hudWindow.setAlwaysOnTop(true, "floating", 1);
-  hudWindow.setBounds(hudBounds());
+  shapeHud();
   // Recent macOS will not let a background app take focus unless it insists,
   // and the HUD needs the keyboard for type-to-filter.
   if (process.platform === "darwin" && !HUD_AS_PANEL) app.focus({ steal: true });
@@ -386,11 +425,13 @@ const rendererHandlers = {
   },
   "replay-onboarding"(payload) {
     onboarding = !!payload;
+    shapeHud();
     showHud("onboarding", true);
     sendToHud("replay-onboarding-redraw", JSON.stringify(payload));
   },
   "set-onboarding"(value) {
     onboarding = !!value;
+    shapeHud();
   },
   "timer-started"(colour) {
     timerStatus.running = true;
@@ -678,5 +719,5 @@ app.whenReady().then(() => {
   if (!globalShortcut.register(SUMMON_SHORTCUT, toggleHud)) {
     log("app: could not register " + SUMMON_SHORTCUT + " (in use by another app)");
   }
-  screen.on("display-metrics-changed", () => hudWindow && hudWindow.setBounds(hudBounds()));
+  screen.on("display-metrics-changed", shapeHud);
 });
